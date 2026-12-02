@@ -1,0 +1,4 @@
+method,path,auth,deskripsi
+POST,/auth/login,public,Verifikasi kredensial dan terbitkan JWT
+GET,/users/me,bearer,Ambil profil pengguna aktif
+POST,/convert,public,Konversi dokumen ke Markdown maks 15 MB

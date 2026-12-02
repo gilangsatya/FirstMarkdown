@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: jadimd
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: python app.py
+    healthCheckPath: /health
+    envVars:
+      - key: OPEN_BROWSER
+        value: "0"

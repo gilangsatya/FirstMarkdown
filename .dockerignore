@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+skills/
+Start-HematTokenAI.bat
+HANDOFF-RECAP.md
+RULES.md
+DEPLOY.md

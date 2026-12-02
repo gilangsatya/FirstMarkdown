@@ -1,0 +1,1683 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Ubah file PDF, PowerPoint, Word, Excel, dan CSV menjadi teks Markdown (.md) bersih sebelum dikirim ke AI. Gratis, tanpa login, dan file langsung dihapus." />
+  <title>JadiMD — Ubah PDF &amp; PPT ke Markdown Sebelum Dikirim ke AI</title>
+  <script>
+    (function () {
+      try {
+        if (localStorage.getItem("hemat-token-theme") === "dark") {
+          document.documentElement.setAttribute("data-theme", "dark");
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      /* Cool Slate Light Mode */
+      --bg-canvas: #EEF2F7;
+      --bg-surface: #FFFFFF;
+      --bg-subtle: #F4F7FA;
+      --nav-bg: rgba(255, 255, 255, 0.94);
+      --border-subtle: #D5DEE9;
+      --border-strong: #B8C5D6;
+      --text-primary: #0F172A;
+      --text-secondary: #475569;
+      --text-muted: #4E5D73;
+      --dot-grid-color: rgba(15, 23, 42, 0.12);
+
+      /* Primer: Emerald */
+      --primary-50: #ECFDF5;
+      --primary-100: #D1FAE5;
+      --primary-400: #34D399;
+      --primary-600: #047857;
+      --primary-700: #065F46;
+      --primary-text: #047857;
+      --text-on-primary: #FFFFFF;
+
+      /* Dark Editor Contrast */
+      --editor-bg: #0F172A;
+      --editor-elevated: #1E293B;
+      --editor-hover: #293548;
+      --editor-border: #334155;
+      --editor-text: #F1F5F9;
+      --editor-muted: #94A3B8;
+
+      /* Status & Aksen Semantik */
+      --hook-bg: #FEF2F2;
+      --hook-text: #B91C1C;
+      --info-bg: #EFF6FF;
+      --info-border: #BFDBFE;
+      --info-accent: #1D4ED8;
+      --warning-bg: #FEF3C7;
+      --status-warning: #92400E;
+      --status-error: #B91C1C;
+      --status-error-bg: #FEF2F2;
+      --status-error-border: #FCA5A5;
+      --amber-300: #FCD34D;
+
+      /* Spasi, Radius & Motion */
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --radius-xl: 20px;
+      --shadow-card: 0 18px 42px -14px rgba(15, 23, 42, 0.14), 0 2px 6px rgba(15, 23, 42, 0.06);
+      --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+      --dur-fast: 160ms;
+    }
+
+    [data-theme="dark"] {
+      --bg-canvas: #090E1A;
+      --bg-surface: #131C2E;
+      --bg-subtle: #1A253B;
+      --nav-bg: rgba(9, 14, 26, 0.92);
+      --border-subtle: #28354D;
+      --border-strong: #3B4C6B;
+      --text-primary: #F1F5F9;
+      --text-secondary: #CBD5E1;
+      --text-muted: #94A3B8;
+      --dot-grid-color: rgba(148, 163, 184, 0.15);
+
+      --primary-50: #064E3B;
+      --primary-100: #065F46;
+      --primary-400: #34D399;
+      --primary-600: #047857;
+      --primary-700: #065F46;
+      --primary-text: #6EE7B7;
+      --text-on-primary: #FFFFFF;
+
+      --editor-bg: #070B14;
+      --editor-elevated: #111827;
+      --editor-hover: #1E293B;
+      --editor-border: #263244;
+      --editor-text: #F1F5F9;
+      --editor-muted: #94A3B8;
+
+      --hook-bg: #450A0A;
+      --hook-text: #FCA5A5;
+      --info-bg: #172554;
+      --info-border: #1E40AF;
+      --info-accent: #93C5FD;
+      --warning-bg: #451A03;
+      --status-warning: #FDE68A;
+      --status-error: #FCA5A5;
+      --status-error-bg: #450A0A;
+      --status-error-border: #991B1B;
+
+      --shadow-card: 0 18px 42px -12px rgba(0, 0, 0, 0.55), 0 2px 6px rgba(0, 0, 0, 0.35);
+    }
+
+    body {
+      background-color: var(--bg-canvas);
+      background-image: radial-gradient(var(--dot-grid-color) 1.2px, transparent 1.2px);
+      background-size: 24px 24px;
+      color: var(--text-primary);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 180ms ease, color 180ms ease;
+    }
+
+    h1, h2, h3, .font-display {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      letter-spacing: -0.022em;
+    }
+
+    .font-mono, code, pre, textarea#outputArea {
+      font-family: ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+    }
+
+    .lucide-icon {
+      width: 18px;
+      height: 18px;
+      stroke-width: 1.5;
+      flex-shrink: 0;
+    }
+
+    .surface-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      box-shadow: 0 4px 14px -4px rgba(15, 23, 42, 0.07);
+      transition: transform var(--dur-fast) var(--ease-out), border-color var(--dur-fast) ease, background-color var(--dur-fast) ease;
+    }
+
+    .workspace-frame {
+      background-color: var(--bg-surface);
+      border: 1.5px solid var(--border-subtle);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-card);
+    }
+
+    .touch-target {
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .focus-ring:focus-visible {
+      outline: 2px solid var(--info-accent);
+      outline-offset: 2px;
+    }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 8px;
+      z-index: 50;
+      padding: 8px 16px;
+      border-radius: 10px;
+      background-color: var(--primary-600);
+      color: var(--text-on-primary);
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .skip-link:focus { left: 16px; }
+
+    .btn-primary,
+    .btn-secondary,
+    .btn-editor-secondary,
+    .btn-editor-prompt,
+    .preset-tab {
+      transition: background-color var(--dur-fast) ease, border-color var(--dur-fast) ease, color var(--dur-fast) ease, transform var(--dur-fast) var(--ease-out);
+    }
+
+    .btn-primary:active:not(:disabled),
+    .btn-secondary:active:not(:disabled),
+    .btn-editor-secondary:active:not(:disabled),
+    .btn-editor-prompt:active:not(:disabled),
+    .preset-tab:active:not(:disabled) {
+      transform: scale(0.98);
+    }
+
+    .dropzone {
+      border: 2px dashed var(--border-strong);
+      border-radius: var(--radius-lg);
+      background-color: var(--bg-subtle);
+      transition: border-color var(--dur-fast) ease, background-color var(--dur-fast) ease, transform var(--dur-fast) var(--ease-out);
+    }
+
+    .dropzone.dragover {
+      border-color: var(--primary-600);
+      background-color: var(--primary-50);
+      transform: scale(1.01);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .dropzone:hover {
+        border-color: var(--primary-600);
+        background-color: var(--primary-50);
+      }
+      .surface-card:hover {
+        border-color: var(--border-strong);
+      }
+    }
+
+    .btn-primary {
+      background-color: var(--primary-600);
+      color: var(--text-on-primary);
+      font-weight: 600;
+      border-radius: var(--radius-md);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background-color: var(--primary-700);
+    }
+
+    .btn-secondary {
+      background-color: var(--bg-surface);
+      color: var(--text-primary);
+      border: 1px solid var(--border-strong);
+      font-weight: 600;
+      border-radius: var(--radius-md);
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      background-color: var(--bg-subtle);
+    }
+
+    .editor-panel {
+      background-color: var(--editor-bg);
+      border: 1px solid var(--editor-border);
+      border-radius: var(--radius-lg);
+      color: var(--editor-text);
+    }
+
+    .compare-strip {
+      background-color: var(--editor-elevated);
+      border: 1px solid var(--editor-border);
+      border-radius: 12px;
+    }
+
+    .btn-editor-secondary {
+      background-color: var(--editor-elevated);
+      color: var(--editor-text);
+      border: 1px solid var(--editor-border);
+      font-weight: 600;
+      border-radius: 10px;
+    }
+
+    .btn-editor-secondary:hover:not(:disabled) {
+      background-color: var(--editor-hover);
+    }
+
+    .btn-editor-active {
+      background-color: #064E3B;
+      color: #A7F3D0;
+      border: 1px solid #059669;
+    }
+
+    .btn-editor-prompt {
+      background-color: var(--editor-elevated);
+      color: var(--amber-300);
+      border: 1px solid rgba(252, 211, 77, 0.35);
+      font-weight: 600;
+      border-radius: 10px;
+    }
+
+    .btn-editor-prompt:hover:not(:disabled) {
+      background-color: var(--editor-hover);
+    }
+
+    .compare-tablist {
+      display: inline-flex;
+      padding: 4px;
+      border-radius: 12px;
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border-subtle);
+      gap: 4px;
+    }
+
+    .compare-tab {
+      min-height: 44px;
+      padding: 0 14px;
+      border-radius: 9px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: background-color var(--dur-fast) ease, color var(--dur-fast) ease, border-color var(--dur-fast) ease;
+    }
+
+    .compare-tab:hover { color: var(--text-primary); }
+
+    .compare-tab[aria-selected="true"] {
+      background-color: var(--bg-surface);
+      color: var(--text-primary);
+      border-color: var(--border-strong);
+    }
+
+    .size-bar-track {
+      height: 10px;
+      border-radius: 999px;
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border-subtle);
+      overflow: hidden;
+    }
+
+    .size-bar-fill-before {
+      height: 100%;
+      width: 100%;
+      border-radius: 999px;
+      background-color: var(--hook-text);
+      transition: opacity var(--dur-fast) ease;
+    }
+
+    .size-bar-fill-after {
+      height: 100%;
+      width: 2%;
+      min-width: 10px;
+      border-radius: 999px;
+      background-color: var(--primary-text);
+      transition: opacity var(--dur-fast) ease;
+    }
+
+    [data-theme="dark"] .theme-icon-sun { display: block; }
+    [data-theme="dark"] .theme-icon-moon { display: none; }
+    html:not([data-theme="dark"]) .theme-icon-sun { display: none; }
+    html:not([data-theme="dark"]) .theme-icon-moon { display: block; }
+
+    .preset-tab {
+      min-height: 44px;
+      padding: 0 12px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 600;
+      background-color: var(--editor-elevated);
+      color: var(--editor-muted);
+      border: 1px solid var(--editor-border);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+    }
+
+    .preset-tab:hover {
+      color: var(--editor-text);
+      background-color: var(--editor-hover);
+      border-color: #475569;
+    }
+
+    .preset-tab[aria-pressed="true"] .lucide-icon {
+      color: currentColor !important;
+    }
+
+    .preset-tab[data-preset="umum"][aria-pressed="true"],
+    .preset-tab[data-preset="learn"][aria-pressed="true"] {
+      background-color: #064E3B;
+      color: #A7F3D0;
+      border-color: #34D399;
+    }
+
+    .preset-tab[data-preset="coding"][aria-pressed="true"] {
+      background-color: #172554;
+      color: #BFDBFE;
+      border-color: #60A5FA;
+    }
+
+    .preset-tab[data-preset="work"][aria-pressed="true"] {
+      background-color: #451A03;
+      color: #FDE68A;
+      border-color: #FBBF24;
+    }
+
+    textarea#outputArea {
+      background-color: transparent;
+      color: var(--editor-text);
+      border: 1px solid var(--editor-border);
+      border-radius: 12px;
+    }
+
+    textarea#outputArea::placeholder { color: var(--editor-muted); }
+
+    textarea#outputArea:focus {
+      outline: 2px solid var(--primary-400);
+      outline-offset: 0;
+      border-color: var(--primary-400);
+    }
+
+    @keyframes enter-once {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .load-enter {
+      animation: enter-once 200ms var(--ease-out) both;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body class="antialiased min-h-screen overflow-x-hidden">
+  <a href="#converter" class="skip-link">Lewati ke area konversi</a>
+
+  <!-- Navbar -->
+  <header class="sticky top-0 z-30 border-b" style="background-color: var(--nav-bg); border-color: var(--border-subtle); backdrop-filter: blur(10px);">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+      <a href="#" class="touch-target focus-ring flex items-center gap-2.5 font-display font-bold text-lg rounded-lg px-1" style="color: var(--text-primary);">
+        <span class="w-8 h-8 rounded-lg flex items-center justify-center font-mono text-sm font-extrabold" style="background-color: var(--primary-600); color: var(--text-on-primary);">#</span>
+        <span>Jadi<span style="color: var(--primary-text);">MD</span></span>
+      </a>
+      <div class="flex items-center gap-2.5">
+        <button
+          id="themeToggle"
+          type="button"
+          aria-label="Aktifkan mode gelap"
+          aria-pressed="false"
+          title="Ganti tema Light atau Dark"
+          class="touch-target focus-ring btn-secondary w-11 h-11 px-0 rounded-xl cursor-pointer"
+        >
+          <svg class="lucide-icon theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color: var(--text-muted);">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+          </svg>
+          <svg class="lucide-icon theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color: var(--text-muted);">
+            <circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>
+          </svg>
+        </button>
+        <a href="#converter" class="touch-target focus-ring btn-primary px-4 text-sm">
+          Ubah File
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 pt-12 pb-20 space-y-12">
+    <!-- 1. Hero Centered -->
+    <section class="load-enter text-center max-w-4xl mx-auto space-y-6">
+      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-medium" style="background-color: var(--primary-50); border: 1px solid var(--primary-100); color: var(--primary-text);">
+        Gratis, tanpa login, file tidak disimpan
+      </div>
+
+      <h1 class="text-3xl sm:text-[2.65rem] lg:text-[2.9rem] font-bold leading-[1.15] text-balance" style="color: var(--text-primary);">
+        <span class="block">Sering kena limit saat kirim PDF ke AI?</span>
+        <span class="block mt-1.5">
+          Ubah ke Markdown,
+          <span class="whitespace-nowrap underline decoration-2 underline-offset-[6px]" style="color: var(--primary-text);">pakai JadiMD dulu.</span>
+        </span>
+      </h1>
+
+      <p class="text-base sm:text-lg leading-relaxed max-w-2xl mx-auto text-balance" style="color: var(--text-secondary);">
+        Bersihkan kode layout dari PDF, PowerPoint, Word, Excel, dan CSV menjadi teks
+        <code class="font-mono text-sm px-1.5 py-0.5 rounded" style="background-color: var(--bg-surface); border: 1px solid var(--border-subtle); color: var(--text-primary);">Markdown (.md)</code>
+        polos agar ukuran dokumen lebih ringkas sebelum dikirim ke AI.
+      </p>
+
+      <div class="flex flex-wrap items-center justify-center gap-3 pt-1">
+        <a href="#converter" class="touch-target focus-ring btn-primary min-h-[48px] px-7 text-sm sm:text-base">
+          Ubah File ke Markdown
+        </a>
+        <a href="#perbandingan" class="touch-target focus-ring btn-secondary min-h-[48px] px-5 text-sm">
+          Lihat Perbandingan
+        </a>
+      </div>
+    </section>
+
+    <!-- 2. Workspace Converter (Mode 1: Single File) -->
+    <section id="converter" class="scroll-mt-24 space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+        <div class="flex flex-wrap items-center gap-2.5">
+          <span class="px-2.5 py-1 rounded-md text-xs font-semibold" style="background-color: var(--primary-50); border: 1px solid var(--primary-100); color: var(--primary-text);">Mode 1: satu file</span>
+          <h2 class="text-xl sm:text-2xl font-bold" style="color: var(--text-primary);">Buktikan langsung pakai file kamu</h2>
+        </div>
+        <span class="text-sm" style="color: var(--text-muted);">Preview teks, pilih preset prompt, dan bandingkan ukuran</span>
+      </div>
+
+      <div class="workspace-frame p-4 sm:p-6 grid lg:grid-cols-12 gap-6 items-stretch">
+        <!-- Box Kiri: Drag & Drop File -->
+        <div class="min-w-0 lg:col-span-5 flex flex-col justify-between gap-4">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-sm font-semibold" style="color: var(--text-primary);">1. Input dokumen</span>
+            <span class="text-xs" style="color: var(--text-muted);">Maks. 15 MB per file</span>
+          </div>
+
+          <div
+            id="dropzone"
+            role="button"
+            tabindex="0"
+            aria-label="Pilih atau seret file dokumen PDF, PPTX, DOCX, XLSX, CSV untuk dikonversi ke Markdown"
+            class="dropzone focus-ring flex-1 min-h-[260px] p-6 flex flex-col items-center justify-center text-center cursor-pointer"
+          >
+            <div class="w-12 h-12 rounded-xl flex items-center justify-center mb-3" style="background-color: var(--primary-50); border: 1px solid var(--primary-100); color: var(--primary-text);">
+              <svg class="lucide-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" x2="12" y1="3" y2="15"/>
+              </svg>
+            </div>
+            <p class="text-base font-semibold" style="color: var(--text-primary);">Seret dan lepas file ke sini</p>
+            <p class="text-sm mt-1" style="color: var(--text-secondary);">atau klik untuk memilih dari HP atau laptop</p>
+            <div class="flex flex-wrap justify-center gap-1.5 mt-4">
+              <span class="px-2.5 py-1 rounded-md text-xs font-mono" style="background-color: var(--bg-surface); border: 1px solid var(--border-subtle); color: var(--text-secondary);">.pdf</span>
+              <span class="px-2.5 py-1 rounded-md text-xs font-mono" style="background-color: var(--bg-surface); border: 1px solid var(--border-subtle); color: var(--text-secondary);">.pptx</span>
+              <span class="px-2.5 py-1 rounded-md text-xs font-mono" style="background-color: var(--bg-surface); border: 1px solid var(--border-subtle); color: var(--text-secondary);">.docx</span>
+              <span class="px-2.5 py-1 rounded-md text-xs font-mono" style="background-color: var(--bg-surface); border: 1px solid var(--border-subtle); color: var(--text-secondary);">.xlsx</span>
+              <span class="px-2.5 py-1 rounded-md text-xs font-mono" style="background-color: var(--bg-surface); border: 1px solid var(--border-subtle); color: var(--text-secondary);">.csv</span>
+            </div>
+            <input id="fileInput" type="file" accept=".pdf,.pptx,.docx,.xlsx,.csv,.html,.htm,.txt" hidden />
+          </div>
+
+          <div id="statusBox" role="status" aria-live="polite" class="text-sm px-4 py-3 rounded-xl border" style="background-color: var(--bg-subtle); border-color: var(--border-subtle); color: var(--text-secondary);">
+            Belum ada file dipilih. Seret file ke atas atau klik untuk memilih dari perangkat.
+          </div>
+        </div>
+
+        <!-- Box Kanan: Output Markdown (Dark Code Editor Contrast) -->
+        <div class="min-w-0 lg:col-span-7 editor-panel p-4 sm:p-5 flex flex-col gap-3.5">
+          <div class="flex flex-col gap-1">
+            <span class="text-sm font-semibold" style="color: var(--editor-text);">2. Hasil Markdown (.md)</span>
+            <div id="outputMeta" class="text-xs font-medium" style="color: var(--primary-400);">Menunggu file...</div>
+          </div>
+
+          <!-- Perbandingan Nyata: Asli vs Markdown -->
+          <div id="compareStrip" class="hidden compare-strip grid grid-cols-3 gap-2 p-3 text-left">
+            <div>
+              <div class="text-xs font-medium" style="color: var(--editor-muted);">File asli</div>
+              <div id="statOrigBytes" class="text-sm font-bold font-mono mt-0.5 tabular-nums" style="color: var(--editor-text);">-</div>
+            </div>
+            <div>
+              <div class="text-xs font-medium" style="color: var(--editor-muted);">Hasil .md</div>
+              <div class="flex flex-wrap items-baseline gap-1.5 mt-0.5">
+                <span id="statMdBytes" class="text-sm font-bold font-mono tabular-nums" style="color: var(--primary-400);">-</span>
+                <span id="statDelta" class="text-xs font-semibold" style="color: var(--amber-300);"></span>
+              </div>
+            </div>
+            <div>
+              <div class="text-xs font-medium" style="color: var(--editor-muted);">Estimasi token</div>
+              <div id="statTokens" class="text-sm font-bold font-mono mt-0.5 tabular-nums" style="color: var(--editor-text);">-</div>
+            </div>
+          </div>
+
+          <!-- Workflow Preset + Optimasi Token -->
+          <div class="space-y-2.5">
+            <div class="rounded-xl p-2.5 flex flex-wrap items-center justify-between gap-2" style="background-color: rgba(30, 41, 59, 0.55); border: 1px solid var(--editor-border);">
+              <div class="flex flex-wrap items-center gap-1.5" role="group" aria-label="Pilih kategori preset prompt">
+                <button type="button" class="preset-tab focus-ring" data-preset="umum" aria-pressed="true">
+                  <svg class="lucide-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color: var(--editor-muted);">
+                    <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/>
+                  </svg>
+                  <span>Umum</span>
+                </button>
+                <button type="button" class="preset-tab focus-ring" data-preset="learn" aria-pressed="false">
+                  <svg class="lucide-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color: var(--editor-muted);">
+                    <path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/>
+                  </svg>
+                  <span>Learn</span>
+                </button>
+                <button type="button" class="preset-tab focus-ring" data-preset="coding" aria-pressed="false">
+                  <svg class="lucide-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color: var(--editor-muted);">
+                    <path d="m18 16 4-4-4-4"/><path d="m6 8-4 4 4 4"/><path d="m14.5 4-5 16"/>
+                  </svg>
+                  <span>Coding</span>
+                </button>
+                <button type="button" class="preset-tab focus-ring" data-preset="work" aria-pressed="false">
+                  <svg class="lucide-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color: var(--editor-muted);">
+                    <path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/><rect width="20" height="14" x="2" y="6" rx="2"/>
+                  </svg>
+                  <span>Work</span>
+                </button>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-1.5">
+                <button id="btnUltraCompact" type="button" disabled aria-pressed="false" class="touch-target focus-ring btn-editor-secondary px-3 text-xs disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer">
+                  Ultra-Ringkas
+                </button>
+                <button id="btnSplit" type="button" disabled aria-pressed="false" class="touch-target focus-ring btn-editor-secondary px-3 text-xs disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer">
+                  Pecah Bagian
+                </button>
+              </div>
+            </div>
+
+            <p id="presetHint" class="rounded-lg px-3 py-2 text-xs font-medium" style="background-color: rgba(6, 78, 59, 0.35); border: 1px solid rgba(52, 211, 153, 0.35); color: #A7F3D0;">
+              Prompt Umum: pahami isi dokumen dan jawab terstruktur.
+            </p>
+          </div>
+
+          <!-- Navigasi Bagian -->
+          <div id="chunkBar" class="hidden flex flex-wrap items-center justify-between gap-2 px-3 py-2 rounded-xl" style="background-color: var(--editor-elevated); border: 1px solid var(--editor-border);">
+            <span id="chunkInfo" class="text-xs font-medium" style="color: var(--editor-text);">Bagian 1 dari 1</span>
+            <div class="flex items-center gap-2">
+              <button id="btnPrevChunk" type="button" class="touch-target focus-ring btn-editor-secondary px-3 text-xs disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer">Sebelumnya</button>
+              <button id="btnNextChunk" type="button" class="touch-target focus-ring btn-editor-secondary px-3 text-xs disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer">Berikutnya</button>
+            </div>
+          </div>
+
+          <label for="outputArea" class="sr-only">Hasil teks Markdown</label>
+          <textarea
+            id="outputArea"
+            readonly
+            placeholder="Hasil teks Markdown akan muncul di sini. Kamu bisa seleksi manual, aktifkan Ultra-Ringkas, pilih preset, atau Download .md."
+            class="flex-1 min-h-[260px] w-full p-4 font-mono text-xs sm:text-sm leading-relaxed resize-none"
+          ></textarea>
+
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex flex-wrap items-center gap-2">
+              <button id="btnCopy" type="button" disabled class="touch-target focus-ring btn-editor-secondary px-3 text-xs disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer">
+                Copy Teks
+              </button>
+              <button id="btnCopyPrompt" type="button" disabled class="touch-target focus-ring btn-editor-prompt px-3 text-xs disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer">
+                Copy + Prompt (Umum)
+              </button>
+              <button id="btnDownload" type="button" disabled class="touch-target focus-ring btn-primary px-3.5 text-xs disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer">
+                Download .md
+              </button>
+              <button id="btnDownloadTxt" type="button" disabled class="touch-target focus-ring btn-editor-secondary px-3 text-xs disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer">
+                Download .txt
+              </button>
+            </div>
+            <button id="btnReset" type="button" disabled aria-label="Kosongkan hasil" class="touch-target focus-ring btn-editor-secondary px-3 text-xs disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer">
+              Reset
+            </button>
+          </div>
+
+          <!-- Aksi Lanjutan Setelah Convert Single Selesai -->
+          <div id="singleNextActions" class="hidden rounded-xl p-3.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3" style="background-color: var(--editor-elevated); border: 1px solid #059669;">
+            <span class="text-xs font-semibold" style="color: #A7F3D0;">Konversi selesai. Lanjut ke file lain atau mode batch.</span>
+            <div class="flex flex-wrap gap-2">
+              <button id="btnConvertAgain" type="button" class="touch-target focus-ring btn-editor-secondary px-3.5 text-xs cursor-pointer">
+                Convert Lagi (1 File)
+              </button>
+              <a id="btnGoMulti" href="#multi-converter" class="touch-target focus-ring btn-primary px-4 text-xs">
+                Convert Sekaligus Banyak
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2B. Box Khusus Download Multiple .md -->
+    <section id="multi-converter" aria-labelledby="multi-heading" class="scroll-mt-24 space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+        <div class="flex flex-wrap items-center gap-2.5">
+          <span class="px-2.5 py-1 rounded-md text-xs font-semibold" style="background-color: var(--info-bg); border: 1px solid var(--info-border); color: var(--info-accent);">Mode 2: banyak file</span>
+          <h2 id="multi-heading" class="text-xl sm:text-2xl font-bold" style="color: var(--text-primary);">Konversi Banyak File Sekaligus</h2>
+        </div>
+        <span class="text-sm" style="color: var(--text-muted);">Unduh masing-masing .md atau gabung jadi 1 file</span>
+      </div>
+
+      <div class="workspace-frame p-4 sm:p-6 grid lg:grid-cols-12 gap-6 items-stretch">
+        <div class="min-w-0 lg:col-span-5 flex flex-col justify-between gap-4">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-sm font-semibold" style="color: var(--text-primary);">Input banyak dokumen</span>
+            <span class="text-xs" style="color: var(--text-muted);">Maks. 15 MB per file</span>
+          </div>
+
+          <div
+            id="multiDropzone"
+            role="button"
+            tabindex="0"
+            aria-label="Pilih atau seret banyak file dokumen sekaligus untuk dikonversi menjadi beberapa file Markdown"
+            class="dropzone focus-ring flex-1 min-h-[220px] p-6 flex flex-col items-center justify-center text-center cursor-pointer"
+          >
+            <div class="w-12 h-12 rounded-xl flex items-center justify-center mb-3" style="background-color: var(--primary-50); border: 1px solid var(--primary-100); color: var(--primary-text);">
+              <svg class="lucide-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 12h4"/><path d="M12 10v4"/>
+              </svg>
+            </div>
+            <p class="text-base font-semibold" style="color: var(--text-primary);">Seret banyak file ke sini</p>
+            <p class="text-sm mt-1" style="color: var(--text-secondary);">atau klik untuk pilih beberapa file sekaligus</p>
+            <div class="flex flex-wrap justify-center gap-1.5 mt-4">
+              <span class="px-2.5 py-1 rounded-md text-xs font-mono" style="background-color: var(--bg-surface); border: 1px solid var(--border-subtle); color: var(--text-secondary);">Multi .pdf / .pptx / .docx / .xlsx / .csv</span>
+            </div>
+            <input id="multiFileInput" type="file" multiple accept=".pdf,.pptx,.docx,.xlsx,.csv,.html,.htm,.txt" hidden />
+          </div>
+
+          <div id="multiStatusBox" role="status" aria-live="polite" class="text-sm px-4 py-3 rounded-xl border" style="background-color: var(--bg-subtle); border-color: var(--border-subtle); color: var(--text-secondary);">
+            Belum ada batch dipilih. Seret 2 file atau lebih untuk mulai konversi massal.
+          </div>
+        </div>
+
+        <div class="min-w-0 lg:col-span-7 editor-panel p-4 sm:p-5 flex flex-col justify-between gap-4">
+          <div class="space-y-3">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+              <div>
+                <span class="text-sm font-semibold" style="color: var(--editor-text);">Daftar hasil Markdown (.md)</span>
+                <div id="multiSummary" class="text-xs font-medium mt-0.5" style="color: var(--primary-400);">Menunggu file batch...</div>
+              </div>
+              <div class="flex flex-wrap gap-2">
+                <button id="btnMultiDownloadAll" type="button" disabled class="touch-target focus-ring btn-primary px-4 text-xs disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer">
+                  Download Semua (.md)
+                </button>
+                <button id="btnMultiMerge" type="button" disabled class="touch-target focus-ring btn-editor-prompt px-3.5 text-xs disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer">
+                  Gabung Jadi 1 .md
+                </button>
+                <button id="btnMultiReset" type="button" disabled class="touch-target focus-ring btn-editor-secondary px-3 text-xs disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer">
+                  Reset
+                </button>
+              </div>
+            </div>
+
+            <div id="multiResultList" class="space-y-2 max-h-[260px] overflow-y-auto pr-1">
+              <div class="rounded-xl p-4 text-xs font-mono text-center" style="border: 1px dashed var(--editor-border); color: var(--editor-muted);">
+                Daftar file .md hasil konversi akan muncul di sini. Setiap file bisa diunduh satuan atau semuanya sekaligus.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2C. Perbandingan Nyata Before vs After (Interactive Tabs + Visual Size Bar) -->
+    <section id="perbandingan" aria-labelledby="compare-heading" class="scroll-mt-24 space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-2">
+        <div class="space-y-1">
+          <span class="text-xs font-medium" style="color: var(--text-muted);">Uji sampel deck-saas.pptx</span>
+          <h2 id="compare-heading" class="text-xl sm:text-2xl font-bold" style="color: var(--text-primary);">Perbandingan Before vs After</h2>
+        </div>
+        <span class="text-sm" style="color: var(--text-muted);">Contoh hasil uji nyata file sampel di JadiMD</span>
+      </div>
+
+      <div class="workspace-frame p-4 sm:p-6 space-y-5">
+        <div class="rounded-xl p-4 sm:p-5 space-y-4" style="background-color: var(--bg-subtle); border: 1px solid var(--border-subtle);">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-xs font-semibold" style="color: var(--text-primary);">Perbandingan ukuran file sampel (deck-saas.pptx)</span>
+            <span class="font-mono text-xs font-medium tabular-nums" style="color: var(--text-secondary);">28.7 KB &rarr; 334 B</span>
+          </div>
+
+          <div class="space-y-3">
+            <div id="sizeRowBefore" class="space-y-1.5">
+              <div class="flex items-center justify-between gap-2 text-xs">
+                <span class="font-semibold" style="color: var(--text-primary);">Before: XML mentah (.pptx)</span>
+                <span class="font-mono font-medium tabular-nums" style="color: var(--hook-text);"><span id="countBefore">28.7</span> KB (29.389 B)</span>
+              </div>
+              <div class="size-bar-track" aria-hidden="true">
+                <div class="size-bar-fill-before"></div>
+              </div>
+            </div>
+
+            <div id="sizeRowAfter" class="space-y-1.5">
+              <div class="flex items-center justify-between gap-2 text-xs">
+                <span class="font-semibold" style="color: var(--text-primary);">After: Markdown (.md)</span>
+                <span class="font-mono font-medium tabular-nums" style="color: var(--primary-text);"><span id="countAfter">334</span> B (~83 token)</span>
+              </div>
+              <div class="size-bar-track" aria-hidden="true">
+                <div class="size-bar-fill-after"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+          <div class="compare-tablist" role="tablist" aria-label="Pilih tampilan perbandingan Before atau After">
+            <button id="tabCompareBefore" type="button" role="tab" aria-selected="true" aria-controls="panelCompareBefore" class="compare-tab touch-target focus-ring">
+              Before: XML Mentah
+            </button>
+            <button id="tabCompareAfter" type="button" role="tab" aria-selected="false" aria-controls="panelCompareAfter" class="compare-tab touch-target focus-ring">
+              After: Markdown .md
+            </button>
+          </div>
+          <span class="font-mono text-xs tabular-nums" style="color: var(--text-muted);">Sampel: 2 slide presentasi</span>
+        </div>
+
+        <article id="panelCompareBefore" role="tabpanel" aria-labelledby="tabCompareBefore" class="surface-card p-5 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <span class="px-2.5 py-1 rounded-md text-xs font-semibold" style="background-color: var(--hook-bg); color: var(--hook-text);">Before: file mentah</span>
+            <span class="text-xs font-mono" style="color: var(--text-muted);">deck-saas.pptx (28.7 KB)</span>
+          </div>
+          <h3 class="text-base font-bold" style="color: var(--text-primary);">Penuh XML layout, font, dan metadata slide</h3>
+          <p class="text-sm leading-relaxed" style="color: var(--text-secondary);">
+            Saat dikirim mentah ke AI, dokumen membawa struktur XML biner, koordinat posisi kotak teks, tema warna, dan properti slide yang tidak dibutuhkan untuk menjawab pertanyaan.
+          </p>
+          <div class="rounded-xl p-3.5 font-mono text-xs overflow-x-auto" style="background-color: var(--bg-subtle); border: 1px solid var(--border-subtle); color: var(--text-secondary);">
+            &lt;p:sld&gt;&lt;p:cSld&gt;&lt;p:spTree&gt;&lt;a:txBody&gt;...28.7 KB XML biner...
+          </div>
+        </article>
+
+        <article id="panelCompareAfter" role="tabpanel" aria-labelledby="tabCompareAfter" class="hidden editor-panel p-5 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <span class="px-2.5 py-1 rounded-md text-xs font-semibold" style="background-color: #064E3B; color: #A7F3D0;">After: Markdown (.md)</span>
+            <span class="text-xs font-mono" style="color: var(--primary-400);">334 B (~83 token)</span>
+          </div>
+          <h3 class="text-base font-bold" style="color: var(--editor-text);">Teks polos terstruktur, siap langsung di-prompt</h3>
+          <pre class="rounded-xl p-3.5 font-mono text-xs overflow-x-auto leading-relaxed" style="background-color: var(--editor-elevated); border: 1px solid var(--editor-border); color: var(--editor-text);"># Strategi Pertumbuhan Produk SaaS
+Fokus Fase 1: Zero Friction
+Tanpa login, langsung coba di halaman utama</pre>
+        </article>
+      </div>
+    </section>
+
+    <!-- 3. Cara Kerja & Privasi -->
+    <section aria-labelledby="how-heading" class="space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1">
+        <h2 id="how-heading" class="text-xl sm:text-2xl font-bold" style="color: var(--text-primary);">Kenapa perlu diubah ke Markdown dulu</h2>
+        <span class="text-sm" style="color: var(--text-muted);">Ringkas, aman, dan langsung terasa di chat AI</span>
+      </div>
+
+      <div class="grid sm:grid-cols-3 gap-4">
+        <article class="surface-card p-6 space-y-2">
+          <span class="text-xs font-semibold" style="color: var(--hook-text);">Masalahnya</span>
+          <h3 class="text-base font-bold" style="color: var(--text-primary);">File mentah makan banyak token</h3>
+          <p class="text-sm leading-relaxed" style="color: var(--text-secondary);">
+            PDF dan PPT membawa koordinat tata letak, font, dan elemen visual. Saat dikirim mentah, AI ikut memproses semua beban itu.
+          </p>
+        </article>
+
+        <article class="surface-card p-6 space-y-2">
+          <span class="text-xs font-semibold" style="color: var(--info-accent);">Cara kerja</span>
+          <h3 class="text-base font-bold" style="color: var(--text-primary);">Disaring jadi Markdown bersih</h3>
+          <p class="text-sm leading-relaxed" style="color: var(--text-secondary);">
+            Isi teks, judul, daftar poin, dan tabel diekstrak menjadi teks polos berstruktur (.md) tanpa elemen yang tidak perlu.
+          </p>
+        </article>
+
+        <article class="surface-card p-6 space-y-2">
+          <span class="text-xs font-semibold" style="color: var(--primary-text);">Privasi</span>
+          <h3 class="text-base font-bold" style="color: var(--text-primary);">File langsung dihapus</h3>
+          <p class="text-sm leading-relaxed" style="color: var(--text-secondary);">
+            Dokumen hanya diproses sementara untuk ekstraksi Markdown, lalu langsung terhapus otomatis dari server.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 4. Panduan Workflow Singkat per Kategori -->
+    <section aria-labelledby="workflow-heading" class="space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1">
+        <h2 id="workflow-heading" class="text-xl sm:text-2xl font-bold" style="color: var(--text-primary);">Alur kerja sesuai jenis dokumen</h2>
+        <span class="text-sm" style="color: var(--text-muted);">Pilih preset sesuai jenis dokumen kamu</span>
+      </div>
+
+      <div class="grid sm:grid-cols-3 gap-4">
+        <article class="surface-card p-6 space-y-2">
+          <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-semibold" style="background-color: var(--primary-50); color: var(--primary-text);">
+            <svg class="lucide-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/>
+            </svg>
+            <span>Learn</span>
+          </div>
+          <h3 class="text-base font-bold" style="color: var(--text-primary);">Materi kuliah, jurnal, dan tugas</h3>
+          <p class="text-sm leading-relaxed" style="color: var(--text-secondary);">
+            Ubah slide <code class="font-mono text-xs px-1 py-0.5 rounded" style="background-color: var(--bg-subtle);">.pptx</code> atau jurnal <code class="font-mono text-xs px-1 py-0.5 rounded" style="background-color: var(--bg-subtle);">.pdf</code> ke <code class="font-mono text-xs px-1 py-0.5 rounded" style="background-color: var(--bg-subtle);">.md</code>, aktifkan <strong>Learn</strong>, lalu klik <strong>Copy + Prompt</strong>.
+          </p>
+        </article>
+
+        <article class="surface-card p-6 space-y-2">
+          <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-semibold" style="background-color: var(--info-bg); color: var(--info-accent);">
+            <svg class="lucide-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m18 16 4-4-4-4"/><path d="m6 8-4 4 4 4"/><path d="m14.5 4-5 16"/>
+            </svg>
+            <span>Coding</span>
+          </div>
+          <h3 class="text-base font-bold" style="color: var(--text-primary);">Spec API, PRD, dan skema data</h3>
+          <p class="text-sm leading-relaxed" style="color: var(--text-secondary);">
+            Konversi spec <code class="font-mono text-xs px-1 py-0.5 rounded" style="background-color: var(--bg-subtle);">.pdf</code>/<code class="font-mono text-xs px-1 py-0.5 rounded" style="background-color: var(--bg-subtle);">.docx</code> atau tabel <code class="font-mono text-xs px-1 py-0.5 rounded" style="background-color: var(--bg-subtle);">.csv</code> ke <code class="font-mono text-xs px-1 py-0.5 rounded" style="background-color: var(--bg-subtle);">.md</code>, lalu pilih <strong>Coding</strong> untuk mengekstrak kebutuhan teknis.
+          </p>
+        </article>
+
+        <article class="surface-card p-6 space-y-2">
+          <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-semibold" style="background-color: var(--warning-bg); color: var(--status-warning);">
+            <svg class="lucide-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/><rect width="20" height="14" x="2" y="6" rx="2"/>
+            </svg>
+            <span>Work</span>
+          </div>
+          <h3 class="text-base font-bold" style="color: var(--text-primary);">Laporan, proposal, dan notulen</h3>
+          <p class="text-sm leading-relaxed" style="color: var(--text-secondary);">
+            Untuk dokumen kerja yang panjang, nyalakan <strong>Ultra-Ringkas</strong> dan <strong>Pecah Bagian</strong> agar bisa dikirim bertahap.
+          </p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t py-6 px-4 text-center text-xs" style="border-color: var(--border-subtle); color: var(--text-muted);">
+    JadiMD — Konversi dokumen ke Markdown sebelum dikirim ke AI.
+  </footer>
+
+  <script>
+    const themeToggle = document.getElementById("themeToggle");
+    function syncThemeButton() {
+      const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+      themeToggle.setAttribute("aria-pressed", String(isDark));
+      themeToggle.setAttribute("aria-label", isDark ? "Aktifkan mode terang" : "Aktifkan mode gelap");
+    }
+    syncThemeButton();
+    themeToggle.addEventListener("click", () => {
+      const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+      if (isDark) {
+        document.documentElement.removeAttribute("data-theme");
+        try { localStorage.setItem("hemat-token-theme", "light"); } catch (e) {}
+      } else {
+        document.documentElement.setAttribute("data-theme", "dark");
+        try { localStorage.setItem("hemat-token-theme", "dark"); } catch (e) {}
+      }
+      syncThemeButton();
+    });
+
+    const dropzone = document.getElementById("dropzone");
+    const fileInput = document.getElementById("fileInput");
+    const statusBox = document.getElementById("statusBox");
+    const outputArea = document.getElementById("outputArea");
+    const outputMeta = document.getElementById("outputMeta");
+    const compareStrip = document.getElementById("compareStrip");
+    const statOrigBytes = document.getElementById("statOrigBytes");
+    const statMdBytes = document.getElementById("statMdBytes");
+    const statDelta = document.getElementById("statDelta");
+    const statTokens = document.getElementById("statTokens");
+    const btnCopy = document.getElementById("btnCopy");
+    const btnCopyPrompt = document.getElementById("btnCopyPrompt");
+    const btnDownload = document.getElementById("btnDownload");
+    const btnDownloadTxt = document.getElementById("btnDownloadTxt");
+    const btnReset = document.getElementById("btnReset");
+    const btnUltraCompact = document.getElementById("btnUltraCompact");
+    const btnSplit = document.getElementById("btnSplit");
+    const chunkBar = document.getElementById("chunkBar");
+    const chunkInfo = document.getElementById("chunkInfo");
+    const btnPrevChunk = document.getElementById("btnPrevChunk");
+    const btnNextChunk = document.getElementById("btnNextChunk");
+    const presetTabs = document.querySelectorAll(".preset-tab");
+    const presetHint = document.getElementById("presetHint");
+
+    let rawMarkdown = "";
+    let currentFilename = "hasil.md";
+    let currentOrigBytes = 0;
+    let isProcessing = false;
+    let ultraCompactOn = false;
+    let splitOn = false;
+    let currentChunks = [];
+    let currentChunkIndex = 0;
+    let activePreset = "umum";
+
+    const MAX_BYTES = 15 * 1024 * 1024;
+    const CHUNK_CHAR_LIMIT = 10000;
+    const ALLOWED_EXT = [".pdf", ".pptx", ".docx", ".xlsx", ".csv", ".html", ".htm", ".txt"];
+
+    const PRESET_CONFIG = {
+      umum: {
+        label: "Umum",
+        hint: "Prompt Umum: pahami isi dokumen dan jawab terstruktur.",
+        buildPrompt: (name, text) =>
+          `Berikut adalah isi dokumen "${name}" dalam format Markdown. Pahami konteksnya dan jawab secara terstruktur, ringkas, dan konsisten berdasarkan isi dokumen ini:\n\n---\n\n${text}`
+      },
+      learn: {
+        label: "Learn",
+        hint: "Prompt Learn: rangkum poin inti, jelaskan istilah, dan buat 5 soal latihan.",
+        buildPrompt: (name, text) =>
+          `Saya sedang mempelajari dokumen "${name}" (format Markdown). Tolong:\n1. Rangkum poin-poin inti dengan bahasa yang mudah dipahami.\n2. Jelaskan istilah atau konsep penting yang muncul.\n3. Buat 5 soal latihan singkat beserta kunci jawabannya berdasarkan isi dokumen ini:\n\n---\n\n${text}`
+      },
+      coding: {
+        label: "Coding",
+        hint: "Prompt Coding: ekstrak arsitektur, checklist implementasi, dan edge-case.",
+        buildPrompt: (name, text) =>
+          `Berikut adalah dokumen teknis "${name}" dalam format Markdown. Tolong ekstrak:\n1. Ringkasan arsitektur, entitas data, atau alur sistem.\n2. Daftar kebutuhan teknis / checklist implementasi yang bisa langsung dikerjakan.\n3. Potensi edge-case atau bagian yang masih ambigu dari dokumen ini:\n\n---\n\n${text}`
+      },
+      work: {
+        label: "Work",
+        hint: "Prompt Work: susun ringkasan eksekutif, angka kunci, dan action items.",
+        buildPrompt: (name, text) =>
+          `Berikut adalah dokumen kerja "${name}" dalam format Markdown. Tolong susun:\n1. Ringkasan eksekutif (maksimal 5 poin utama).\n2. Angka, keputusan, atau temuan kunci.\n3. Daftar action items beserta prioritas/tenggat jika tercantum di dokumen:\n\n---\n\n${text}`
+      }
+    };
+
+    const PRESET_STYLES = {
+      umum: { bg: "rgba(6, 78, 59, 0.35)", border: "rgba(52, 211, 153, 0.35)", color: "#A7F3D0" },
+      learn: { bg: "rgba(6, 78, 59, 0.45)", border: "rgba(52, 211, 153, 0.45)", color: "#A7F3D0" },
+      coding: { bg: "rgba(23, 37, 84, 0.55)", border: "rgba(96, 165, 250, 0.45)", color: "#BFDBFE" },
+      work: { bg: "rgba(69, 26, 3, 0.55)", border: "rgba(251, 191, 36, 0.45)", color: "#FDE68A" }
+    };
+
+    presetTabs.forEach((tab) => {
+      tab.addEventListener("click", () => {
+        activePreset = tab.dataset.preset;
+        presetTabs.forEach((t) => t.setAttribute("aria-pressed", String(t === tab)));
+        btnCopyPrompt.textContent = `Copy + Prompt (${PRESET_CONFIG[activePreset].label})`;
+        presetHint.textContent = PRESET_CONFIG[activePreset].hint;
+        const st = PRESET_STYLES[activePreset] || PRESET_STYLES.umum;
+        presetHint.style.backgroundColor = st.bg;
+        presetHint.style.borderColor = st.border;
+        presetHint.style.color = st.color;
+      });
+    });
+
+    dropzone.addEventListener("click", () => {
+      if (!isProcessing) fileInput.click();
+    });
+    dropzone.addEventListener("keydown", (e) => {
+      if ((e.key === "Enter" || e.key === " ") && !isProcessing) {
+        e.preventDefault();
+        fileInput.click();
+      }
+    });
+    dropzone.addEventListener("dragover", (e) => {
+      e.preventDefault();
+      if (!isProcessing) dropzone.classList.add("dragover");
+    });
+    dropzone.addEventListener("dragleave", () => dropzone.classList.remove("dragover"));
+    dropzone.addEventListener("drop", (e) => {
+      e.preventDefault();
+      dropzone.classList.remove("dragover");
+      if (!isProcessing && e.dataTransfer.files.length) {
+        processFile(e.dataTransfer.files[0]);
+      }
+    });
+    fileInput.addEventListener("change", (e) => {
+      if (e.target.files.length) processFile(e.target.files[0]);
+    });
+
+    function formatBytes(bytes) {
+      if (bytes < 1024) return bytes + " B";
+      if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + " KB";
+      return (bytes / (1024 * 1024)).toFixed(2) + " MB";
+    }
+
+    function compactMarkdown(text) {
+      return text
+        .replace(/\r\n/g, "\n")
+        .split("\n")
+        .map((line) => line.replace(/[ \t]+$/g, ""))
+        .join("\n")
+        .replace(/\n{3,}/g, "\n\n")
+        .replace(/([-_*]){6,}/g, "---")
+        .trim();
+    }
+
+    function splitIntoChunks(text, limit) {
+      if (text.length <= limit) return [text];
+      const paragraphs = text.split(/\n\n+/);
+      const chunks = [];
+      let current = "";
+      for (const p of paragraphs) {
+        if (p.length > limit) {
+          if (current.trim()) {
+            chunks.push(current.trim());
+            current = "";
+          }
+          for (let i = 0; i < p.length; i += limit) {
+            chunks.push(p.slice(i, i + limit).trim());
+          }
+          continue;
+        }
+        if ((current + "\n\n" + p).length > limit && current) {
+          chunks.push(current.trim());
+          current = p;
+        } else {
+          current = current ? current + "\n\n" + p : p;
+        }
+      }
+      if (current.trim()) chunks.push(current.trim());
+      return chunks.length ? chunks : [text];
+    }
+
+    function getProcessedFullText() {
+      if (!rawMarkdown) return "";
+      return ultraCompactOn ? compactMarkdown(rawMarkdown) : rawMarkdown;
+    }
+
+    function getActiveDisplayText() {
+      const full = getProcessedFullText();
+      if (!full) return "";
+      if (!splitOn) return full;
+      currentChunks = splitIntoChunks(full, CHUNK_CHAR_LIMIT);
+      if (currentChunkIndex >= currentChunks.length) currentChunkIndex = 0;
+      return currentChunks[currentChunkIndex] || full;
+    }
+
+    function refreshEditorView() {
+      const full = getProcessedFullText();
+      if (!full) return;
+
+      const display = getActiveDisplayText();
+      outputArea.value = display;
+      outputArea.scrollTop = 0;
+
+      const fullBytes = new TextEncoder().encode(full).length;
+      const estTokens = Math.max(1, Math.round(full.length / 4));
+      const diff = currentOrigBytes > 0 ? Math.round((1 - fullBytes / currentOrigBytes) * 100) : 0;
+      const diffText = diff > 0 ? `, lebih ringan ${diff}%` : "";
+
+      outputMeta.textContent = `${currentFilename} • ${formatBytes(currentOrigBytes)} → ${formatBytes(fullBytes)} (~${estTokens.toLocaleString("id-ID")} token${diffText})`;
+      outputMeta.style.color = "var(--primary-400)";
+
+      compareStrip.classList.remove("hidden");
+      statOrigBytes.textContent = formatBytes(currentOrigBytes);
+      statMdBytes.textContent = formatBytes(fullBytes);
+      statDelta.textContent = diff > 0 ? `(-${diff}%)` : "";
+      statTokens.textContent = `~${estTokens.toLocaleString("id-ID")}`;
+
+      if (splitOn) {
+        chunkBar.classList.remove("hidden");
+        chunkInfo.textContent = `Bagian ${currentChunkIndex + 1} dari ${currentChunks.length} (~${Math.max(1, Math.round(display.length / 4)).toLocaleString("id-ID")} token)`;
+        btnPrevChunk.disabled = currentChunkIndex === 0;
+        btnNextChunk.disabled = currentChunkIndex >= currentChunks.length - 1;
+      } else {
+        chunkBar.classList.add("hidden");
+      }
+    }
+
+    function toBase64(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => {
+          const result = reader.result || "";
+          const commaIdx = result.indexOf(",");
+          resolve(commaIdx >= 0 ? result.slice(commaIdx + 1) : result);
+        };
+        reader.onerror = () => reject(new Error("Gagal membaca file dari perangkat."));
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function setActionsEnabled(enabled) {
+      btnCopy.disabled = !enabled;
+      btnCopyPrompt.disabled = !enabled;
+      btnDownload.disabled = !enabled;
+      btnDownloadTxt.disabled = !enabled;
+      btnReset.disabled = !enabled;
+      btnUltraCompact.disabled = !enabled;
+      btnSplit.disabled = !enabled;
+    }
+
+    function showStatus(type, message) {
+      statusBox.textContent = "";
+      statusBox.style.backgroundColor =
+        type === "error" ? "var(--status-error-bg)" :
+        type === "success" ? "var(--primary-50)" :
+        "var(--bg-subtle)";
+      statusBox.style.borderColor =
+        type === "error" ? "var(--status-error-border)" :
+        type === "success" ? "var(--primary-100)" :
+        "var(--border-subtle)";
+
+      const span = document.createElement("span");
+      span.style.color =
+        type === "error" ? "var(--status-error)" :
+        type === "success" ? "var(--primary-text)" :
+        "var(--text-secondary)";
+      span.textContent = message;
+      statusBox.appendChild(span);
+    }
+
+    function setOutput(filename, mdText, origBytes) {
+      rawMarkdown = mdText;
+      currentFilename = filename.replace(/\.[^/.]+$/, "") + ".md";
+      currentOrigBytes = origBytes;
+      currentChunkIndex = 0;
+
+      setActionsEnabled(true);
+      refreshEditorView();
+    }
+
+    function resetWorkspace() {
+      rawMarkdown = "";
+      currentFilename = "hasil.md";
+      currentOrigBytes = 0;
+      ultraCompactOn = false;
+      splitOn = false;
+      currentChunks = [];
+      currentChunkIndex = 0;
+
+      btnUltraCompact.setAttribute("aria-pressed", "false");
+      btnUltraCompact.classList.remove("btn-editor-active");
+      btnSplit.setAttribute("aria-pressed", "false");
+      btnSplit.classList.remove("btn-editor-active");
+      chunkBar.classList.add("hidden");
+      compareStrip.classList.add("hidden");
+      document.getElementById("singleNextActions").classList.add("hidden");
+
+      outputArea.value = "";
+      fileInput.value = "";
+      outputMeta.textContent = "Menunggu file...";
+      outputMeta.style.color = "var(--primary-400)";
+      setActionsEnabled(false);
+      showStatus("idle", "Belum ada file dipilih. Seret file ke atas atau klik untuk memilih dari perangkat.");
+    }
+
+    btnUltraCompact.addEventListener("click", () => {
+      ultraCompactOn = !ultraCompactOn;
+      btnUltraCompact.setAttribute("aria-pressed", String(ultraCompactOn));
+      btnUltraCompact.classList.toggle("btn-editor-active", ultraCompactOn);
+      refreshEditorView();
+    });
+
+    btnSplit.addEventListener("click", () => {
+      splitOn = !splitOn;
+      currentChunkIndex = 0;
+      btnSplit.setAttribute("aria-pressed", String(splitOn));
+      btnSplit.classList.toggle("btn-editor-active", splitOn);
+      refreshEditorView();
+    });
+
+    btnPrevChunk.addEventListener("click", () => {
+      if (currentChunkIndex > 0) {
+        currentChunkIndex--;
+        refreshEditorView();
+      }
+    });
+
+    btnNextChunk.addEventListener("click", () => {
+      if (currentChunkIndex < currentChunks.length - 1) {
+        currentChunkIndex++;
+        refreshEditorView();
+      }
+    });
+
+    async function processFile(file) {
+      const ext = "." + (file.name.split(".").pop() || "").toLowerCase();
+      if (!ALLOWED_EXT.includes(ext)) {
+        showStatus("error", `Format "${ext}" belum didukung. Pilih file .pdf, .pptx, .docx, .xlsx, atau .csv.`);
+        return;
+      }
+      if (file.size === 0) {
+        showStatus("error", `File "${file.name}" kosong (0 byte). Pilih file dokumen yang berisi teks.`);
+        return;
+      }
+      if (file.size > MAX_BYTES) {
+        showStatus("error", `File "${file.name}" (${formatBytes(file.size)}) melebihi batas 15 MB. Kompres atau pecah file dulu sebelum upload.`);
+        return;
+      }
+
+      isProcessing = true;
+      document.getElementById("singleNextActions").classList.add("hidden");
+      dropzone.setAttribute("aria-busy", "true");
+      dropzone.setAttribute("aria-disabled", "true");
+      setActionsEnabled(false);
+      showStatus("loading", `Sedang mengonversi "${file.name}" ke Markdown...`);
+      outputMeta.textContent = "Mengonversi dokumen...";
+      outputMeta.style.color = "var(--amber-300)";
+
+      try {
+        const base64 = await toBase64(file);
+        const res = await fetch("/convert", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ filename: file.name, data: base64 })
+        });
+
+        let data;
+        try {
+          data = await res.json();
+        } catch {
+          throw new Error(`Server merespons status ${res.status}. Coba lagi beberapa saat.`);
+        }
+
+        if (!res.ok || !data.ok) {
+          showStatus("error", data.error || "Gagal memproses file. Pastikan file tidak rusak atau terenkripsi password.");
+          outputMeta.textContent = "Gagal memproses";
+          outputMeta.style.color = "#FCA5A5";
+          return;
+        }
+
+        if (!data.markdown || !data.markdown.trim()) {
+          showStatus("error", "Teks tidak ditemukan di dokumen ini (kemungkinan PDF hasil scan gambar). Coba file dengan teks yang bisa diseleksi.");
+          outputMeta.textContent = "Tidak ada teks terbaca";
+          outputMeta.style.color = "var(--amber-300)";
+          return;
+        }
+
+        setOutput(data.filename, data.markdown, data.origBytes);
+        document.getElementById("singleNextActions").classList.remove("hidden");
+        showStatus("success", `Selesai. "${file.name}" berhasil dikonversi dan file sementara sudah dihapus dari server.`);
+      } catch (err) {
+        showStatus("error", `Koneksi terputus atau gagal memproses: ${err.message}. Periksa internet lalu coba lagi.`);
+        outputMeta.textContent = "Gagal terhubung";
+        outputMeta.style.color = "#FCA5A5";
+      } finally {
+        isProcessing = false;
+        dropzone.removeAttribute("aria-busy");
+        dropzone.removeAttribute("aria-disabled");
+        fileInput.value = "";
+      }
+    }
+
+    async function copyWithFallback(text, button, getDefaultLabel, successLabel) {
+      try {
+        await navigator.clipboard.writeText(text);
+      } catch {
+        outputArea.select();
+        document.execCommand("copy");
+      }
+      clearTimeout(button._copyTimer);
+      button.textContent = successLabel;
+      button.classList.add("btn-editor-active");
+      button._copyTimer = setTimeout(() => {
+        button.textContent = getDefaultLabel();
+        button.classList.remove("btn-editor-active");
+      }, 1500);
+    }
+
+    btnCopy.addEventListener("click", () => {
+      const textToCopy = getActiveDisplayText();
+      copyWithFallback(textToCopy, btnCopy, () => "Copy Teks", splitOn ? `Bagian ${currentChunkIndex + 1} tersalin` : "Tersalin");
+    });
+
+    btnCopyPrompt.addEventListener("click", () => {
+      const textToCopy = getActiveDisplayText();
+      const labelSuffix = splitOn ? ` (Bagian ${currentChunkIndex + 1}/${currentChunks.length})` : "";
+      const bundled = PRESET_CONFIG[activePreset].buildPrompt(currentFilename + labelSuffix, textToCopy);
+      copyWithFallback(bundled, btnCopyPrompt, () => `Copy + Prompt (${PRESET_CONFIG[activePreset].label})`, "Prompt tersalin");
+    });
+
+    function triggerDownload(content, filename, mimeType) {
+      const blob = new Blob([content], { type: mimeType });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    btnDownload.addEventListener("click", () => {
+      triggerDownload(getProcessedFullText(), currentFilename, "text/markdown;charset=utf-8");
+    });
+
+    btnDownloadTxt.addEventListener("click", () => {
+      const txtName = currentFilename.replace(/\.md$/, ".txt");
+      triggerDownload(getProcessedFullText(), txtName, "text/plain;charset=utf-8");
+    });
+
+    btnReset.addEventListener("click", resetWorkspace);
+
+    document.getElementById("btnConvertAgain").addEventListener("click", () => {
+      resetWorkspace();
+      dropzone.scrollIntoView({ behavior: "smooth", block: "center" });
+      fileInput.click();
+    });
+
+    document.getElementById("btnGoMulti").addEventListener("click", () => {
+      setTimeout(() => multiDropzone.focus(), 200);
+    });
+
+    // --- Box 2B: Multi-File Batch Converter ---
+    const multiDropzone = document.getElementById("multiDropzone");
+    const multiFileInput = document.getElementById("multiFileInput");
+    const multiStatusBox = document.getElementById("multiStatusBox");
+    const multiSummary = document.getElementById("multiSummary");
+    const multiResultList = document.getElementById("multiResultList");
+    const btnMultiDownloadAll = document.getElementById("btnMultiDownloadAll");
+    const btnMultiMerge = document.getElementById("btnMultiMerge");
+    const btnMultiReset = document.getElementById("btnMultiReset");
+
+    let multiResults = [];
+    let isMultiProcessing = false;
+
+    function setMultiActionsEnabled(enabled) {
+      btnMultiDownloadAll.disabled = !enabled;
+      btnMultiMerge.disabled = !enabled;
+      btnMultiReset.disabled = !enabled;
+    }
+
+    function showMultiStatus(type, message) {
+      multiStatusBox.textContent = "";
+      multiStatusBox.style.backgroundColor =
+        type === "error" ? "var(--status-error-bg)" :
+        type === "success" ? "var(--primary-50)" :
+        "var(--bg-subtle)";
+      multiStatusBox.style.borderColor =
+        type === "error" ? "var(--status-error-border)" :
+        type === "success" ? "var(--primary-100)" :
+        "var(--border-subtle)";
+
+      const span = document.createElement("span");
+      span.style.color =
+        type === "error" ? "var(--status-error)" :
+        type === "success" ? "var(--primary-text)" :
+        "var(--text-secondary)";
+      span.textContent = message;
+      multiStatusBox.appendChild(span);
+    }
+
+    function renderMultiList() {
+      multiResultList.textContent = "";
+      if (!multiResults.length) {
+        const empty = document.createElement("div");
+        empty.className = "rounded-xl p-4 text-xs font-mono text-center";
+        empty.style.border = "1px dashed var(--editor-border)";
+        empty.style.color = "var(--editor-muted)";
+        empty.textContent = "Daftar file .md hasil konversi akan muncul di sini. Setiap file bisa diunduh satuan atau semuanya sekaligus.";
+        multiResultList.appendChild(empty);
+        multiSummary.textContent = "Menunggu file batch...";
+        setMultiActionsEnabled(false);
+        return;
+      }
+
+      let okCount = 0;
+      let totalOrig = 0;
+      let totalMd = 0;
+      let totalTokens = 0;
+
+      multiResults.forEach((item) => {
+        const row = document.createElement("div");
+        row.className = "flex flex-wrap items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl";
+        row.style.backgroundColor = "var(--editor-elevated)";
+        row.style.border = item.ok && item.downloaded ? "1px solid #059669" : "1px solid var(--editor-border)";
+
+        const info = document.createElement("div");
+        info.className = "min-w-0 flex-1";
+
+        const title = document.createElement("div");
+        title.className = "text-xs font-mono font-medium truncate";
+        title.style.color = item.ok ? "var(--editor-text)" : "#FCA5A5";
+        title.textContent = item.ok ? item.mdFilename : item.origFilename;
+
+        const sub = document.createElement("div");
+        sub.className = "text-xs mt-0.5 tabular-nums";
+        sub.style.color = item.ok ? "var(--primary-400)" : "#FCA5A5";
+        if (item.ok) {
+          okCount++;
+          totalOrig += item.origBytes;
+          totalMd += item.mdBytes;
+          totalTokens += item.estTokens;
+          const diff = item.origBytes > 0 ? Math.round((1 - item.mdBytes / item.origBytes) * 100) : 0;
+          sub.textContent = `${formatBytes(item.origBytes)} → ${formatBytes(item.mdBytes)} (~${item.estTokens.toLocaleString("id-ID")} token${diff > 0 ? `, -${diff}%` : ""})`;
+        } else {
+          sub.textContent = item.error;
+        }
+
+        info.appendChild(title);
+        info.appendChild(sub);
+        row.appendChild(info);
+
+        if (item.ok) {
+          const dlBtn = document.createElement("button");
+          dlBtn.type = "button";
+          dlBtn.className = item.downloaded
+            ? "touch-target focus-ring btn-editor-active px-3 text-xs font-semibold rounded-[10px] cursor-pointer inline-flex items-center gap-1.5"
+            : "touch-target focus-ring btn-editor-secondary px-3 text-xs cursor-pointer";
+          if (item.downloaded) {
+            dlBtn.innerHTML = '<svg class="lucide-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Terunduh</span>';
+          } else {
+            dlBtn.textContent = "Download .md";
+          }
+          dlBtn.addEventListener("click", () => {
+            triggerDownload(item.markdown, item.mdFilename, "text/markdown;charset=utf-8");
+            item.downloaded = true;
+            renderMultiList();
+          });
+          row.appendChild(dlBtn);
+        }
+
+        multiResultList.appendChild(row);
+      });
+
+      if (okCount > 0) {
+        const totalDiff = totalOrig > 0 ? Math.round((1 - totalMd / totalOrig) * 100) : 0;
+        multiSummary.textContent = `${okCount} file siap • ${formatBytes(totalOrig)} → ${formatBytes(totalMd)} (~${totalTokens.toLocaleString("id-ID")} token${totalDiff > 0 ? `, lebih ringan ${totalDiff}%` : ""})`;
+        setMultiActionsEnabled(true);
+      } else {
+        multiSummary.textContent = "Tidak ada file yang berhasil dikonversi";
+        btnMultiReset.disabled = false;
+      }
+    }
+
+    async function processMultiFiles(fileList) {
+      const files = Array.from(fileList || []);
+      if (!files.length || isMultiProcessing) return;
+
+      isMultiProcessing = true;
+      multiDropzone.setAttribute("aria-busy", "true");
+      setMultiActionsEnabled(false);
+      multiResults = [];
+
+      for (let i = 0; i < files.length; i++) {
+        const file = files[i];
+        const ext = "." + (file.name.split(".").pop() || "").toLowerCase();
+        showMultiStatus("idle", `Memproses ${i + 1} dari ${files.length}: "${file.name}"...`);
+
+        if (!ALLOWED_EXT.includes(ext)) {
+          multiResults.push({ ok: false, origFilename: file.name, error: `Format "${ext}" belum didukung.` });
+          renderMultiList();
+          continue;
+        }
+        if (file.size === 0) {
+          multiResults.push({ ok: false, origFilename: file.name, error: "File kosong (0 byte)." });
+          renderMultiList();
+          continue;
+        }
+        if (file.size > MAX_BYTES) {
+          multiResults.push({ ok: false, origFilename: file.name, error: `Melebihi batas 15 MB (${formatBytes(file.size)}).` });
+          renderMultiList();
+          continue;
+        }
+
+        try {
+          const base64 = await toBase64(file);
+          const res = await fetch("/convert", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ filename: file.name, data: base64 })
+          });
+          const data = await res.json();
+          if (!res.ok || !data.ok || !data.markdown || !data.markdown.trim()) {
+            multiResults.push({ ok: false, origFilename: file.name, error: data.error || "Teks tidak ditemukan." });
+          } else {
+            multiResults.push({
+              ok: true,
+              downloaded: false,
+              origFilename: file.name,
+              mdFilename: data.filename.replace(/\.[^/.]+$/, "") + ".md",
+              markdown: data.markdown,
+              origBytes: data.origBytes,
+              mdBytes: data.mdBytes,
+              estTokens: data.estTokens
+            });
+          }
+        } catch (err) {
+          multiResults.push({ ok: false, origFilename: file.name, error: `Gagal memproses: ${err.message}` });
+        }
+        renderMultiList();
+      }
+
+      const successCount = multiResults.filter((r) => r.ok).length;
+      if (successCount > 0) {
+        showMultiStatus("success", `Selesai. ${successCount} dari ${files.length} file siap diunduh sebagai .md.`);
+      } else {
+        showMultiStatus("error", "Semua file gagal dikonversi. Periksa format dan ukuran file.");
+      }
+
+      isMultiProcessing = false;
+      multiDropzone.removeAttribute("aria-busy");
+      multiFileInput.value = "";
+    }
+
+    multiDropzone.addEventListener("click", () => {
+      if (!isMultiProcessing) multiFileInput.click();
+    });
+    multiDropzone.addEventListener("keydown", (e) => {
+      if ((e.key === "Enter" || e.key === " ") && !isMultiProcessing) {
+        e.preventDefault();
+        multiFileInput.click();
+      }
+    });
+    multiDropzone.addEventListener("dragover", (e) => {
+      e.preventDefault();
+      if (!isMultiProcessing) multiDropzone.classList.add("dragover");
+    });
+    multiDropzone.addEventListener("dragleave", () => multiDropzone.classList.remove("dragover"));
+    multiDropzone.addEventListener("drop", (e) => {
+      e.preventDefault();
+      multiDropzone.classList.remove("dragover");
+      if (!isMultiProcessing && e.dataTransfer.files.length) {
+        processMultiFiles(e.dataTransfer.files);
+      }
+    });
+    multiFileInput.addEventListener("change", (e) => {
+      if (e.target.files.length) processMultiFiles(e.target.files);
+    });
+
+    btnMultiDownloadAll.addEventListener("click", () => {
+      const valid = multiResults.filter((r) => r.ok);
+      if (!valid.length) return;
+      valid.forEach((item, idx) => {
+        setTimeout(() => {
+          triggerDownload(item.markdown, item.mdFilename, "text/markdown;charset=utf-8");
+          item.downloaded = true;
+          renderMultiList();
+          if (idx === valid.length - 1) {
+            btnMultiDownloadAll.textContent = `Semua Terunduh (${valid.length})`;
+          }
+        }, idx * 180);
+      });
+    });
+
+    btnMultiMerge.addEventListener("click", () => {
+      const valid = multiResults.filter((r) => r.ok);
+      if (!valid.length) return;
+      const merged = valid
+        .map((item) => `# Dokumen: ${item.origFilename}\n\n${item.markdown.trim()}`)
+        .join("\n\n---\n\n");
+      triggerDownload(merged, "gabungan-jadimd.md", "text/markdown;charset=utf-8");
+      btnMultiMerge.textContent = "Gabungan Terunduh";
+      btnMultiMerge.classList.add("btn-active-state");
+    });
+
+    btnMultiReset.addEventListener("click", () => {
+      multiResults = [];
+      multiFileInput.value = "";
+      btnMultiDownloadAll.textContent = "Download Semua (.md)";
+      btnMultiMerge.textContent = "Gabung Jadi 1 .md";
+      btnMultiMerge.classList.remove("btn-editor-active");
+      renderMultiList();
+      showMultiStatus("idle", "Belum ada batch dipilih. Seret 2 file atau lebih untuk mulai konversi massal.");
+    });
+
+    // Interactive Before/After Comparison Tabs (#perbandingan)
+    const tabCompareBefore = document.getElementById("tabCompareBefore");
+    const tabCompareAfter = document.getElementById("tabCompareAfter");
+    const panelCompareBefore = document.getElementById("panelCompareBefore");
+    const panelCompareAfter = document.getElementById("panelCompareAfter");
+    const sizeRowBefore = document.getElementById("sizeRowBefore");
+    const sizeRowAfter = document.getElementById("sizeRowAfter");
+
+    function setCompareTab(mode) {
+      const showBefore = mode === "before";
+      tabCompareBefore.setAttribute("aria-selected", String(showBefore));
+      tabCompareBefore.tabIndex = showBefore ? 0 : -1;
+      tabCompareAfter.setAttribute("aria-selected", String(!showBefore));
+      tabCompareAfter.tabIndex = showBefore ? -1 : 0;
+
+      panelCompareBefore.classList.toggle("hidden", !showBefore);
+      panelCompareAfter.classList.toggle("hidden", showBefore);
+
+      sizeRowBefore.style.opacity = showBefore ? "1" : "0.55";
+      sizeRowAfter.style.opacity = showBefore ? "0.55" : "1";
+    }
+
+    setCompareTab("before");
+    tabCompareBefore.addEventListener("click", () => setCompareTab("before"));
+    tabCompareAfter.addEventListener("click", () => setCompareTab("after"));
+    [tabCompareBefore, tabCompareAfter].forEach((tab) => {
+      tab.addEventListener("keydown", (e) => {
+        if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+          e.preventDefault();
+          const nextMode = tab === tabCompareBefore ? "after" : "before";
+          setCompareTab(nextMode);
+          (nextMode === "before" ? tabCompareBefore : tabCompareAfter).focus();
+        }
+      });
+    });
+
+    // Count up 28.7 KB and 334 B once when #perbandingan enters viewport
+    const perbandinganSection = document.getElementById("perbandingan");
+    const countBeforeEl = document.getElementById("countBefore");
+    const countAfterEl = document.getElementById("countAfter");
+    let hasCounted = false;
+    function runCountUpOnce() {
+      if (hasCounted) return;
+      hasCounted = true;
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        countBeforeEl.textContent = "28.7";
+        countAfterEl.textContent = "334";
+        return;
+      }
+      const duration = 500;
+      const start = performance.now();
+      function tick(now) {
+        const t = Math.min(1, (now - start) / duration);
+        const eased = 1 - Math.pow(1 - t, 3);
+        countBeforeEl.textContent = (28.7 * eased).toFixed(1);
+        countAfterEl.textContent = String(Math.round(334 * eased));
+        if (t < 1) requestAnimationFrame(tick);
+        else {
+          countBeforeEl.textContent = "28.7";
+          countAfterEl.textContent = "334";
+        }
+      }
+      requestAnimationFrame(tick);
+    }
+    if ("IntersectionObserver" in window && perbandinganSection) {
+      const obs = new IntersectionObserver(
+        (entries) => {
+          if (entries[0].isIntersecting) {
+            runCountUpOnce();
+            obs.disconnect();
+          }
+        },
+        { threshold: 0.2 }
+      );
+      obs.observe(perbandinganSection);
+    } else {
+      runCountUpOnce();
+    }
+  </script>
+</body>
+</html>
