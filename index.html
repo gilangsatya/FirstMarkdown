@@ -8,8 +8,8 @@
   <script>
     (function () {
       try {
-        if (localStorage.getItem("hemat-token-theme") === "dark") {
-          document.documentElement.setAttribute("data-theme", "dark");
+        if (localStorage.getItem("jadimd-theme") === "light") {
+          document.documentElement.setAttribute("data-theme", "light");
         }
       } catch (e) {}
     })();
@@ -17,102 +17,86 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
     :root {
-      /* Cool Slate Light Mode */
-      --bg-canvas: #EEF2F7;
-      --bg-surface: #FFFFFF;
-      --bg-subtle: #F4F7FA;
-      --nav-bg: rgba(255, 255, 255, 0.94);
-      --border-subtle: #D5DEE9;
-      --border-strong: #B8C5D6;
-      --text-primary: #0F172A;
-      --text-secondary: #475569;
-      --text-muted: #4E5D73;
-      --dot-grid-color: rgba(15, 23, 42, 0.12);
+      /* Render-inspired Architectural Dark Default */
+      --bg-canvas: #0A0A0A;
+      --bg-surface: #121212;
+      --bg-elevated: #191919;
+      --bg-hover: #222222;
+      --nav-bg: rgba(10, 10, 10, 0.92);
+      --border-subtle: #262626;
+      --border-strong: #3F3F46;
+      --grid-line: rgba(255, 255, 255, 0.045);
 
-      /* Primer: Emerald */
-      --primary-50: #ECFDF5;
-      --primary-100: #D1FAE5;
-      --primary-400: #34D399;
-      --primary-600: #047857;
-      --primary-700: #065F46;
-      --primary-text: #047857;
-      --text-on-primary: #FFFFFF;
+      --text-primary: #FAFAFA;
+      --text-secondary: #D4D4D8;
+      --text-muted: #A1A1AA;
 
-      /* Dark Editor Contrast */
-      --editor-bg: #0F172A;
-      --editor-elevated: #1E293B;
-      --editor-hover: #293548;
-      --editor-border: #334155;
-      --editor-text: #F1F5F9;
-      --editor-muted: #94A3B8;
+      /* High-contrast Primary CTA (White on Dark, Render style) */
+      --cta-bg: #FAFAFA;
+      --cta-hover: #E4E4E7;
+      --cta-fg: #0A0A0A;
 
-      /* Status & Aksen Semantik */
-      --hook-bg: #FEF2F2;
-      --hook-text: #B91C1C;
-      --info-bg: #EFF6FF;
-      --info-border: #BFDBFE;
-      --info-accent: #1D4ED8;
-      --warning-bg: #FEF3C7;
-      --status-warning: #92400E;
-      --status-error: #B91C1C;
-      --status-error-bg: #FEF2F2;
-      --status-error-border: #FCA5A5;
-      --amber-300: #FCD34D;
+      /* Product Status Green & Subtle Violet Highlight */
+      --success: #45C98F;
+      --success-bg: rgba(69, 201, 143, 0.12);
+      --success-border: rgba(69, 201, 143, 0.4);
+      --violet: #A78BFA;
+      --violet-bg: rgba(128, 86, 255, 0.14);
+      --violet-border: rgba(167, 139, 250, 0.45);
+      --info-text: #93C5FD;
+      --info-bg: rgba(59, 130, 246, 0.14);
+      --info-border: rgba(96, 165, 250, 0.45);
+      --amber-text: #FDE68A;
+      --amber-bg: rgba(245, 158, 11, 0.14);
+      --amber-border: rgba(251, 191, 36, 0.45);
+      --error-text: #FCA5A5;
+      --error-bg: rgba(239, 68, 68, 0.12);
+      --error-border: rgba(248, 113, 113, 0.45);
 
-      /* Spasi, Radius & Motion */
-      --radius-md: 12px;
-      --radius-lg: 16px;
-      --radius-xl: 20px;
-      --shadow-card: 0 18px 42px -14px rgba(15, 23, 42, 0.14), 0 2px 6px rgba(15, 23, 42, 0.06);
+      /* Sharp Architectural Radii */
+      --radius-btn: 2px;
+      --radius-box: 6px;
       --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
-      --dur-fast: 160ms;
+      --dur-fast: 150ms;
     }
 
-    [data-theme="dark"] {
-      --bg-canvas: #090E1A;
-      --bg-surface: #131C2E;
-      --bg-subtle: #1A253B;
-      --nav-bg: rgba(9, 14, 26, 0.92);
-      --border-subtle: #28354D;
-      --border-strong: #3B4C6B;
-      --text-primary: #F1F5F9;
-      --text-secondary: #CBD5E1;
-      --text-muted: #94A3B8;
-      --dot-grid-color: rgba(148, 163, 184, 0.15);
+    [data-theme="light"] {
+      --bg-canvas: #F5F5F5;
+      --bg-surface: #FFFFFF;
+      --bg-elevated: #F0F0F2;
+      --bg-hover: #E4E4E7;
+      --nav-bg: rgba(245, 245, 245, 0.94);
+      --border-subtle: #D4D4D8;
+      --border-strong: #A1A1AA;
+      --grid-line: rgba(15, 23, 42, 0.055);
 
-      --primary-50: #064E3B;
-      --primary-100: #065F46;
-      --primary-400: #34D399;
-      --primary-600: #047857;
-      --primary-700: #065F46;
-      --primary-text: #6EE7B7;
-      --text-on-primary: #FFFFFF;
+      --text-primary: #0A0A0A;
+      --text-secondary: #3F3F46;
+      --text-muted: #52525B;
 
-      --editor-bg: #070B14;
-      --editor-elevated: #111827;
-      --editor-hover: #1E293B;
-      --editor-border: #263244;
-      --editor-text: #F1F5F9;
-      --editor-muted: #94A3B8;
+      --cta-bg: #0A0A0A;
+      --cta-hover: #27272A;
+      --cta-fg: #FAFAFA;
 
-      --hook-bg: #450A0A;
-      --hook-text: #FCA5A5;
-      --info-bg: #172554;
-      --info-border: #1E40AF;
-      --info-accent: #93C5FD;
-      --warning-bg: #451A03;
-      --status-warning: #FDE68A;
-      --status-error: #FCA5A5;
-      --status-error-bg: #450A0A;
-      --status-error-border: #991B1B;
-
-      --shadow-card: 0 18px 42px -12px rgba(0, 0, 0, 0.55), 0 2px 6px rgba(0, 0, 0, 0.35);
+      --success: #047857;
+      --success-bg: #ECFDF5;
+      --success-border: #6EE7B7;
+      --violet: #5B21B6;
+      --violet-bg: #F5F3FF;
+      --violet-border: #C4B5FD;
+      --info-text: #1D4ED8;
+      --info-bg: #EFF6FF;
+      --info-border: #93C5FD;
+      --amber-text: #92400E;
+      --amber-bg: #FEF3C7;
+      --amber-border: #FCD34D;
+      --error-text: #B91C1C;
+      --error-bg: #FEF2F2;
+      --error-border: #FCA5A5;
     }
 
     body {
       background-color: var(--bg-canvas);
-      background-image: radial-gradient(var(--dot-grid-color) 1.2px, transparent 1.2px);
-      background-size: 24px 24px;
       color: var(--text-primary);
       font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       -webkit-font-smoothing: antialiased;
@@ -121,7 +105,7 @@
 
     h1, h2, h3, .font-display {
       font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      letter-spacing: -0.022em;
+      letter-spacing: -0.03em;
     }
 
     .font-mono, code, pre, textarea#outputArea {
@@ -135,19 +119,24 @@
       flex-shrink: 0;
     }
 
-    .surface-card {
-      background-color: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-lg);
-      box-shadow: 0 4px 14px -4px rgba(15, 23, 42, 0.07);
-      transition: transform var(--dur-fast) var(--ease-out), border-color var(--dur-fast) ease, background-color var(--dur-fast) ease;
+    /* Architectural Blueprint Grid behind Hero */
+    .blueprint-grid {
+      background-image:
+        linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+      background-size: 32px 32px;
     }
 
-    .workspace-frame {
+    .arch-card {
       background-color: var(--bg-surface);
-      border: 1.5px solid var(--border-subtle);
-      border-radius: var(--radius-xl);
-      box-shadow: var(--shadow-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-box);
+    }
+
+    .arch-panel {
+      background-color: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-box);
     }
 
     .touch-target {
@@ -158,7 +147,7 @@
     }
 
     .focus-ring:focus-visible {
-      outline: 2px solid var(--info-accent);
+      outline: 2px solid var(--violet);
       outline-offset: 2px;
     }
 
@@ -168,136 +157,141 @@
       top: 8px;
       z-index: 50;
       padding: 8px 16px;
-      border-radius: 10px;
-      background-color: var(--primary-600);
-      color: var(--text-on-primary);
+      border-radius: var(--radius-btn);
+      background-color: var(--cta-bg);
+      color: var(--cta-fg);
       font-size: 13px;
       font-weight: 600;
     }
 
     .skip-link:focus { left: 16px; }
 
-    .btn-primary,
-    .btn-secondary,
-    .btn-editor-secondary,
-    .btn-editor-prompt,
-    .preset-tab {
-      transition: background-color var(--dur-fast) ease, border-color var(--dur-fast) ease, color var(--dur-fast) ease, transform var(--dur-fast) var(--ease-out);
+    .btn-primary {
+      background-color: var(--cta-bg);
+      color: var(--cta-fg);
+      font-weight: 600;
+      border-radius: var(--radius-btn);
+      transition: background-color var(--dur-fast) ease, transform var(--dur-fast) var(--ease-out);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background-color: var(--cta-hover);
+    }
+
+    .btn-secondary {
+      background-color: transparent;
+      color: var(--text-primary);
+      border: 1px solid var(--border-strong);
+      font-weight: 600;
+      border-radius: var(--radius-btn);
+      transition: background-color var(--dur-fast) ease, border-color var(--dur-fast) ease, transform var(--dur-fast) var(--ease-out);
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      background-color: var(--bg-elevated);
+    }
+
+    .btn-active-state {
+      background-color: var(--success-bg);
+      color: var(--success);
+      border: 1px solid var(--success-border);
     }
 
     .btn-primary:active:not(:disabled),
     .btn-secondary:active:not(:disabled),
-    .btn-editor-secondary:active:not(:disabled),
-    .btn-editor-prompt:active:not(:disabled),
     .preset-tab:active:not(:disabled) {
       transform: scale(0.98);
     }
 
     .dropzone {
-      border: 2px dashed var(--border-strong);
-      border-radius: var(--radius-lg);
-      background-color: var(--bg-subtle);
-      transition: border-color var(--dur-fast) ease, background-color var(--dur-fast) ease, transform var(--dur-fast) var(--ease-out);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius-box);
+      background-color: var(--bg-canvas);
+      transition: border-color var(--dur-fast) ease, background-color var(--dur-fast) ease;
     }
 
+    .dropzone:hover,
     .dropzone.dragover {
-      border-color: var(--primary-600);
-      background-color: var(--primary-50);
-      transform: scale(1.01);
+      border-color: var(--violet);
+      background-color: var(--violet-bg);
     }
 
-    @media (hover: hover) and (pointer: fine) {
-      .dropzone:hover {
-        border-color: var(--primary-600);
-        background-color: var(--primary-50);
-      }
-      .surface-card:hover {
-        border-color: var(--border-strong);
-      }
-    }
-
-    .btn-primary {
-      background-color: var(--primary-600);
-      color: var(--text-on-primary);
+    .preset-tab {
+      min-height: 44px;
+      padding: 0 12px;
+      border-radius: var(--radius-btn);
+      font-size: 12px;
       font-weight: 600;
-      border-radius: var(--radius-md);
-    }
-
-    .btn-primary:hover:not(:disabled) {
-      background-color: var(--primary-700);
-    }
-
-    .btn-secondary {
       background-color: var(--bg-surface);
+      color: var(--text-muted);
+      border: 1px solid var(--border-subtle);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      transition: background-color var(--dur-fast) ease, color var(--dur-fast) ease, border-color var(--dur-fast) ease, transform var(--dur-fast) var(--ease-out);
+    }
+
+    .preset-tab:hover {
       color: var(--text-primary);
-      border: 1px solid var(--border-strong);
-      font-weight: 600;
-      border-radius: var(--radius-md);
+      background-color: var(--bg-hover);
+      border-color: var(--border-strong);
     }
 
-    .btn-secondary:hover:not(:disabled) {
-      background-color: var(--bg-subtle);
+    .preset-tab[aria-pressed="true"] .lucide-icon {
+      color: currentColor !important;
     }
 
-    .editor-panel {
-      background-color: var(--editor-bg);
-      border: 1px solid var(--editor-border);
-      border-radius: var(--radius-lg);
-      color: var(--editor-text);
+    .preset-tab[data-preset="umum"][aria-pressed="true"],
+    .preset-tab[data-preset="learn"][aria-pressed="true"] {
+      background-color: var(--success-bg);
+      color: var(--success);
+      border-color: var(--success-border);
     }
 
-    .compare-strip {
-      background-color: var(--editor-elevated);
-      border: 1px solid var(--editor-border);
-      border-radius: 12px;
+    .preset-tab[data-preset="coding"][aria-pressed="true"] {
+      background-color: var(--info-bg);
+      color: var(--info-text);
+      border-color: var(--info-border);
     }
 
-    .btn-editor-secondary {
-      background-color: var(--editor-elevated);
-      color: var(--editor-text);
-      border: 1px solid var(--editor-border);
-      font-weight: 600;
-      border-radius: 10px;
+    .preset-tab[data-preset="work"][aria-pressed="true"] {
+      background-color: var(--amber-bg);
+      color: var(--amber-text);
+      border-color: var(--amber-border);
     }
 
-    .btn-editor-secondary:hover:not(:disabled) {
-      background-color: var(--editor-hover);
+    textarea#outputArea {
+      background-color: var(--bg-canvas);
+      color: var(--text-primary);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-box);
     }
 
-    .btn-editor-active {
-      background-color: #064E3B;
-      color: #A7F3D0;
-      border: 1px solid #059669;
-    }
+    textarea#outputArea::placeholder { color: var(--text-muted); }
 
-    .btn-editor-prompt {
-      background-color: var(--editor-elevated);
-      color: var(--amber-300);
-      border: 1px solid rgba(252, 211, 77, 0.35);
-      font-weight: 600;
-      border-radius: 10px;
-    }
-
-    .btn-editor-prompt:hover:not(:disabled) {
-      background-color: var(--editor-hover);
+    textarea#outputArea:focus {
+      outline: 2px solid var(--violet);
+      outline-offset: 0;
+      border-color: var(--violet);
     }
 
     .compare-tablist {
       display: inline-flex;
-      padding: 4px;
-      border-radius: 12px;
-      background-color: var(--bg-subtle);
+      padding: 3px;
+      border-radius: var(--radius-btn);
+      background-color: var(--bg-canvas);
       border: 1px solid var(--border-subtle);
-      gap: 4px;
+      gap: 3px;
     }
 
     .compare-tab {
       min-height: 44px;
       padding: 0 14px;
-      border-radius: 9px;
+      border-radius: var(--radius-btn);
       font-size: 13px;
       font-weight: 600;
-      color: var(--text-secondary);
+      color: var(--text-muted);
       border: 1px solid transparent;
       cursor: pointer;
       transition: background-color var(--dur-fast) ease, color var(--dur-fast) ease, border-color var(--dur-fast) ease;
@@ -312,9 +306,9 @@
     }
 
     .size-bar-track {
-      height: 10px;
-      border-radius: 999px;
-      background-color: var(--bg-subtle);
+      height: 8px;
+      border-radius: 1px;
+      background-color: var(--bg-canvas);
       border: 1px solid var(--border-subtle);
       overflow: hidden;
     }
@@ -322,91 +316,28 @@
     .size-bar-fill-before {
       height: 100%;
       width: 100%;
-      border-radius: 999px;
-      background-color: var(--hook-text);
-      transition: opacity var(--dur-fast) ease;
+      background-color: var(--border-strong);
     }
 
     .size-bar-fill-after {
       height: 100%;
       width: 2%;
       min-width: 10px;
-      border-radius: 999px;
-      background-color: var(--primary-text);
-      transition: opacity var(--dur-fast) ease;
+      background-color: var(--success);
     }
 
-    [data-theme="dark"] .theme-icon-sun { display: block; }
-    [data-theme="dark"] .theme-icon-moon { display: none; }
-    html:not([data-theme="dark"]) .theme-icon-sun { display: none; }
-    html:not([data-theme="dark"]) .theme-icon-moon { display: block; }
-
-    .preset-tab {
-      min-height: 44px;
-      padding: 0 12px;
-      border-radius: 10px;
-      font-size: 12px;
-      font-weight: 600;
-      background-color: var(--editor-elevated);
-      color: var(--editor-muted);
-      border: 1px solid var(--editor-border);
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      cursor: pointer;
-    }
-
-    .preset-tab:hover {
-      color: var(--editor-text);
-      background-color: var(--editor-hover);
-      border-color: #475569;
-    }
-
-    .preset-tab[aria-pressed="true"] .lucide-icon {
-      color: currentColor !important;
-    }
-
-    .preset-tab[data-preset="umum"][aria-pressed="true"],
-    .preset-tab[data-preset="learn"][aria-pressed="true"] {
-      background-color: #064E3B;
-      color: #A7F3D0;
-      border-color: #34D399;
-    }
-
-    .preset-tab[data-preset="coding"][aria-pressed="true"] {
-      background-color: #172554;
-      color: #BFDBFE;
-      border-color: #60A5FA;
-    }
-
-    .preset-tab[data-preset="work"][aria-pressed="true"] {
-      background-color: #451A03;
-      color: #FDE68A;
-      border-color: #FBBF24;
-    }
-
-    textarea#outputArea {
-      background-color: transparent;
-      color: var(--editor-text);
-      border: 1px solid var(--editor-border);
-      border-radius: 12px;
-    }
-
-    textarea#outputArea::placeholder { color: var(--editor-muted); }
-
-    textarea#outputArea:focus {
-      outline: 2px solid var(--primary-400);
-      outline-offset: 0;
-      border-color: var(--primary-400);
-    }
+    [data-theme="light"] .theme-icon-sun { display: none; }
+    [data-theme="light"] .theme-icon-moon { display: block; }
+    html:not([data-theme="light"]) .theme-icon-sun { display: block; }
+    html:not([data-theme="light"]) .theme-icon-moon { display: none; }
 
     @keyframes enter-once {
-      from { opacity: 0; transform: translateY(10px); }
+      from { opacity: 0; transform: translateY(8px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
     .load-enter {
-      animation: enter-once 200ms var(--ease-out) both;
+      animation: enter-once 180ms var(--ease-out) both;
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -423,20 +354,20 @@
   <a href="#converter" class="skip-link">Lewati ke area konversi</a>
 
   <!-- Navbar -->
-  <header class="sticky top-0 z-30 border-b" style="background-color: var(--nav-bg); border-color: var(--border-subtle); backdrop-filter: blur(10px);">
+  <header class="sticky top-0 z-30 border-b" style="background-color: var(--nav-bg); border-color: var(--border-subtle); backdrop-filter: blur(8px);">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
-      <a href="#" class="touch-target focus-ring flex items-center gap-2.5 font-display font-bold text-lg rounded-lg px-1" style="color: var(--text-primary);">
-        <span class="w-8 h-8 rounded-lg flex items-center justify-center font-mono text-sm font-extrabold" style="background-color: var(--primary-600); color: var(--text-on-primary);">#</span>
-        <span>Jadi<span style="color: var(--primary-text);">MD</span></span>
+      <a href="#" class="touch-target focus-ring flex items-center gap-2.5 font-display font-bold text-base tracking-tight px-1" style="color: var(--text-primary);">
+        <span class="w-7 h-7 flex items-center justify-center font-mono text-xs font-bold" style="background-color: var(--cta-bg); color: var(--cta-fg); border-radius: var(--radius-btn);">#</span>
+        <span>JadiMD</span>
       </a>
-      <div class="flex items-center gap-2.5">
+      <div class="flex items-center gap-2">
         <button
           id="themeToggle"
           type="button"
-          aria-label="Aktifkan mode gelap"
+          aria-label="Aktifkan mode terang"
           aria-pressed="false"
-          title="Ganti tema Light atau Dark"
-          class="touch-target focus-ring btn-secondary w-11 h-11 px-0 rounded-xl cursor-pointer"
+          title="Ganti tema Dark atau Light"
+          class="touch-target focus-ring btn-secondary w-11 h-11 px-0 cursor-pointer"
         >
           <svg class="lucide-icon theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color: var(--text-muted);">
             <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
@@ -445,60 +376,95 @@
             <circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>
           </svg>
         </button>
-        <a href="#converter" class="touch-target focus-ring btn-primary px-4 text-sm">
-          Ubah File
+        <a href="#converter" class="touch-target focus-ring btn-primary px-4 text-sm gap-1.5">
+          <span>Ubah File</span>
+          <span aria-hidden="true">&rsaquo;</span>
         </a>
       </div>
     </div>
   </header>
 
-  <main class="max-w-6xl mx-auto px-4 sm:px-6 pt-12 pb-20 space-y-12">
-    <!-- 1. Hero Centered -->
-    <section class="load-enter text-center max-w-4xl mx-auto space-y-6">
-      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-medium" style="background-color: var(--primary-50); border: 1px solid var(--primary-100); color: var(--primary-text);">
-        Gratis, tanpa login, file tidak disimpan
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 pb-20">
+    <!-- 1. Hero Architectural Grid + Pipeline Diagram -->
+    <section class="blueprint-grid load-enter py-12 border-b space-y-8" style="border-color: var(--border-subtle);">
+      <div class="max-w-3xl space-y-5">
+        <div class="inline-flex items-center gap-2 px-3 py-1 text-xs font-mono" style="background-color: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: var(--radius-btn); color: var(--text-secondary);">
+          <span class="w-2 h-2 rounded-full" style="background-color: var(--success);" aria-hidden="true"></span>
+          <span>Gratis, tanpa login, file tidak disimpan</span>
+        </div>
+
+        <h1 class="text-3xl sm:text-5xl lg:text-[3.25rem] font-bold leading-[1.08]" style="color: var(--text-primary);">
+          Sering kena limit saat kirim PDF ke AI?
+          <span class="block mt-2" style="color: var(--text-secondary);">
+            Ubah ke Markdown, pakai <span style="color: var(--text-primary); border-bottom: 2px solid var(--success);">JadiMD dulu.</span>
+          </span>
+        </h1>
+
+        <p class="text-base sm:text-lg leading-relaxed max-w-2xl" style="color: var(--text-secondary);">
+          Bersihkan kode layout berat dari PDF, PowerPoint, Word, Excel, dan CSV menjadi teks
+          <code class="font-mono text-sm px-1.5 py-0.5" style="background-color: var(--bg-elevated); border: 1px solid var(--border-subtle); color: var(--text-primary);">Markdown (.md)</code>
+          polos agar ukuran file lebih ringkas sebelum dikirim ke AI.
+        </p>
+
+        <div class="flex flex-wrap items-center gap-3 pt-1">
+          <a href="#converter" class="touch-target focus-ring btn-primary px-6 text-sm gap-2">
+            <span>Ubah File ke Markdown</span>
+            <span aria-hidden="true">&rsaquo;</span>
+          </a>
+          <a href="#perbandingan" class="touch-target focus-ring btn-secondary px-5 text-sm">
+            Lihat Perbandingan
+          </a>
+        </div>
       </div>
 
-      <h1 class="text-3xl sm:text-[2.65rem] lg:text-[2.9rem] font-bold leading-[1.15] text-balance" style="color: var(--text-primary);">
-        <span class="block">Sering kena limit saat kirim PDF ke AI?</span>
-        <span class="block mt-1.5">
-          Ubah ke Markdown,
-          <span class="whitespace-nowrap underline decoration-2 underline-offset-[6px]" style="color: var(--primary-text);">pakai JadiMD dulu.</span>
-        </span>
-      </h1>
+      <!-- Mini Pipeline Diagram (Render Architecture Diagram style) -->
+      <div class="arch-card p-4 sm:p-5 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b font-mono text-xs" style="border-color: var(--border-subtle); color: var(--text-muted);">
+          <span>jadimd &rsaquo; pipeline konversi</span>
+          <span class="inline-flex items-center gap-1.5" style="color: var(--success);">
+            <svg class="lucide-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+            <span>File sementara dihapus otomatis</span>
+          </span>
+        </div>
 
-      <p class="text-base sm:text-lg leading-relaxed max-w-2xl mx-auto text-balance" style="color: var(--text-secondary);">
-        Bersihkan kode layout dari PDF, PowerPoint, Word, Excel, dan CSV menjadi teks
-        <code class="font-mono text-sm px-1.5 py-0.5 rounded" style="background-color: var(--bg-surface); border: 1px solid var(--border-subtle); color: var(--text-primary);">Markdown (.md)</code>
-        polos agar ukuran dokumen lebih ringkas sebelum dikirim ke AI.
-      </p>
+        <div class="grid md:grid-cols-3 gap-3 items-center font-mono text-xs">
+          <div class="arch-panel p-3.5 space-y-1">
+            <div style="color: var(--text-muted);">Input mentah</div>
+            <div class="font-semibold" style="color: var(--text-primary);">deck-saas.pptx</div>
+            <div style="color: var(--text-secondary);">28.7 KB (XML + layout)</div>
+          </div>
 
-      <div class="flex flex-wrap items-center justify-center gap-3 pt-1">
-        <a href="#converter" class="touch-target focus-ring btn-primary min-h-[48px] px-7 text-sm sm:text-base">
-          Ubah File ke Markdown
-        </a>
-        <a href="#perbandingan" class="touch-target focus-ring btn-secondary min-h-[48px] px-5 text-sm">
-          Lihat Perbandingan
-        </a>
+          <div class="arch-panel p-3.5 space-y-1" style="border-color: var(--violet-border); background-color: var(--violet-bg);">
+            <div style="color: var(--violet);">Ekstraksi JadiMD</div>
+            <div class="font-semibold" style="color: var(--text-primary);">POST /convert &rarr; MarkItDown</div>
+            <div style="color: var(--text-secondary);">Maks. 15 MB, blok finally clean</div>
+          </div>
+
+          <div class="arch-panel p-3.5 space-y-1" style="border-color: var(--success-border); background-color: var(--success-bg);">
+            <div style="color: var(--success);">Output bersih</div>
+            <div class="font-semibold" style="color: var(--text-primary);">deck-saas.md</div>
+            <div style="color: var(--success);">334 B (~83 token)</div>
+          </div>
+        </div>
       </div>
     </section>
 
-    <!-- 2. Workspace Converter (Mode 1: Single File) -->
-    <section id="converter" class="scroll-mt-24 space-y-4">
+    <!-- 2. Mode 1: Single File Converter -->
+    <section id="converter" class="scroll-mt-24 py-12 border-b space-y-4" style="border-color: var(--border-subtle);">
       <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
         <div class="flex flex-wrap items-center gap-2.5">
-          <span class="px-2.5 py-1 rounded-md text-xs font-semibold" style="background-color: var(--primary-50); border: 1px solid var(--primary-100); color: var(--primary-text);">Mode 1: satu file</span>
+          <span class="px-2.5 py-1 text-xs font-mono font-medium" style="background-color: var(--success-bg); border: 1px solid var(--success-border); color: var(--success); border-radius: var(--radius-btn);">Mode 1: satu file</span>
           <h2 class="text-xl sm:text-2xl font-bold" style="color: var(--text-primary);">Buktikan langsung pakai file kamu</h2>
         </div>
         <span class="text-sm" style="color: var(--text-muted);">Preview teks, pilih preset prompt, dan bandingkan ukuran</span>
       </div>
 
-      <div class="workspace-frame p-4 sm:p-6 grid lg:grid-cols-12 gap-6 items-stretch">
+      <div class="arch-card p-4 sm:p-6 grid lg:grid-cols-12 gap-6 items-stretch">
         <!-- Box Kiri: Drag & Drop File -->
         <div class="min-w-0 lg:col-span-5 flex flex-col justify-between gap-4">
           <div class="flex items-center justify-between gap-2">
             <span class="text-sm font-semibold" style="color: var(--text-primary);">1. Input dokumen</span>
-            <span class="text-xs" style="color: var(--text-muted);">Maks. 15 MB per file</span>
+            <span class="font-mono text-xs" style="color: var(--text-muted);">Maks. 15 MB</span>
           </div>
 
           <div
@@ -508,7 +474,7 @@
             aria-label="Pilih atau seret file dokumen PDF, PPTX, DOCX, XLSX, CSV untuk dikonversi ke Markdown"
             class="dropzone focus-ring flex-1 min-h-[260px] p-6 flex flex-col items-center justify-center text-center cursor-pointer"
           >
-            <div class="w-12 h-12 rounded-xl flex items-center justify-center mb-3" style="background-color: var(--primary-50); border: 1px solid var(--primary-100); color: var(--primary-text);">
+            <div class="w-11 h-11 flex items-center justify-center mb-3" style="background-color: var(--bg-elevated); border: 1px solid var(--border-subtle); border-radius: var(--radius-box); color: var(--text-muted);">
               <svg class="lucide-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" x2="12" y1="3" y2="15"/>
               </svg>
@@ -516,70 +482,70 @@
             <p class="text-base font-semibold" style="color: var(--text-primary);">Seret dan lepas file ke sini</p>
             <p class="text-sm mt-1" style="color: var(--text-secondary);">atau klik untuk memilih dari HP atau laptop</p>
             <div class="flex flex-wrap justify-center gap-1.5 mt-4">
-              <span class="px-2.5 py-1 rounded-md text-xs font-mono" style="background-color: var(--bg-surface); border: 1px solid var(--border-subtle); color: var(--text-secondary);">.pdf</span>
-              <span class="px-2.5 py-1 rounded-md text-xs font-mono" style="background-color: var(--bg-surface); border: 1px solid var(--border-subtle); color: var(--text-secondary);">.pptx</span>
-              <span class="px-2.5 py-1 rounded-md text-xs font-mono" style="background-color: var(--bg-surface); border: 1px solid var(--border-subtle); color: var(--text-secondary);">.docx</span>
-              <span class="px-2.5 py-1 rounded-md text-xs font-mono" style="background-color: var(--bg-surface); border: 1px solid var(--border-subtle); color: var(--text-secondary);">.xlsx</span>
-              <span class="px-2.5 py-1 rounded-md text-xs font-mono" style="background-color: var(--bg-surface); border: 1px solid var(--border-subtle); color: var(--text-secondary);">.csv</span>
+              <span class="px-2 py-0.5 text-xs font-mono" style="background-color: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: var(--radius-btn); color: var(--text-secondary);">.pdf</span>
+              <span class="px-2 py-0.5 text-xs font-mono" style="background-color: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: var(--radius-btn); color: var(--text-secondary);">.pptx</span>
+              <span class="px-2 py-0.5 text-xs font-mono" style="background-color: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: var(--radius-btn); color: var(--text-secondary);">.docx</span>
+              <span class="px-2 py-0.5 text-xs font-mono" style="background-color: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: var(--radius-btn); color: var(--text-secondary);">.xlsx</span>
+              <span class="px-2 py-0.5 text-xs font-mono" style="background-color: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: var(--radius-btn); color: var(--text-secondary);">.csv</span>
             </div>
             <input id="fileInput" type="file" accept=".pdf,.pptx,.docx,.xlsx,.csv,.html,.htm,.txt" hidden />
           </div>
 
-          <div id="statusBox" role="status" aria-live="polite" class="text-sm px-4 py-3 rounded-xl border" style="background-color: var(--bg-subtle); border-color: var(--border-subtle); color: var(--text-secondary);">
+          <div id="statusBox" role="status" aria-live="polite" class="text-sm px-4 py-3 border" style="background-color: var(--bg-elevated); border-color: var(--border-subtle); border-radius: var(--radius-box); color: var(--text-secondary);">
             Belum ada file dipilih. Seret file ke atas atau klik untuk memilih dari perangkat.
           </div>
         </div>
 
-        <!-- Box Kanan: Output Markdown (Dark Code Editor Contrast) -->
-        <div class="min-w-0 lg:col-span-7 editor-panel p-4 sm:p-5 flex flex-col gap-3.5">
+        <!-- Box Kanan: Output Markdown -->
+        <div class="min-w-0 lg:col-span-7 arch-panel p-4 sm:p-5 flex flex-col gap-3.5">
           <div class="flex flex-col gap-1">
-            <span class="text-sm font-semibold" style="color: var(--editor-text);">2. Hasil Markdown (.md)</span>
-            <div id="outputMeta" class="text-xs font-medium" style="color: var(--primary-400);">Menunggu file...</div>
+            <span class="text-sm font-semibold" style="color: var(--text-primary);">2. Hasil Markdown (.md)</span>
+            <div id="outputMeta" class="font-mono text-xs font-medium" style="color: var(--success);">Menunggu file...</div>
           </div>
 
-          <!-- Perbandingan Nyata: Asli vs Markdown -->
-          <div id="compareStrip" class="hidden compare-strip grid grid-cols-3 gap-2 p-3 text-left">
+          <!-- Perbandingan Nyata -->
+          <div id="compareStrip" class="hidden arch-card grid grid-cols-3 gap-2 p-3 text-left">
             <div>
-              <div class="text-xs font-medium" style="color: var(--editor-muted);">File asli</div>
-              <div id="statOrigBytes" class="text-sm font-bold font-mono mt-0.5 tabular-nums" style="color: var(--editor-text);">-</div>
+              <div class="text-xs" style="color: var(--text-muted);">File asli</div>
+              <div id="statOrigBytes" class="text-sm font-bold font-mono mt-0.5 tabular-nums" style="color: var(--text-primary);">-</div>
             </div>
             <div>
-              <div class="text-xs font-medium" style="color: var(--editor-muted);">Hasil .md</div>
+              <div class="text-xs" style="color: var(--text-muted);">Hasil .md</div>
               <div class="flex flex-wrap items-baseline gap-1.5 mt-0.5">
-                <span id="statMdBytes" class="text-sm font-bold font-mono tabular-nums" style="color: var(--primary-400);">-</span>
-                <span id="statDelta" class="text-xs font-semibold" style="color: var(--amber-300);"></span>
+                <span id="statMdBytes" class="text-sm font-bold font-mono tabular-nums" style="color: var(--success);">-</span>
+                <span id="statDelta" class="text-xs font-semibold" style="color: var(--amber-text);"></span>
               </div>
             </div>
             <div>
-              <div class="text-xs font-medium" style="color: var(--editor-muted);">Estimasi token</div>
-              <div id="statTokens" class="text-sm font-bold font-mono mt-0.5 tabular-nums" style="color: var(--editor-text);">-</div>
+              <div class="text-xs" style="color: var(--text-muted);">Estimasi token</div>
+              <div id="statTokens" class="text-sm font-bold font-mono mt-0.5 tabular-nums" style="color: var(--text-primary);">-</div>
             </div>
           </div>
 
-          <!-- Workflow Preset + Optimasi Token -->
+          <!-- Structured Toolbar Box -->
           <div class="space-y-2.5">
-            <div class="rounded-xl p-2.5 flex flex-wrap items-center justify-between gap-2" style="background-color: rgba(30, 41, 59, 0.55); border: 1px solid var(--editor-border);">
+            <div class="p-2.5 flex flex-wrap items-center justify-between gap-2" style="background-color: var(--bg-canvas); border: 1px solid var(--border-subtle); border-radius: var(--radius-box);">
               <div class="flex flex-wrap items-center gap-1.5" role="group" aria-label="Pilih kategori preset prompt">
                 <button type="button" class="preset-tab focus-ring" data-preset="umum" aria-pressed="true">
-                  <svg class="lucide-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color: var(--editor-muted);">
+                  <svg class="lucide-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color: var(--text-muted);">
                     <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/>
                   </svg>
                   <span>Umum</span>
                 </button>
                 <button type="button" class="preset-tab focus-ring" data-preset="learn" aria-pressed="false">
-                  <svg class="lucide-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color: var(--editor-muted);">
+                  <svg class="lucide-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color: var(--text-muted);">
                     <path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/>
                   </svg>
                   <span>Learn</span>
                 </button>
                 <button type="button" class="preset-tab focus-ring" data-preset="coding" aria-pressed="false">
-                  <svg class="lucide-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color: var(--editor-muted);">
+                  <svg class="lucide-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color: var(--text-muted);">
                     <path d="m18 16 4-4-4-4"/><path d="m6 8-4 4 4 4"/><path d="m14.5 4-5 16"/>
                   </svg>
                   <span>Coding</span>
                 </button>
                 <button type="button" class="preset-tab focus-ring" data-preset="work" aria-pressed="false">
-                  <svg class="lucide-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color: var(--editor-muted);">
+                  <svg class="lucide-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color: var(--text-muted);">
                     <path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/><rect width="20" height="14" x="2" y="6" rx="2"/>
                   </svg>
                   <span>Work</span>
@@ -587,26 +553,26 @@
               </div>
 
               <div class="flex flex-wrap items-center gap-1.5">
-                <button id="btnUltraCompact" type="button" disabled aria-pressed="false" class="touch-target focus-ring btn-editor-secondary px-3 text-xs disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer">
+                <button id="btnUltraCompact" type="button" disabled aria-pressed="false" class="touch-target focus-ring btn-secondary px-3 text-xs disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer">
                   Ultra-Ringkas
                 </button>
-                <button id="btnSplit" type="button" disabled aria-pressed="false" class="touch-target focus-ring btn-editor-secondary px-3 text-xs disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer">
+                <button id="btnSplit" type="button" disabled aria-pressed="false" class="touch-target focus-ring btn-secondary px-3 text-xs disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer">
                   Pecah Bagian
                 </button>
               </div>
             </div>
 
-            <p id="presetHint" class="rounded-lg px-3 py-2 text-xs font-medium" style="background-color: rgba(6, 78, 59, 0.35); border: 1px solid rgba(52, 211, 153, 0.35); color: #A7F3D0;">
+            <p id="presetHint" class="px-3 py-2 text-xs font-medium" style="background-color: var(--success-bg); border: 1px solid var(--success-border); border-radius: var(--radius-btn); color: var(--success);">
               Prompt Umum: pahami isi dokumen dan jawab terstruktur.
             </p>
           </div>
 
           <!-- Navigasi Bagian -->
-          <div id="chunkBar" class="hidden flex flex-wrap items-center justify-between gap-2 px-3 py-2 rounded-xl" style="background-color: var(--editor-elevated); border: 1px solid var(--editor-border);">
-            <span id="chunkInfo" class="text-xs font-medium" style="color: var(--editor-text);">Bagian 1 dari 1</span>
+          <div id="chunkBar" class="hidden arch-card flex flex-wrap items-center justify-between gap-2 px-3 py-2">
+            <span id="chunkInfo" class="text-xs font-medium" style="color: var(--text-primary);">Bagian 1 dari 1</span>
             <div class="flex items-center gap-2">
-              <button id="btnPrevChunk" type="button" class="touch-target focus-ring btn-editor-secondary px-3 text-xs disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer">Sebelumnya</button>
-              <button id="btnNextChunk" type="button" class="touch-target focus-ring btn-editor-secondary px-3 text-xs disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer">Berikutnya</button>
+              <button id="btnPrevChunk" type="button" class="touch-target focus-ring btn-secondary px-3 text-xs disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer">Sebelumnya</button>
+              <button id="btnNextChunk" type="button" class="touch-target focus-ring btn-secondary px-3 text-xs disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer">Berikutnya</button>
             </div>
           </div>
 
@@ -620,29 +586,29 @@
 
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div class="flex flex-wrap items-center gap-2">
-              <button id="btnCopy" type="button" disabled class="touch-target focus-ring btn-editor-secondary px-3 text-xs disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer">
+              <button id="btnCopy" type="button" disabled class="touch-target focus-ring btn-secondary px-3 text-xs disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer">
                 Copy Teks
               </button>
-              <button id="btnCopyPrompt" type="button" disabled class="touch-target focus-ring btn-editor-prompt px-3 text-xs disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer">
+              <button id="btnCopyPrompt" type="button" disabled class="touch-target focus-ring btn-secondary px-3 text-xs disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer" style="border-color: var(--amber-border); color: var(--amber-text);">
                 Copy + Prompt (Umum)
               </button>
               <button id="btnDownload" type="button" disabled class="touch-target focus-ring btn-primary px-3.5 text-xs disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer">
                 Download .md
               </button>
-              <button id="btnDownloadTxt" type="button" disabled class="touch-target focus-ring btn-editor-secondary px-3 text-xs disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer">
+              <button id="btnDownloadTxt" type="button" disabled class="touch-target focus-ring btn-secondary px-3 text-xs disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer">
                 Download .txt
               </button>
             </div>
-            <button id="btnReset" type="button" disabled aria-label="Kosongkan hasil" class="touch-target focus-ring btn-editor-secondary px-3 text-xs disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer">
+            <button id="btnReset" type="button" disabled aria-label="Kosongkan hasil" class="touch-target focus-ring btn-secondary px-3 text-xs disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer">
               Reset
             </button>
           </div>
 
           <!-- Aksi Lanjutan Setelah Convert Single Selesai -->
-          <div id="singleNextActions" class="hidden rounded-xl p-3.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3" style="background-color: var(--editor-elevated); border: 1px solid #059669;">
-            <span class="text-xs font-semibold" style="color: #A7F3D0;">Konversi selesai. Lanjut ke file lain atau mode batch.</span>
+          <div id="singleNextActions" class="hidden arch-card p-3.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3" style="border-color: var(--success-border);">
+            <span class="text-xs font-semibold" style="color: var(--success);">Konversi selesai. Lanjut ke file lain atau mode batch.</span>
             <div class="flex flex-wrap gap-2">
-              <button id="btnConvertAgain" type="button" class="touch-target focus-ring btn-editor-secondary px-3.5 text-xs cursor-pointer">
+              <button id="btnConvertAgain" type="button" class="touch-target focus-ring btn-secondary px-3.5 text-xs cursor-pointer">
                 Convert Lagi (1 File)
               </button>
               <a id="btnGoMulti" href="#multi-converter" class="touch-target focus-ring btn-primary px-4 text-xs">
@@ -654,21 +620,21 @@
       </div>
     </section>
 
-    <!-- 2B. Box Khusus Download Multiple .md -->
-    <section id="multi-converter" aria-labelledby="multi-heading" class="scroll-mt-24 space-y-4">
+    <!-- 2B. Mode 2: Multiple File Batch Converter -->
+    <section id="multi-converter" aria-labelledby="multi-heading" class="scroll-mt-24 py-12 border-b space-y-4" style="border-color: var(--border-subtle);">
       <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
         <div class="flex flex-wrap items-center gap-2.5">
-          <span class="px-2.5 py-1 rounded-md text-xs font-semibold" style="background-color: var(--info-bg); border: 1px solid var(--info-border); color: var(--info-accent);">Mode 2: banyak file</span>
+          <span class="px-2.5 py-1 text-xs font-mono font-medium" style="background-color: var(--violet-bg); border: 1px solid var(--violet-border); color: var(--violet); border-radius: var(--radius-btn);">Mode 2: banyak file</span>
           <h2 id="multi-heading" class="text-xl sm:text-2xl font-bold" style="color: var(--text-primary);">Konversi Banyak File Sekaligus</h2>
         </div>
         <span class="text-sm" style="color: var(--text-muted);">Unduh masing-masing .md atau gabung jadi 1 file</span>
       </div>
 
-      <div class="workspace-frame p-4 sm:p-6 grid lg:grid-cols-12 gap-6 items-stretch">
+      <div class="arch-card p-4 sm:p-6 grid lg:grid-cols-12 gap-6 items-stretch">
         <div class="min-w-0 lg:col-span-5 flex flex-col justify-between gap-4">
           <div class="flex items-center justify-between gap-2">
             <span class="text-sm font-semibold" style="color: var(--text-primary);">Input banyak dokumen</span>
-            <span class="text-xs" style="color: var(--text-muted);">Maks. 15 MB per file</span>
+            <span class="font-mono text-xs" style="color: var(--text-muted);">Maks. 15 MB per file</span>
           </div>
 
           <div
@@ -678,7 +644,7 @@
             aria-label="Pilih atau seret banyak file dokumen sekaligus untuk dikonversi menjadi beberapa file Markdown"
             class="dropzone focus-ring flex-1 min-h-[220px] p-6 flex flex-col items-center justify-center text-center cursor-pointer"
           >
-            <div class="w-12 h-12 rounded-xl flex items-center justify-center mb-3" style="background-color: var(--primary-50); border: 1px solid var(--primary-100); color: var(--primary-text);">
+            <div class="w-11 h-11 flex items-center justify-center mb-3" style="background-color: var(--bg-elevated); border: 1px solid var(--border-subtle); border-radius: var(--radius-box); color: var(--text-muted);">
               <svg class="lucide-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 12h4"/><path d="M12 10v4"/>
               </svg>
@@ -686,38 +652,38 @@
             <p class="text-base font-semibold" style="color: var(--text-primary);">Seret banyak file ke sini</p>
             <p class="text-sm mt-1" style="color: var(--text-secondary);">atau klik untuk pilih beberapa file sekaligus</p>
             <div class="flex flex-wrap justify-center gap-1.5 mt-4">
-              <span class="px-2.5 py-1 rounded-md text-xs font-mono" style="background-color: var(--bg-surface); border: 1px solid var(--border-subtle); color: var(--text-secondary);">Multi .pdf / .pptx / .docx / .xlsx / .csv</span>
+              <span class="px-2.5 py-1 text-xs font-mono" style="background-color: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: var(--radius-btn); color: var(--text-secondary);">Multi .pdf / .pptx / .docx / .xlsx / .csv</span>
             </div>
             <input id="multiFileInput" type="file" multiple accept=".pdf,.pptx,.docx,.xlsx,.csv,.html,.htm,.txt" hidden />
           </div>
 
-          <div id="multiStatusBox" role="status" aria-live="polite" class="text-sm px-4 py-3 rounded-xl border" style="background-color: var(--bg-subtle); border-color: var(--border-subtle); color: var(--text-secondary);">
+          <div id="multiStatusBox" role="status" aria-live="polite" class="text-sm px-4 py-3 border" style="background-color: var(--bg-elevated); border-color: var(--border-subtle); border-radius: var(--radius-box); color: var(--text-secondary);">
             Belum ada batch dipilih. Seret 2 file atau lebih untuk mulai konversi massal.
           </div>
         </div>
 
-        <div class="min-w-0 lg:col-span-7 editor-panel p-4 sm:p-5 flex flex-col justify-between gap-4">
+        <div class="min-w-0 lg:col-span-7 arch-panel p-4 sm:p-5 flex flex-col justify-between gap-4">
           <div class="space-y-3">
             <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
               <div>
-                <span class="text-sm font-semibold" style="color: var(--editor-text);">Daftar hasil Markdown (.md)</span>
-                <div id="multiSummary" class="text-xs font-medium mt-0.5" style="color: var(--primary-400);">Menunggu file batch...</div>
+                <span class="text-sm font-semibold" style="color: var(--text-primary);">Daftar hasil Markdown (.md)</span>
+                <div id="multiSummary" class="font-mono text-xs font-medium mt-0.5" style="color: var(--success);">Menunggu file batch...</div>
               </div>
               <div class="flex flex-wrap gap-2">
-                <button id="btnMultiDownloadAll" type="button" disabled class="touch-target focus-ring btn-primary px-4 text-xs disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer">
+                <button id="btnMultiDownloadAll" type="button" disabled class="touch-target focus-ring btn-primary px-3.5 text-xs disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer">
                   Download Semua (.md)
                 </button>
-                <button id="btnMultiMerge" type="button" disabled class="touch-target focus-ring btn-editor-prompt px-3.5 text-xs disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer">
+                <button id="btnMultiMerge" type="button" disabled class="touch-target focus-ring btn-secondary px-3 text-xs disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer" style="border-color: var(--amber-border); color: var(--amber-text);">
                   Gabung Jadi 1 .md
                 </button>
-                <button id="btnMultiReset" type="button" disabled class="touch-target focus-ring btn-editor-secondary px-3 text-xs disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer">
+                <button id="btnMultiReset" type="button" disabled class="touch-target focus-ring btn-secondary px-3 text-xs disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer">
                   Reset
                 </button>
               </div>
             </div>
 
             <div id="multiResultList" class="space-y-2 max-h-[260px] overflow-y-auto pr-1">
-              <div class="rounded-xl p-4 text-xs font-mono text-center" style="border: 1px dashed var(--editor-border); color: var(--editor-muted);">
+              <div class="p-4 text-xs font-mono text-center" style="border: 1px dashed var(--border-strong); border-radius: var(--radius-box); color: var(--text-muted);">
                 Daftar file .md hasil konversi akan muncul di sini. Setiap file bisa diunduh satuan atau semuanya sekaligus.
               </div>
             </div>
@@ -726,18 +692,18 @@
       </div>
     </section>
 
-    <!-- 2C. Perbandingan Nyata Before vs After (Interactive Tabs + Visual Size Bar) -->
-    <section id="perbandingan" aria-labelledby="compare-heading" class="scroll-mt-24 space-y-4">
+    <!-- 2C. Perbandingan Nyata Before vs After -->
+    <section id="perbandingan" aria-labelledby="compare-heading" class="scroll-mt-24 py-12 border-b space-y-4" style="border-color: var(--border-subtle);">
       <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-2">
         <div class="space-y-1">
-          <span class="text-xs font-medium" style="color: var(--text-muted);">Uji sampel deck-saas.pptx</span>
+          <span class="font-mono text-xs" style="color: var(--text-muted);">Uji sampel deck-saas.pptx</span>
           <h2 id="compare-heading" class="text-xl sm:text-2xl font-bold" style="color: var(--text-primary);">Perbandingan Before vs After</h2>
         </div>
         <span class="text-sm" style="color: var(--text-muted);">Contoh hasil uji nyata file sampel di JadiMD</span>
       </div>
 
-      <div class="workspace-frame p-4 sm:p-6 space-y-5">
-        <div class="rounded-xl p-4 sm:p-5 space-y-4" style="background-color: var(--bg-subtle); border: 1px solid var(--border-subtle);">
+      <div class="arch-card p-4 sm:p-6 space-y-5">
+        <div class="arch-panel p-4 sm:p-5 space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <span class="text-xs font-semibold" style="color: var(--text-primary);">Perbandingan ukuran file sampel (deck-saas.pptx)</span>
             <span class="font-mono text-xs font-medium tabular-nums" style="color: var(--text-secondary);">28.7 KB &rarr; 334 B</span>
@@ -747,7 +713,7 @@
             <div id="sizeRowBefore" class="space-y-1.5">
               <div class="flex items-center justify-between gap-2 text-xs">
                 <span class="font-semibold" style="color: var(--text-primary);">Before: XML mentah (.pptx)</span>
-                <span class="font-mono font-medium tabular-nums" style="color: var(--hook-text);"><span id="countBefore">28.7</span> KB (29.389 B)</span>
+                <span class="font-mono font-medium tabular-nums" style="color: var(--text-secondary);"><span id="countBefore">28.7</span> KB (29.389 B)</span>
               </div>
               <div class="size-bar-track" aria-hidden="true">
                 <div class="size-bar-fill-before"></div>
@@ -757,7 +723,7 @@
             <div id="sizeRowAfter" class="space-y-1.5">
               <div class="flex items-center justify-between gap-2 text-xs">
                 <span class="font-semibold" style="color: var(--text-primary);">After: Markdown (.md)</span>
-                <span class="font-mono font-medium tabular-nums" style="color: var(--primary-text);"><span id="countAfter">334</span> B (~83 token)</span>
+                <span class="font-mono font-medium tabular-nums" style="color: var(--success);"><span id="countAfter">334</span> B (~83 token)</span>
               </div>
               <div class="size-bar-track" aria-hidden="true">
                 <div class="size-bar-fill-after"></div>
@@ -778,59 +744,59 @@
           <span class="font-mono text-xs tabular-nums" style="color: var(--text-muted);">Sampel: 2 slide presentasi</span>
         </div>
 
-        <article id="panelCompareBefore" role="tabpanel" aria-labelledby="tabCompareBefore" class="surface-card p-5 space-y-3">
+        <article id="panelCompareBefore" role="tabpanel" aria-labelledby="tabCompareBefore" class="arch-panel p-5 space-y-3">
           <div class="flex items-center justify-between gap-2">
-            <span class="px-2.5 py-1 rounded-md text-xs font-semibold" style="background-color: var(--hook-bg); color: var(--hook-text);">Before: file mentah</span>
+            <span class="px-2.5 py-1 text-xs font-mono font-medium" style="background-color: var(--error-bg); border: 1px solid var(--error-border); color: var(--error-text); border-radius: var(--radius-btn);">Before: file mentah</span>
             <span class="text-xs font-mono" style="color: var(--text-muted);">deck-saas.pptx (28.7 KB)</span>
           </div>
           <h3 class="text-base font-bold" style="color: var(--text-primary);">Penuh XML layout, font, dan metadata slide</h3>
           <p class="text-sm leading-relaxed" style="color: var(--text-secondary);">
             Saat dikirim mentah ke AI, dokumen membawa struktur XML biner, koordinat posisi kotak teks, tema warna, dan properti slide yang tidak dibutuhkan untuk menjawab pertanyaan.
           </p>
-          <div class="rounded-xl p-3.5 font-mono text-xs overflow-x-auto" style="background-color: var(--bg-subtle); border: 1px solid var(--border-subtle); color: var(--text-secondary);">
+          <div class="p-3.5 font-mono text-xs overflow-x-auto" style="background-color: var(--bg-canvas); border: 1px solid var(--border-subtle); border-radius: var(--radius-box); color: var(--text-secondary);">
             &lt;p:sld&gt;&lt;p:cSld&gt;&lt;p:spTree&gt;&lt;a:txBody&gt;...28.7 KB XML biner...
           </div>
         </article>
 
-        <article id="panelCompareAfter" role="tabpanel" aria-labelledby="tabCompareAfter" class="hidden editor-panel p-5 space-y-3">
+        <article id="panelCompareAfter" role="tabpanel" aria-labelledby="tabCompareAfter" class="hidden arch-panel p-5 space-y-3" style="border-color: var(--success-border);">
           <div class="flex items-center justify-between gap-2">
-            <span class="px-2.5 py-1 rounded-md text-xs font-semibold" style="background-color: #064E3B; color: #A7F3D0;">After: Markdown (.md)</span>
-            <span class="text-xs font-mono" style="color: var(--primary-400);">334 B (~83 token)</span>
+            <span class="px-2.5 py-1 text-xs font-mono font-medium" style="background-color: var(--success-bg); border: 1px solid var(--success-border); color: var(--success); border-radius: var(--radius-btn);">After: Markdown (.md)</span>
+            <span class="text-xs font-mono" style="color: var(--success);">334 B (~83 token)</span>
           </div>
-          <h3 class="text-base font-bold" style="color: var(--editor-text);">Teks polos terstruktur, siap langsung di-prompt</h3>
-          <pre class="rounded-xl p-3.5 font-mono text-xs overflow-x-auto leading-relaxed" style="background-color: var(--editor-elevated); border: 1px solid var(--editor-border); color: var(--editor-text);"># Strategi Pertumbuhan Produk SaaS
+          <h3 class="text-base font-bold" style="color: var(--text-primary);">Teks polos terstruktur, siap langsung di-prompt</h3>
+          <pre class="p-3.5 font-mono text-xs overflow-x-auto leading-relaxed" style="background-color: var(--bg-canvas); border: 1px solid var(--border-subtle); border-radius: var(--radius-box); color: var(--text-primary);"># Strategi Pertumbuhan Produk SaaS
 Fokus Fase 1: Zero Friction
 Tanpa login, langsung coba di halaman utama</pre>
         </article>
       </div>
     </section>
 
-    <!-- 3. Cara Kerja & Privasi -->
-    <section aria-labelledby="how-heading" class="space-y-4">
+    <!-- 3. Cara Kerja & Privasi (Render Wireframe Bento Grid) -->
+    <section aria-labelledby="how-heading" class="py-12 border-b space-y-6" style="border-color: var(--border-subtle);">
       <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1">
         <h2 id="how-heading" class="text-xl sm:text-2xl font-bold" style="color: var(--text-primary);">Kenapa perlu diubah ke Markdown dulu</h2>
         <span class="text-sm" style="color: var(--text-muted);">Ringkas, aman, dan langsung terasa di chat AI</span>
       </div>
 
-      <div class="grid sm:grid-cols-3 gap-4">
-        <article class="surface-card p-6 space-y-2">
-          <span class="text-xs font-semibold" style="color: var(--hook-text);">Masalahnya</span>
+      <div class="grid sm:grid-cols-3 border-t border-l" style="border-color: var(--border-subtle);">
+        <article class="p-6 border-r border-b space-y-2" style="background-color: var(--bg-surface); border-color: var(--border-subtle);">
+          <span class="font-mono text-xs font-medium" style="color: var(--error-text);">01 &bull; Masalahnya</span>
           <h3 class="text-base font-bold" style="color: var(--text-primary);">File mentah makan banyak token</h3>
           <p class="text-sm leading-relaxed" style="color: var(--text-secondary);">
             PDF dan PPT membawa koordinat tata letak, font, dan elemen visual. Saat dikirim mentah, AI ikut memproses semua beban itu.
           </p>
         </article>
 
-        <article class="surface-card p-6 space-y-2">
-          <span class="text-xs font-semibold" style="color: var(--info-accent);">Cara kerja</span>
+        <article class="p-6 border-r border-b space-y-2" style="background-color: var(--bg-surface); border-color: var(--border-subtle);">
+          <span class="font-mono text-xs font-medium" style="color: var(--info-text);">02 &bull; Cara kerja</span>
           <h3 class="text-base font-bold" style="color: var(--text-primary);">Disaring jadi Markdown bersih</h3>
           <p class="text-sm leading-relaxed" style="color: var(--text-secondary);">
             Isi teks, judul, daftar poin, dan tabel diekstrak menjadi teks polos berstruktur (.md) tanpa elemen yang tidak perlu.
           </p>
         </article>
 
-        <article class="surface-card p-6 space-y-2">
-          <span class="text-xs font-semibold" style="color: var(--primary-text);">Privasi</span>
+        <article class="p-6 border-r border-b space-y-2" style="background-color: var(--bg-surface); border-color: var(--border-subtle);">
+          <span class="font-mono text-xs font-medium" style="color: var(--success);">03 &bull; Privasi</span>
           <h3 class="text-base font-bold" style="color: var(--text-primary);">File langsung dihapus</h3>
           <p class="text-sm leading-relaxed" style="color: var(--text-secondary);">
             Dokumen hanya diproses sementara untuk ekstraksi Markdown, lalu langsung terhapus otomatis dari server.
@@ -840,15 +806,15 @@ Tanpa login, langsung coba di halaman utama</pre>
     </section>
 
     <!-- 4. Panduan Workflow Singkat per Kategori -->
-    <section aria-labelledby="workflow-heading" class="space-y-4">
+    <section aria-labelledby="workflow-heading" class="py-12 space-y-6">
       <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1">
         <h2 id="workflow-heading" class="text-xl sm:text-2xl font-bold" style="color: var(--text-primary);">Alur kerja sesuai jenis dokumen</h2>
         <span class="text-sm" style="color: var(--text-muted);">Pilih preset sesuai jenis dokumen kamu</span>
       </div>
 
-      <div class="grid sm:grid-cols-3 gap-4">
-        <article class="surface-card p-6 space-y-2">
-          <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-semibold" style="background-color: var(--primary-50); color: var(--primary-text);">
+      <div class="grid sm:grid-cols-3 border-t border-l" style="border-color: var(--border-subtle);">
+        <article class="p-6 border-r border-b space-y-2.5" style="background-color: var(--bg-surface); border-color: var(--border-subtle);">
+          <div class="inline-flex items-center gap-1.5 text-xs font-semibold" style="color: var(--success);">
             <svg class="lucide-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/>
             </svg>
@@ -856,12 +822,12 @@ Tanpa login, langsung coba di halaman utama</pre>
           </div>
           <h3 class="text-base font-bold" style="color: var(--text-primary);">Materi kuliah, jurnal, dan tugas</h3>
           <p class="text-sm leading-relaxed" style="color: var(--text-secondary);">
-            Ubah slide <code class="font-mono text-xs px-1 py-0.5 rounded" style="background-color: var(--bg-subtle);">.pptx</code> atau jurnal <code class="font-mono text-xs px-1 py-0.5 rounded" style="background-color: var(--bg-subtle);">.pdf</code> ke <code class="font-mono text-xs px-1 py-0.5 rounded" style="background-color: var(--bg-subtle);">.md</code>, aktifkan <strong>Learn</strong>, lalu klik <strong>Copy + Prompt</strong>.
+            Ubah slide <code class="font-mono text-xs px-1 py-0.5" style="background-color: var(--bg-elevated);">.pptx</code> atau jurnal <code class="font-mono text-xs px-1 py-0.5" style="background-color: var(--bg-elevated);">.pdf</code> ke <code class="font-mono text-xs px-1 py-0.5" style="background-color: var(--bg-elevated);">.md</code>, aktifkan <strong>Learn</strong>, lalu klik <strong>Copy + Prompt</strong>.
           </p>
         </article>
 
-        <article class="surface-card p-6 space-y-2">
-          <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-semibold" style="background-color: var(--info-bg); color: var(--info-accent);">
+        <article class="p-6 border-r border-b space-y-2.5" style="background-color: var(--bg-surface); border-color: var(--border-subtle);">
+          <div class="inline-flex items-center gap-1.5 text-xs font-semibold" style="color: var(--info-text);">
             <svg class="lucide-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="m18 16 4-4-4-4"/><path d="m6 8-4 4 4 4"/><path d="m14.5 4-5 16"/>
             </svg>
@@ -869,12 +835,12 @@ Tanpa login, langsung coba di halaman utama</pre>
           </div>
           <h3 class="text-base font-bold" style="color: var(--text-primary);">Spec API, PRD, dan skema data</h3>
           <p class="text-sm leading-relaxed" style="color: var(--text-secondary);">
-            Konversi spec <code class="font-mono text-xs px-1 py-0.5 rounded" style="background-color: var(--bg-subtle);">.pdf</code>/<code class="font-mono text-xs px-1 py-0.5 rounded" style="background-color: var(--bg-subtle);">.docx</code> atau tabel <code class="font-mono text-xs px-1 py-0.5 rounded" style="background-color: var(--bg-subtle);">.csv</code> ke <code class="font-mono text-xs px-1 py-0.5 rounded" style="background-color: var(--bg-subtle);">.md</code>, lalu pilih <strong>Coding</strong> untuk mengekstrak kebutuhan teknis.
+            Konversi spec <code class="font-mono text-xs px-1 py-0.5" style="background-color: var(--bg-elevated);">.pdf</code>/<code class="font-mono text-xs px-1 py-0.5" style="background-color: var(--bg-elevated);">.docx</code> atau tabel <code class="font-mono text-xs px-1 py-0.5" style="background-color: var(--bg-elevated);">.csv</code> ke <code class="font-mono text-xs px-1 py-0.5" style="background-color: var(--bg-elevated);">.md</code>, lalu pilih <strong>Coding</strong> untuk mengekstrak kebutuhan teknis.
           </p>
         </article>
 
-        <article class="surface-card p-6 space-y-2">
-          <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-semibold" style="background-color: var(--warning-bg); color: var(--status-warning);">
+        <article class="p-6 border-r border-b space-y-2.5" style="background-color: var(--bg-surface); border-color: var(--border-subtle);">
+          <div class="inline-flex items-center gap-1.5 text-xs font-semibold" style="color: var(--amber-text);">
             <svg class="lucide-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/><rect width="20" height="14" x="2" y="6" rx="2"/>
             </svg>
@@ -889,26 +855,29 @@ Tanpa login, langsung coba di halaman utama</pre>
     </section>
   </main>
 
-  <footer class="border-t py-6 px-4 text-center text-xs" style="border-color: var(--border-subtle); color: var(--text-muted);">
-    JadiMD — Konversi dokumen ke Markdown sebelum dikirim ke AI.
+  <footer class="border-t py-6 px-4 text-center text-xs font-mono" style="border-color: var(--border-subtle); color: var(--text-muted);">
+    <span class="inline-flex items-center gap-2">
+      <span class="w-1.5 h-1.5 rounded-full" style="background-color: var(--success);" aria-hidden="true"></span>
+      <span>JadiMD — Konversi dokumen ke Markdown sebelum dikirim ke AI.</span>
+    </span>
   </footer>
 
   <script>
     const themeToggle = document.getElementById("themeToggle");
     function syncThemeButton() {
-      const isDark = document.documentElement.getAttribute("data-theme") === "dark";
-      themeToggle.setAttribute("aria-pressed", String(isDark));
-      themeToggle.setAttribute("aria-label", isDark ? "Aktifkan mode terang" : "Aktifkan mode gelap");
+      const isLight = document.documentElement.getAttribute("data-theme") === "light";
+      themeToggle.setAttribute("aria-pressed", String(isLight));
+      themeToggle.setAttribute("aria-label", isLight ? "Aktifkan mode gelap" : "Aktifkan mode terang");
     }
     syncThemeButton();
     themeToggle.addEventListener("click", () => {
-      const isDark = document.documentElement.getAttribute("data-theme") === "dark";
-      if (isDark) {
+      const isLight = document.documentElement.getAttribute("data-theme") === "light";
+      if (isLight) {
         document.documentElement.removeAttribute("data-theme");
-        try { localStorage.setItem("hemat-token-theme", "light"); } catch (e) {}
+        try { localStorage.setItem("jadimd-theme", "dark"); } catch (e) {}
       } else {
-        document.documentElement.setAttribute("data-theme", "dark");
-        try { localStorage.setItem("hemat-token-theme", "dark"); } catch (e) {}
+        document.documentElement.setAttribute("data-theme", "light");
+        try { localStorage.setItem("jadimd-theme", "light"); } catch (e) {}
       }
       syncThemeButton();
     });
@@ -979,10 +948,10 @@ Tanpa login, langsung coba di halaman utama</pre>
     };
 
     const PRESET_STYLES = {
-      umum: { bg: "rgba(6, 78, 59, 0.35)", border: "rgba(52, 211, 153, 0.35)", color: "#A7F3D0" },
-      learn: { bg: "rgba(6, 78, 59, 0.45)", border: "rgba(52, 211, 153, 0.45)", color: "#A7F3D0" },
-      coding: { bg: "rgba(23, 37, 84, 0.55)", border: "rgba(96, 165, 250, 0.45)", color: "#BFDBFE" },
-      work: { bg: "rgba(69, 26, 3, 0.55)", border: "rgba(251, 191, 36, 0.45)", color: "#FDE68A" }
+      umum: { bg: "var(--success-bg)", border: "var(--success-border)", color: "var(--success)" },
+      learn: { bg: "var(--success-bg)", border: "var(--success-border)", color: "var(--success)" },
+      coding: { bg: "var(--info-bg)", border: "var(--info-border)", color: "var(--info-text)" },
+      work: { bg: "var(--amber-bg)", border: "var(--amber-border)", color: "var(--amber-text)" }
     };
 
     presetTabs.forEach((tab) => {
@@ -1095,7 +1064,7 @@ Tanpa login, langsung coba di halaman utama</pre>
       const diffText = diff > 0 ? `, lebih ringan ${diff}%` : "";
 
       outputMeta.textContent = `${currentFilename} • ${formatBytes(currentOrigBytes)} → ${formatBytes(fullBytes)} (~${estTokens.toLocaleString("id-ID")} token${diffText})`;
-      outputMeta.style.color = "var(--primary-400)";
+      outputMeta.style.color = "var(--success)";
 
       compareStrip.classList.remove("hidden");
       statOrigBytes.textContent = formatBytes(currentOrigBytes);
@@ -1139,18 +1108,18 @@ Tanpa login, langsung coba di halaman utama</pre>
     function showStatus(type, message) {
       statusBox.textContent = "";
       statusBox.style.backgroundColor =
-        type === "error" ? "var(--status-error-bg)" :
-        type === "success" ? "var(--primary-50)" :
-        "var(--bg-subtle)";
+        type === "error" ? "var(--error-bg)" :
+        type === "success" ? "var(--success-bg)" :
+        "var(--bg-elevated)";
       statusBox.style.borderColor =
-        type === "error" ? "var(--status-error-border)" :
-        type === "success" ? "var(--primary-100)" :
+        type === "error" ? "var(--error-border)" :
+        type === "success" ? "var(--success-border)" :
         "var(--border-subtle)";
 
       const span = document.createElement("span");
       span.style.color =
-        type === "error" ? "var(--status-error)" :
-        type === "success" ? "var(--primary-text)" :
+        type === "error" ? "var(--error-text)" :
+        type === "success" ? "var(--success)" :
         "var(--text-secondary)";
       span.textContent = message;
       statusBox.appendChild(span);
@@ -1176,9 +1145,9 @@ Tanpa login, langsung coba di halaman utama</pre>
       currentChunkIndex = 0;
 
       btnUltraCompact.setAttribute("aria-pressed", "false");
-      btnUltraCompact.classList.remove("btn-editor-active");
+      btnUltraCompact.classList.remove("btn-active-state");
       btnSplit.setAttribute("aria-pressed", "false");
-      btnSplit.classList.remove("btn-editor-active");
+      btnSplit.classList.remove("btn-active-state");
       chunkBar.classList.add("hidden");
       compareStrip.classList.add("hidden");
       document.getElementById("singleNextActions").classList.add("hidden");
@@ -1186,7 +1155,7 @@ Tanpa login, langsung coba di halaman utama</pre>
       outputArea.value = "";
       fileInput.value = "";
       outputMeta.textContent = "Menunggu file...";
-      outputMeta.style.color = "var(--primary-400)";
+      outputMeta.style.color = "var(--success)";
       setActionsEnabled(false);
       showStatus("idle", "Belum ada file dipilih. Seret file ke atas atau klik untuk memilih dari perangkat.");
     }
@@ -1194,7 +1163,7 @@ Tanpa login, langsung coba di halaman utama</pre>
     btnUltraCompact.addEventListener("click", () => {
       ultraCompactOn = !ultraCompactOn;
       btnUltraCompact.setAttribute("aria-pressed", String(ultraCompactOn));
-      btnUltraCompact.classList.toggle("btn-editor-active", ultraCompactOn);
+      btnUltraCompact.classList.toggle("btn-active-state", ultraCompactOn);
       refreshEditorView();
     });
 
@@ -1202,7 +1171,7 @@ Tanpa login, langsung coba di halaman utama</pre>
       splitOn = !splitOn;
       currentChunkIndex = 0;
       btnSplit.setAttribute("aria-pressed", String(splitOn));
-      btnSplit.classList.toggle("btn-editor-active", splitOn);
+      btnSplit.classList.toggle("btn-active-state", splitOn);
       refreshEditorView();
     });
 
@@ -1242,7 +1211,7 @@ Tanpa login, langsung coba di halaman utama</pre>
       setActionsEnabled(false);
       showStatus("loading", `Sedang mengonversi "${file.name}" ke Markdown...`);
       outputMeta.textContent = "Mengonversi dokumen...";
-      outputMeta.style.color = "var(--amber-300)";
+      outputMeta.style.color = "var(--amber-text)";
 
       try {
         const base64 = await toBase64(file);
@@ -1262,14 +1231,14 @@ Tanpa login, langsung coba di halaman utama</pre>
         if (!res.ok || !data.ok) {
           showStatus("error", data.error || "Gagal memproses file. Pastikan file tidak rusak atau terenkripsi password.");
           outputMeta.textContent = "Gagal memproses";
-          outputMeta.style.color = "#FCA5A5";
+          outputMeta.style.color = "var(--error-text)";
           return;
         }
 
         if (!data.markdown || !data.markdown.trim()) {
           showStatus("error", "Teks tidak ditemukan di dokumen ini (kemungkinan PDF hasil scan gambar). Coba file dengan teks yang bisa diseleksi.");
           outputMeta.textContent = "Tidak ada teks terbaca";
-          outputMeta.style.color = "var(--amber-300)";
+          outputMeta.style.color = "var(--amber-text)";
           return;
         }
 
@@ -1279,7 +1248,7 @@ Tanpa login, langsung coba di halaman utama</pre>
       } catch (err) {
         showStatus("error", `Koneksi terputus atau gagal memproses: ${err.message}. Periksa internet lalu coba lagi.`);
         outputMeta.textContent = "Gagal terhubung";
-        outputMeta.style.color = "#FCA5A5";
+        outputMeta.style.color = "var(--error-text)";
       } finally {
         isProcessing = false;
         dropzone.removeAttribute("aria-busy");
@@ -1297,10 +1266,10 @@ Tanpa login, langsung coba di halaman utama</pre>
       }
       clearTimeout(button._copyTimer);
       button.textContent = successLabel;
-      button.classList.add("btn-editor-active");
+      button.classList.add("btn-active-state");
       button._copyTimer = setTimeout(() => {
         button.textContent = getDefaultLabel();
-        button.classList.remove("btn-editor-active");
+        button.classList.remove("btn-active-state");
       }, 1500);
     }
 
@@ -1369,18 +1338,18 @@ Tanpa login, langsung coba di halaman utama</pre>
     function showMultiStatus(type, message) {
       multiStatusBox.textContent = "";
       multiStatusBox.style.backgroundColor =
-        type === "error" ? "var(--status-error-bg)" :
-        type === "success" ? "var(--primary-50)" :
-        "var(--bg-subtle)";
+        type === "error" ? "var(--error-bg)" :
+        type === "success" ? "var(--success-bg)" :
+        "var(--bg-elevated)";
       multiStatusBox.style.borderColor =
-        type === "error" ? "var(--status-error-border)" :
-        type === "success" ? "var(--primary-100)" :
+        type === "error" ? "var(--error-border)" :
+        type === "success" ? "var(--success-border)" :
         "var(--border-subtle)";
 
       const span = document.createElement("span");
       span.style.color =
-        type === "error" ? "var(--status-error)" :
-        type === "success" ? "var(--primary-text)" :
+        type === "error" ? "var(--error-text)" :
+        type === "success" ? "var(--success)" :
         "var(--text-secondary)";
       span.textContent = message;
       multiStatusBox.appendChild(span);
@@ -1390,9 +1359,10 @@ Tanpa login, langsung coba di halaman utama</pre>
       multiResultList.textContent = "";
       if (!multiResults.length) {
         const empty = document.createElement("div");
-        empty.className = "rounded-xl p-4 text-xs font-mono text-center";
-        empty.style.border = "1px dashed var(--editor-border)";
-        empty.style.color = "var(--editor-muted)";
+        empty.className = "p-4 text-xs font-mono text-center";
+        empty.style.border = "1px dashed var(--border-strong)";
+        empty.style.borderRadius = "var(--radius-box)";
+        empty.style.color = "var(--text-muted)";
         empty.textContent = "Daftar file .md hasil konversi akan muncul di sini. Setiap file bisa diunduh satuan atau semuanya sekaligus.";
         multiResultList.appendChild(empty);
         multiSummary.textContent = "Menunggu file batch...";
@@ -1407,21 +1377,22 @@ Tanpa login, langsung coba di halaman utama</pre>
 
       multiResults.forEach((item) => {
         const row = document.createElement("div");
-        row.className = "flex flex-wrap items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl";
-        row.style.backgroundColor = "var(--editor-elevated)";
-        row.style.border = item.ok && item.downloaded ? "1px solid #059669" : "1px solid var(--editor-border)";
+        row.className = "flex flex-wrap items-center justify-between gap-2 px-3.5 py-2.5";
+        row.style.backgroundColor = "var(--bg-surface)";
+        row.style.borderRadius = "var(--radius-box)";
+        row.style.border = item.ok && item.downloaded ? "1px solid var(--success-border)" : "1px solid var(--border-subtle)";
 
         const info = document.createElement("div");
         info.className = "min-w-0 flex-1";
 
         const title = document.createElement("div");
         title.className = "text-xs font-mono font-medium truncate";
-        title.style.color = item.ok ? "var(--editor-text)" : "#FCA5A5";
+        title.style.color = item.ok ? "var(--text-primary)" : "var(--error-text)";
         title.textContent = item.ok ? item.mdFilename : item.origFilename;
 
         const sub = document.createElement("div");
         sub.className = "text-xs mt-0.5 tabular-nums";
-        sub.style.color = item.ok ? "var(--primary-400)" : "#FCA5A5";
+        sub.style.color = item.ok ? "var(--success)" : "var(--error-text)";
         if (item.ok) {
           okCount++;
           totalOrig += item.origBytes;
@@ -1441,8 +1412,9 @@ Tanpa login, langsung coba di halaman utama</pre>
           const dlBtn = document.createElement("button");
           dlBtn.type = "button";
           dlBtn.className = item.downloaded
-            ? "touch-target focus-ring btn-editor-active px-3 text-xs font-semibold rounded-[10px] cursor-pointer inline-flex items-center gap-1.5"
-            : "touch-target focus-ring btn-editor-secondary px-3 text-xs cursor-pointer";
+            ? "touch-target focus-ring btn-active-state px-3 text-xs font-semibold cursor-pointer inline-flex items-center gap-1.5"
+            : "touch-target focus-ring btn-secondary px-3 text-xs cursor-pointer";
+          dlBtn.style.borderRadius = "var(--radius-btn)";
           if (item.downloaded) {
             dlBtn.innerHTML = '<svg class="lucide-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Terunduh</span>';
           } else {
@@ -1595,7 +1567,7 @@ Tanpa login, langsung coba di halaman utama</pre>
       multiFileInput.value = "";
       btnMultiDownloadAll.textContent = "Download Semua (.md)";
       btnMultiMerge.textContent = "Gabung Jadi 1 .md";
-      btnMultiMerge.classList.remove("btn-editor-active");
+      btnMultiMerge.classList.remove("btn-active-state");
       renderMultiList();
       showMultiStatus("idle", "Belum ada batch dipilih. Seret 2 file atau lebih untuk mulai konversi massal.");
     });
