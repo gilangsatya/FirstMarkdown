@@ -185,23 +185,36 @@
     .btn-secondary,
     .btn-editor-secondary,
     .btn-editor-prompt,
-    .preset-tab {
-      transition: background-color var(--dur-fast) ease, border-color var(--dur-fast) ease, color var(--dur-fast) ease, transform var(--dur-fast) var(--ease-out);
+    .preset-tab,
+    .compare-tab {
+      transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease, box-shadow 180ms ease, transform 180ms var(--ease-out);
+    }
+
+    .drop-icon-box,
+    .logo-badge,
+    #themeToggle svg {
+      transition: transform 200ms var(--ease-out);
+    }
+
+    .pipeline-step,
+    .bento-cell {
+      transition: transform 180ms var(--ease-out), background-color 180ms ease, border-color 180ms ease;
     }
 
     .btn-primary:active:not(:disabled),
     .btn-secondary:active:not(:disabled),
     .btn-editor-secondary:active:not(:disabled),
     .btn-editor-prompt:active:not(:disabled),
-    .preset-tab:active:not(:disabled) {
-      transform: scale(0.98);
+    .preset-tab:active:not(:disabled),
+    .compare-tab:active:not(:disabled) {
+      transform: scale(0.97);
     }
 
     .dropzone {
       border: 2px dashed var(--border-strong);
       border-radius: var(--radius-lg);
       background-color: var(--bg-subtle);
-      transition: border-color var(--dur-fast) ease, background-color var(--dur-fast) ease, transform var(--dur-fast) var(--ease-out);
+      transition: border-color 180ms ease, background-color 180ms ease, transform 180ms var(--ease-out);
     }
 
     .dropzone.dragover {
@@ -211,12 +224,41 @@
     }
 
     @media (hover: hover) and (pointer: fine) {
+      .btn-primary:hover:not(:disabled) {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 20px -6px rgba(4, 120, 87, 0.4);
+      }
+      .btn-secondary:hover:not(:disabled),
+      .btn-editor-secondary:hover:not(:disabled),
+      .btn-editor-prompt:hover:not(:disabled) {
+        transform: translateY(-1.5px);
+        box-shadow: 0 6px 14px -6px rgba(15, 23, 42, 0.16);
+      }
+      .preset-tab:hover,
+      .compare-tab:hover {
+        transform: translateY(-1px);
+      }
       .dropzone:hover {
         border-color: var(--primary-600);
         background-color: var(--primary-50);
       }
+      .dropzone:hover .drop-icon-box {
+        transform: translateY(-4px) scale(1.06);
+      }
       .surface-card:hover {
         border-color: var(--border-strong);
+      }
+      .pipeline-step:hover {
+        transform: translateY(-2px);
+      }
+      .bento-cell:hover {
+        background-color: var(--bg-subtle) !important;
+      }
+      a:hover .logo-badge {
+        transform: scale(1.06);
+      }
+      #themeToggle:hover svg {
+        transform: rotate(15deg) scale(1.08);
       }
     }
 
@@ -430,7 +472,7 @@
   <header class="sticky top-0 z-30 border-b" style="background-color: var(--nav-bg); border-color: var(--border-subtle); backdrop-filter: blur(10px);">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 h-[72px] flex items-center justify-between gap-4">
       <a href="#" class="touch-target focus-ring inline-flex items-center gap-1.5 font-display font-extrabold text-xl sm:text-2xl tracking-tight rounded-lg px-1" style="color: var(--text-primary);">
-        <span>Jadi</span><span class="px-2 py-0.5 rounded-md font-mono text-base sm:text-lg font-bold leading-none" style="background-color: var(--primary-600); color: var(--text-on-primary);">MD</span>
+        <span>Jadi</span><span class="logo-badge px-2 py-0.5 rounded-md font-mono text-base sm:text-lg font-bold leading-none" style="background-color: var(--primary-600); color: var(--text-on-primary);">MD</span>
       </a>
       <div class="flex items-center gap-2.5">
         <button
@@ -496,15 +538,15 @@
           </span>
         </div>
         <div class="grid sm:grid-cols-3 gap-2.5">
-          <div class="rounded-lg px-3 py-2" style="background-color: var(--bg-subtle); border: 1px solid var(--border-subtle);">
+          <div class="pipeline-step rounded-lg px-3 py-2" style="background-color: var(--bg-subtle); border: 1px solid var(--border-subtle);">
             <div style="color: var(--text-muted);">Input mentah</div>
             <div class="font-semibold mt-0.5" style="color: var(--text-primary);">deck-saas.pptx &middot; 28.7 KB</div>
           </div>
-          <div class="rounded-lg px-3 py-2" style="background-color: var(--info-bg); border: 1px solid var(--info-border);">
+          <div class="pipeline-step rounded-lg px-3 py-2" style="background-color: var(--info-bg); border: 1px solid var(--info-border);">
             <div style="color: var(--info-accent);">Proses JadiMD</div>
             <div class="font-semibold mt-0.5" style="color: var(--text-primary);">POST /convert &rarr; .md</div>
           </div>
-          <div class="rounded-lg px-3 py-2" style="background-color: var(--primary-50); border: 1px solid var(--primary-100);">
+          <div class="pipeline-step rounded-lg px-3 py-2" style="background-color: var(--primary-50); border: 1px solid var(--primary-100);">
             <div style="color: var(--primary-text);">Output bersih</div>
             <div class="font-semibold mt-0.5" style="color: var(--primary-text);">deck-saas.md &middot; 334 B</div>
           </div>
@@ -534,7 +576,7 @@
             aria-label="Pilih atau seret file dokumen PDF, PPTX, DOCX, XLSX, CSV untuk dikonversi ke Markdown"
             class="dropzone focus-ring flex-1 min-h-[260px] p-6 flex flex-col items-center justify-center text-center cursor-pointer"
           >
-            <div class="w-12 h-12 rounded-xl flex items-center justify-center mb-3" style="background-color: var(--primary-50); border: 1px solid var(--primary-100); color: var(--primary-text);">
+            <div class="drop-icon-box w-12 h-12 rounded-xl flex items-center justify-center mb-3" style="background-color: var(--primary-50); border: 1px solid var(--primary-100); color: var(--primary-text);">
               <svg class="lucide-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" x2="12" y1="3" y2="15"/>
               </svg>
@@ -701,7 +743,7 @@
             aria-label="Pilih atau seret banyak file dokumen sekaligus untuk dikonversi menjadi beberapa file Markdown"
             class="dropzone focus-ring flex-1 min-h-[220px] p-6 flex flex-col items-center justify-center text-center cursor-pointer"
           >
-            <div class="w-12 h-12 rounded-xl flex items-center justify-center mb-3" style="background-color: var(--primary-50); border: 1px solid var(--primary-100); color: var(--primary-text);">
+            <div class="drop-icon-box w-12 h-12 rounded-xl flex items-center justify-center mb-3" style="background-color: var(--primary-50); border: 1px solid var(--primary-100); color: var(--primary-text);">
               <svg class="lucide-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 12h4"/><path d="M12 10v4"/>
               </svg>
@@ -1619,6 +1661,11 @@ Tanpa login, langsung coba di halaman utama</pre>
 
       panelCompareBefore.classList.toggle("hidden", !showBefore);
       panelCompareAfter.classList.toggle("hidden", showBefore);
+
+      const activePanel = showBefore ? panelCompareBefore : panelCompareAfter;
+      activePanel.classList.remove("load-enter");
+      void activePanel.offsetWidth;
+      activePanel.classList.add("load-enter");
 
       sizeRowBefore.style.opacity = showBefore ? "1" : "0.55";
       sizeRowAfter.style.opacity = showBefore ? "0.55" : "1";
