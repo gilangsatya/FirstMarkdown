@@ -510,12 +510,9 @@
 
     <!-- 2. Workspace Converter (Mode 1: Single File) -->
     <section id="converter" class="scroll-mt-24 space-y-4">
-      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
-        <div class="flex flex-wrap items-center gap-2.5">
-          <span class="px-3 py-1 rounded-md text-xs sm:text-sm font-semibold" style="background-color: var(--primary-50); border: 1px solid var(--primary-100); color: var(--primary-text);">Mode 1: satu file</span>
-          <h2 class="text-2xl sm:text-[1.75rem] font-bold" style="color: var(--text-primary);">Buktikan langsung pakai file kamu</h2>
-        </div>
-        <span class="text-sm sm:text-base" style="color: var(--text-muted);">Preview teks, pilih preset prompt, dan bandingkan ukuran</span>
+      <div class="flex flex-wrap items-center gap-2.5">
+        <span class="px-3 py-1 rounded-md text-xs sm:text-sm font-semibold" style="background-color: var(--primary-50); border: 1px solid var(--primary-100); color: var(--primary-text);">Mode 1: satu file</span>
+        <h2 class="text-2xl sm:text-[1.75rem] font-bold" style="color: var(--text-primary);">Buktikan langsung pakai file kamu</h2>
       </div>
 
       <div class="workspace-frame p-4 sm:p-6 grid lg:grid-cols-12 gap-6 items-stretch">
@@ -681,12 +678,9 @@
 
     <!-- 2B. Box Khusus Download Multiple .md -->
     <section id="multi-converter" aria-labelledby="multi-heading" class="scroll-mt-24 space-y-4">
-      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
-        <div class="flex flex-wrap items-center gap-2.5">
-          <span class="px-3 py-1 rounded-md text-xs sm:text-sm font-semibold" style="background-color: var(--info-bg); border: 1px solid var(--info-border); color: var(--info-accent);">Mode 2: banyak file</span>
-          <h2 id="multi-heading" class="text-2xl sm:text-[1.75rem] font-bold" style="color: var(--text-primary);">Konversi Banyak File Sekaligus</h2>
-        </div>
-        <span class="text-sm sm:text-base" style="color: var(--text-muted);">Unduh masing-masing .md atau gabung jadi 1 file</span>
+      <div class="flex flex-wrap items-center gap-2.5">
+        <span class="px-3 py-1 rounded-md text-xs sm:text-sm font-semibold" style="background-color: var(--info-bg); border: 1px solid var(--info-border); color: var(--info-accent);">Mode 2: banyak file</span>
+        <h2 id="multi-heading" class="text-2xl sm:text-[1.75rem] font-bold" style="color: var(--text-primary);">Konversi Banyak File Sekaligus</h2>
       </div>
 
       <div class="workspace-frame p-4 sm:p-6 grid lg:grid-cols-12 gap-6 items-stretch">
@@ -753,24 +747,15 @@
 
     <!-- 2C. Perbandingan Nyata Before vs After (Interactive Tabs + Visual Size Bar) -->
     <section id="perbandingan" aria-labelledby="compare-heading" class="scroll-mt-24 space-y-4">
-      <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-2">
-        <div class="space-y-1">
-          <span class="text-xs sm:text-sm font-medium" style="color: var(--text-muted);">Uji sampel deck-saas.pptx</span>
-          <h2 id="compare-heading" class="text-2xl sm:text-[1.75rem] font-bold" style="color: var(--text-primary);">Perbandingan Before vs After</h2>
-        </div>
-        <span class="text-sm sm:text-base" style="color: var(--text-muted);">Contoh hasil uji nyata file sampel di JadiMD</span>
-      </div>
+      <h2 id="compare-heading" class="text-2xl sm:text-[1.75rem] font-bold" style="color: var(--text-primary);">Perbandingan Before vs After</h2>
 
       <div class="workspace-frame p-4 sm:p-6 space-y-5">
         <div class="rounded-xl p-4 sm:p-5 space-y-4" style="background-color: var(--bg-subtle); border: 1px solid var(--border-subtle);">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <span class="text-xs font-semibold" style="color: var(--text-primary);">Perbandingan ukuran file sampel (deck-saas.pptx)</span>
-            <span class="font-mono text-xs font-medium tabular-nums" style="color: var(--text-secondary);">28.7 KB &rarr; 334 B</span>
-          </div>
+          <div class="text-sm font-semibold" style="color: var(--text-primary);">Perbandingan ukuran file sampel (deck-saas.pptx)</div>
 
           <div class="space-y-3">
             <div id="sizeRowBefore" class="space-y-1.5">
-              <div class="flex items-center justify-between gap-2 text-xs">
+              <div class="flex items-center justify-between gap-2 text-xs sm:text-sm">
                 <span class="font-semibold" style="color: var(--text-primary);">Before: XML mentah (.pptx)</span>
                 <span class="font-mono font-medium tabular-nums" style="color: var(--hook-text);"><span id="countBefore">28.7</span> KB (29.389 B)</span>
               </div>
@@ -780,7 +765,7 @@
             </div>
 
             <div id="sizeRowAfter" class="space-y-1.5">
-              <div class="flex items-center justify-between gap-2 text-xs">
+              <div class="flex items-center justify-between gap-2 text-xs sm:text-sm">
                 <span class="font-semibold" style="color: var(--text-primary);">After: Markdown (.md)</span>
                 <span class="font-mono font-medium tabular-nums" style="color: var(--primary-text);"><span id="countAfter">334</span> B (~83 token)</span>
               </div>
@@ -791,23 +776,17 @@
           </div>
         </div>
 
-        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-          <div class="compare-tablist" role="tablist" aria-label="Pilih tampilan perbandingan Before atau After">
-            <button id="tabCompareBefore" type="button" role="tab" aria-selected="true" aria-controls="panelCompareBefore" class="compare-tab touch-target focus-ring">
-              Before: XML Mentah
-            </button>
-            <button id="tabCompareAfter" type="button" role="tab" aria-selected="false" aria-controls="panelCompareAfter" class="compare-tab touch-target focus-ring">
-              After: Markdown .md
-            </button>
-          </div>
-          <span class="font-mono text-xs tabular-nums" style="color: var(--text-muted);">Sampel: 2 slide presentasi</span>
+        <div class="compare-tablist" role="tablist" aria-label="Pilih tampilan perbandingan Before atau After">
+          <button id="tabCompareBefore" type="button" role="tab" aria-selected="true" aria-controls="panelCompareBefore" class="compare-tab touch-target focus-ring">
+            Before: XML Mentah
+          </button>
+          <button id="tabCompareAfter" type="button" role="tab" aria-selected="false" aria-controls="panelCompareAfter" class="compare-tab touch-target focus-ring">
+            After: Markdown .md
+          </button>
         </div>
 
         <article id="panelCompareBefore" role="tabpanel" aria-labelledby="tabCompareBefore" class="surface-card p-5 space-y-3">
-          <div class="flex items-center justify-between gap-2">
-            <span class="px-2.5 py-1 rounded-md text-xs font-semibold" style="background-color: var(--hook-bg); color: var(--hook-text);">Before: file mentah</span>
-            <span class="text-xs font-mono" style="color: var(--text-muted);">deck-saas.pptx (28.7 KB)</span>
-          </div>
+          <span class="inline-block px-2.5 py-1 rounded-md text-xs font-semibold" style="background-color: var(--hook-bg); color: var(--hook-text);">Before: file mentah</span>
           <h3 class="text-base font-bold" style="color: var(--text-primary);">Penuh XML layout, font, dan metadata slide</h3>
           <p class="text-sm leading-relaxed" style="color: var(--text-secondary);">
             Saat dikirim mentah ke AI, dokumen membawa struktur XML biner, koordinat posisi kotak teks, tema warna, dan properti slide yang tidak dibutuhkan untuk menjawab pertanyaan.
@@ -818,10 +797,7 @@
         </article>
 
         <article id="panelCompareAfter" role="tabpanel" aria-labelledby="tabCompareAfter" class="hidden editor-panel p-5 space-y-3">
-          <div class="flex items-center justify-between gap-2">
-            <span class="px-2.5 py-1 rounded-md text-xs font-semibold" style="background-color: #064E3B; color: #A7F3D0;">After: Markdown (.md)</span>
-            <span class="text-xs font-mono" style="color: var(--primary-400);">334 B (~83 token)</span>
-          </div>
+          <span class="inline-block px-2.5 py-1 rounded-md text-xs font-semibold" style="background-color: #064E3B; color: #A7F3D0;">After: Markdown (.md)</span>
           <h3 class="text-base font-bold" style="color: var(--editor-text);">Teks polos terstruktur, siap langsung di-prompt</h3>
           <pre class="rounded-xl p-3.5 font-mono text-xs overflow-x-auto leading-relaxed" style="background-color: var(--editor-elevated); border: 1px solid var(--editor-border); color: var(--editor-text);"># Strategi Pertumbuhan Produk SaaS
 Fokus Fase 1: Zero Friction
@@ -832,10 +808,7 @@ Tanpa login, langsung coba di halaman utama</pre>
 
     <!-- 3. Cara Kerja & Privasi -->
     <section aria-labelledby="how-heading" class="space-y-4">
-      <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1">
-        <h2 id="how-heading" class="text-2xl sm:text-[1.75rem] font-bold" style="color: var(--text-primary);">Kenapa perlu diubah ke Markdown dulu</h2>
-        <span class="text-sm sm:text-base" style="color: var(--text-muted);">Ringkas, aman, dan langsung terasa di chat AI</span>
-      </div>
+      <h2 id="how-heading" class="text-2xl sm:text-[1.75rem] font-bold" style="color: var(--text-primary);">Kenapa perlu diubah ke Markdown dulu</h2>
 
       <div class="grid sm:grid-cols-3 rounded-2xl overflow-hidden border-t border-l" style="border-color: var(--border-subtle);">
         <article class="p-6 border-r border-b space-y-2.5" style="background-color: var(--bg-surface); border-color: var(--border-subtle);">
@@ -866,10 +839,7 @@ Tanpa login, langsung coba di halaman utama</pre>
 
     <!-- 4. Panduan Workflow Singkat per Kategori -->
     <section aria-labelledby="workflow-heading" class="space-y-4">
-      <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1">
-        <h2 id="workflow-heading" class="text-2xl sm:text-[1.75rem] font-bold" style="color: var(--text-primary);">Alur kerja sesuai jenis dokumen</h2>
-        <span class="text-sm sm:text-base" style="color: var(--text-muted);">Pilih preset sesuai jenis dokumen kamu</span>
-      </div>
+      <h2 id="workflow-heading" class="text-2xl sm:text-[1.75rem] font-bold" style="color: var(--text-primary);">Alur kerja sesuai jenis dokumen</h2>
 
       <div class="grid sm:grid-cols-3 rounded-2xl overflow-hidden border-t border-l" style="border-color: var(--border-subtle);">
         <article class="p-6 border-r border-b space-y-2" style="background-color: var(--bg-surface); border-color: var(--border-subtle);">
