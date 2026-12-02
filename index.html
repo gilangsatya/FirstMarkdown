@@ -3,8 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Ubah file PDF, PowerPoint, Word, Excel, dan CSV menjadi teks Markdown (.md) bersih sebelum dikirim ke AI. Gratis, tanpa login, dan file langsung dihapus." />
+  <meta name="description" content="Ambil isi tulisan dan tabel dari PDF, PPT, Word, Excel, dan CSV jadi teks Markdown (.md) yang ringan sebelum dikirim ke AI. Gratis, tanpa login, dan file langsung dihapus." />
   <title>JadiMD — Ubah PDF &amp; PPT ke Markdown Sebelum Dikirim ke AI</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231D4ED8'/%3E%3Cg fill='none' stroke='%23FFFFFF' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round' transform='translate(4,4)'%3E%3Cpath d='M7 2.75h6.8L19 7.95V19.25a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V4.75a2 2 0 0 1 2-2Z'/%3E%3Cpath d='M13.5 2.75V8H19'/%3E%3Cpath d='M12 10.75v6.25'/%3E%3Cpath d='m9.5 14.5 2.5 2.5 2.5-2.5'/%3E%3C/g%3E%3C/svg%3E" />
   <script>
     (function () {
       try {
@@ -14,109 +15,199 @@
       } catch (e) {}
     })();
   </script>
-  <script src="https://cdn.tailwindcss.com"></script>
   <style>
     :root {
-      /* Cool Slate Light Mode */
-      --bg-canvas: #EEF2F7;
+      /* Crisp Zinc / Alabaster Light Mode */
+      --bg-canvas: #F6F8FB;
       --bg-surface: #FFFFFF;
-      --bg-subtle: #F4F7FA;
-      --nav-bg: rgba(255, 255, 255, 0.94);
-      --border-subtle: #D5DEE9;
-      --border-strong: #B8C5D6;
+      --bg-subtle: #EEF2F7;
+      --nav-bg: rgba(255, 255, 255, 0.90);
+      --border-subtle: #DCE3EE;
+      --border-strong: #BCC8DA;
       --text-primary: #0F172A;
-      --text-secondary: #475569;
-      --text-muted: #4E5D73;
-      --dot-grid-color: rgba(15, 23, 42, 0.12);
+      --text-secondary: #3E4C63;
+      --text-muted: #516079;
+      --dot-grid-color: rgba(15, 23, 42, 0.085);
 
-      /* Primer: Emerald */
-      --primary-50: #ECFDF5;
-      --primary-100: #D1FAE5;
-      --primary-400: #34D399;
-      --primary-600: #047857;
-      --primary-700: #065F46;
-      --primary-text: #047857;
+      /* Brand Primary: Royal Cobalt */
+      --primary-50: #EFF6FF;
+      --primary-100: #DBEAFE;
+      --primary-400: #60A5FA;
+      --primary-600: #1D4ED8;
+      --primary-700: #1E40AF;
+      --primary-text: #1849A9;
       --text-on-primary: #FFFFFF;
-      --stabilo-bg: #047857;
-      --stabilo-fg: #FFFFFF;
-      --stabilo-ai-bg: #1D4ED8;
-      --stabilo-ai-fg: #FFFFFF;
+      --primary-shadow: rgba(29, 78, 216, 0.32);
 
-      /* Dark Editor Contrast */
-      --editor-bg: #0F172A;
-      --editor-elevated: #1E293B;
-      --editor-hover: #293548;
-      --editor-border: #334155;
-      --editor-text: #F1F5F9;
+      /* Hero Highlights & Brand Keycap (Distinct AI vs JadiMD) */
+      --mark-ai-bg: #E6F7F5;
+      --mark-ai-fg: #0B5D56;
+      --mark-ai-border: #99DFD7;
+      --mark-brand-bg: #EBF2FF;
+      --mark-brand-fg: #1849A9;
+      --mark-brand-border: #B2CCFF;
+
+      /* Clean Output / Success: Refined Teal */
+      --success-bg: #E6F7F5;
+      --success-border: #99DFD7;
+      --success-text: #0B5D56;
+      --success-dot: #0D9488;
+      --compare-after-pane: #F4FBF9;
+
+      /* Dark Code Editor Panel */
+      --editor-bg: #0D1321;
+      --editor-elevated: #162033;
+      --editor-hover: #1E2B44;
+      --editor-border: #283753;
+      --editor-border-strong: #3B4F73;
+      --editor-text: #F8FAFC;
       --editor-muted: #94A3B8;
+      --editor-success-bg: #0F2E2C;
+      --editor-success-border: #14B8A6;
+      --editor-success-text: #5EEAD4;
+      --editor-error-text: #FDA4AF;
 
-      /* Status & Aksen Semantik */
-      --hook-bg: #FEF2F2;
-      --hook-text: #B91C1C;
-      --info-bg: #EFF6FF;
-      --info-border: #BFDBFE;
-      --info-accent: #1D4ED8;
+      /* Semantic Status & Secondary Accents */
+      --hook-bg: #FEF3F2;
+      --hook-border: #FECDCA;
+      --hook-text: #B42318;
+      --info-bg: #E6F7F5;
+      --info-border: #99DFD7;
+      --info-accent: #0B5D56;
       --warning-bg: #FEF3C7;
       --status-warning: #92400E;
-      --status-error: #B91C1C;
-      --status-error-bg: #FEF2F2;
+      --status-error: #B42318;
+      --status-error-bg: #FEF3F2;
       --status-error-border: #FCA5A5;
       --amber-300: #FCD34D;
 
-      /* Spasi, Radius & Motion */
+      /* Radius, Shadow & Motion */
       --radius-md: 12px;
       --radius-lg: 16px;
       --radius-xl: 20px;
-      --shadow-card: 0 18px 42px -14px rgba(15, 23, 42, 0.14), 0 2px 6px rgba(15, 23, 42, 0.06);
+      --shadow-card: 0 18px 42px -14px rgba(15, 23, 42, 0.11), 0 2px 6px rgba(15, 23, 42, 0.05);
       --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
       --dur-fast: 160ms;
     }
 
     [data-theme="dark"] {
-      --bg-canvas: #090E1A;
-      --bg-surface: #131C2E;
-      --bg-subtle: #1A253B;
-      --nav-bg: rgba(9, 14, 26, 0.92);
-      --border-subtle: #28354D;
-      --border-strong: #3B4C6B;
-      --text-primary: #F1F5F9;
+      --bg-canvas: #0B0F17;
+      --bg-surface: #111827;
+      --bg-subtle: #182234;
+      --nav-bg: rgba(11, 15, 23, 0.90);
+      --border-subtle: #243046;
+      --border-strong: #354664;
+      --text-primary: #F8FAFC;
       --text-secondary: #CBD5E1;
       --text-muted: #94A3B8;
-      --dot-grid-color: rgba(148, 163, 184, 0.15);
+      --dot-grid-color: rgba(148, 163, 184, 0.12);
 
-      --primary-50: #064E3B;
-      --primary-100: #065F46;
-      --primary-400: #34D399;
-      --primary-600: #047857;
-      --primary-700: #065F46;
-      --primary-text: #6EE7B7;
+      --primary-50: #13274F;
+      --primary-100: #1E3A7A;
+      --primary-400: #60A5FA;
+      --primary-600: #2563EB;
+      --primary-700: #1D4ED8;
+      --primary-text: #93C5FD;
       --text-on-primary: #FFFFFF;
-      --stabilo-bg: #065F46;
-      --stabilo-fg: #6EE7B7;
-      --stabilo-ai-bg: #1E3A8A;
-      --stabilo-ai-fg: #BFDBFE;
+      --primary-shadow: rgba(37, 99, 235, 0.40);
 
-      --editor-bg: #070B14;
-      --editor-elevated: #111827;
-      --editor-hover: #1E293B;
-      --editor-border: #263244;
-      --editor-text: #F1F5F9;
+      --mark-ai-bg: #0F2E2C;
+      --mark-ai-fg: #5EEAD4;
+      --mark-ai-border: #1D635D;
+      --mark-brand-bg: #13274F;
+      --mark-brand-fg: #93C5FD;
+      --mark-brand-border: #2952A3;
+
+      --success-bg: #0F2E2C;
+      --success-border: #1D635D;
+      --success-text: #5EEAD4;
+      --success-dot: #2DD4BF;
+      --compare-after-pane: #0D1B22;
+
+      --editor-bg: #080C14;
+      --editor-elevated: #111A2B;
+      --editor-hover: #1A263D;
+      --editor-border: #25344D;
+      --editor-border-strong: #3B4F73;
+      --editor-text: #F8FAFC;
       --editor-muted: #94A3B8;
 
-      --hook-bg: #450A0A;
-      --hook-text: #FCA5A5;
-      --info-bg: #172554;
-      --info-border: #1E40AF;
-      --info-accent: #93C5FD;
-      --warning-bg: #451A03;
+      --hook-bg: #3B0A14;
+      --hook-border: #881337;
+      --hook-text: #FDA4AF;
+      --info-bg: #0F2E2C;
+      --info-border: #1D635D;
+      --info-accent: #5EEAD4;
+      --warning-bg: #3B1D06;
       --status-warning: #FDE68A;
-      --status-error: #FCA5A5;
-      --status-error-bg: #450A0A;
-      --status-error-border: #991B1B;
+      --status-error: #FDA4AF;
+      --status-error-bg: #3B0A14;
+      --status-error-border: #9F1239;
 
-      --shadow-card: 0 18px 42px -12px rgba(0, 0, 0, 0.55), 0 2px 6px rgba(0, 0, 0, 0.35);
+      --shadow-card: 0 18px 42px -12px rgba(0, 0, 0, 0.58), 0 2px 6px rgba(0, 0, 0, 0.36);
     }
 
+    /* === PREFLIGHT BASE RESET (Zero-Specificity Form Reset) === */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      border-width: 0;
+      border-style: solid;
+      border-color: var(--border-subtle);
+    }
+    html {
+      line-height: 1.5;
+      -webkit-text-size-adjust: 100%;
+      tab-size: 4;
+    }
+    html.scroll-smooth {
+      scroll-behavior: smooth;
+    }
+    body, h1, h2, h3, h4, p, pre, blockquote, ul, ol, figure {
+      margin: 0;
+    }
+    h1, h2, h3, h4 {
+      font-size: inherit;
+      font-weight: inherit;
+    }
+    a {
+      color: inherit;
+      text-decoration: inherit;
+    }
+    strong, b {
+      font-weight: 700;
+    }
+    code, pre, samp {
+      font-size: 1em;
+    }
+    mark {
+      background-color: transparent;
+      color: inherit;
+    }
+    :where(button, input, optgroup, select, textarea) {
+      font: inherit;
+      letter-spacing: inherit;
+      color: inherit;
+      margin: 0;
+      padding: 0;
+    }
+    :where(button, [type="button"], [type="reset"], [type="submit"]) {
+      -webkit-appearance: button;
+      appearance: button;
+      background-color: transparent;
+      background-image: none;
+    }
+    button, [role="button"] {
+      cursor: pointer;
+    }
+    svg, img, canvas, video {
+      display: block;
+      vertical-align: middle;
+    }
+    [hidden] {
+      display: none !important;
+    }
+
+    /* === COMPONENT STYLES === */
     body {
       background-color: var(--bg-canvas);
       background-image: radial-gradient(var(--dot-grid-color) 1.2px, transparent 1.2px);
@@ -143,6 +234,232 @@
       flex-shrink: 0;
     }
 
+    /* Brand Lockup */
+    .brand-logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      text-decoration: none;
+      color: var(--text-primary);
+    }
+
+    .brand-mark {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background-color: var(--primary-600);
+      color: var(--text-on-primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 2px 6px -1px var(--primary-shadow);
+      transition: transform 200ms var(--ease-out);
+    }
+
+    .brand-wordmark {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      font-weight: 800;
+      font-size: 1.25rem;
+      letter-spacing: -0.03em;
+      line-height: 1;
+    }
+
+    .logo-badge {
+      font-family: ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      line-height: 1;
+      padding: 3px 5.5px;
+      border-radius: 5px;
+      background-color: var(--mark-brand-bg);
+      color: var(--mark-brand-fg);
+      border: 1px solid var(--mark-brand-border);
+      box-shadow: 0 1px 0 var(--mark-brand-border);
+      transition: transform 200ms var(--ease-out);
+    }
+
+    /* Hero Trust Strip */
+    .trust-strip {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      max-width: 100%;
+      gap: 5px 7px;
+      padding: 6px 10px;
+      border-radius: 9999px;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+
+    .trust-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 11.5px;
+      line-height: 1.25;
+      font-weight: 600;
+      color: var(--text-primary);
+      white-space: nowrap;
+    }
+
+    .trust-check {
+      width: 14px;
+      height: 14px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      background-color: var(--success-bg);
+      border: 1px solid var(--success-border);
+      color: var(--success-text);
+    }
+
+    .trust-sep {
+      display: inline-block;
+      width: 1px;
+      height: 11px;
+      background-color: var(--border-strong);
+    }
+
+    @media (max-width: 359px) {
+      .trust-strip { border-radius: 16px; }
+      .trust-sep { display: none; }
+    }
+
+    @media (min-width: 640px) {
+      .trust-strip {
+        flex-wrap: nowrap;
+        gap: 12px;
+        padding: 7px 18px;
+      }
+      .trust-item {
+        gap: 6px;
+        font-size: 13px;
+      }
+      .trust-check {
+        width: 16px;
+        height: 16px;
+      }
+      .trust-sep {
+        height: 13px;
+      }
+    }
+
+    /* 3-Card Divided Grid (Full Curved Outer Border) */
+    .card-grid-3 {
+      border: 1px solid var(--border-subtle);
+    }
+    .card-grid-3 > article + article {
+      border-top: 1px solid var(--border-subtle);
+    }
+    @media (min-width: 640px) {
+      .card-grid-3 > article + article {
+        border-top: 0;
+        border-left: 1px solid var(--border-subtle);
+      }
+    }
+
+    /* Sleek Hero Highlights */
+    .hero-mark-ai,
+    .hero-mark-brand {
+      display: inline-block;
+      line-height: 1.02;
+      padding: 0.02em 0.17em 0.04em;
+      margin: 0 0.02em;
+      border-radius: 0.16em;
+      font-weight: 700;
+      vertical-align: baseline;
+    }
+
+    .hero-mark-ai {
+      background-color: var(--mark-ai-bg);
+      color: var(--mark-ai-fg);
+      border: 1px solid var(--mark-ai-border);
+    }
+
+    .hero-mark-brand {
+      background-color: var(--mark-brand-bg);
+      color: var(--mark-brand-fg);
+      border: 1px solid var(--mark-brand-border);
+    }
+
+    /* Hero Side-by-Side Comparison Card */
+    .hero-compare-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-card);
+      overflow: hidden;
+    }
+
+    .hero-compare-header,
+    .hero-compare-footer {
+      background-color: var(--bg-subtle);
+      padding: 10px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .hero-compare-header { border-bottom: 1px solid var(--border-subtle); }
+    .hero-compare-footer { border-top: 1px solid var(--border-subtle); }
+
+    .hero-size-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .hero-compare-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .hero-compare-pane-before {
+      padding: 14px 16px;
+      background-color: var(--bg-surface);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .hero-compare-pane-after {
+      padding: 14px 16px;
+      background-color: var(--compare-after-pane);
+    }
+
+    @media (min-width: 640px) {
+      .hero-compare-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .hero-compare-pane-before {
+        border-bottom: 0;
+        border-right: 1px solid var(--border-subtle);
+      }
+    }
+
+    .hero-code-pre {
+      margin: 0;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 12px;
+      line-height: 1.55;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      overflow-x: hidden;
+    }
+
     .surface-card {
       background-color: var(--bg-surface);
       border: 1px solid var(--border-subtle);
@@ -166,7 +483,7 @@
     }
 
     .focus-ring:focus-visible {
-      outline: 2px solid var(--info-accent);
+      outline: 2px solid var(--primary-600);
       outline-offset: 2px;
     }
 
@@ -195,14 +512,8 @@
     }
 
     .drop-icon-box,
-    .logo-badge,
     #themeToggle svg {
       transition: transform 200ms var(--ease-out);
-    }
-
-    .pipeline-step,
-    .bento-cell {
-      transition: transform 180ms var(--ease-out), background-color 180ms ease, border-color 180ms ease;
     }
 
     .btn-primary:active:not(:disabled),
@@ -227,54 +538,17 @@
       transform: scale(1.01);
     }
 
-    @media (hover: hover) and (pointer: fine) {
-      .btn-primary:hover:not(:disabled) {
-        transform: translateY(-2px);
-        box-shadow: 0 8px 20px -6px rgba(4, 120, 87, 0.4);
-      }
-      .btn-secondary:hover:not(:disabled),
-      .btn-editor-secondary:hover:not(:disabled),
-      .btn-editor-prompt:hover:not(:disabled) {
-        transform: translateY(-1.5px);
-        box-shadow: 0 6px 14px -6px rgba(15, 23, 42, 0.16);
-      }
-      .preset-tab:hover,
-      .compare-tab:hover {
-        transform: translateY(-1px);
-      }
-      .dropzone:hover {
-        border-color: var(--primary-600);
-        background-color: var(--primary-50);
-      }
-      .dropzone:hover .drop-icon-box {
-        transform: translateY(-4px) scale(1.06);
-      }
-      .surface-card:hover {
-        border-color: var(--border-strong);
-      }
-      .pipeline-step:hover {
-        transform: translateY(-2px);
-      }
-      .bento-cell:hover {
-        background-color: var(--bg-subtle) !important;
-      }
-      a:hover .logo-badge {
-        transform: scale(1.06);
-      }
-      #themeToggle:hover svg {
-        transform: rotate(15deg) scale(1.08);
-      }
-    }
-
     .btn-primary {
       background-color: var(--primary-600);
       color: var(--text-on-primary);
+      border: 1px solid var(--primary-600);
       font-weight: 600;
       border-radius: var(--radius-md);
     }
 
     .btn-primary:hover:not(:disabled) {
       background-color: var(--primary-700);
+      border-color: var(--primary-700);
     }
 
     .btn-secondary {
@@ -314,12 +588,6 @@
       background-color: var(--editor-hover);
     }
 
-    .btn-editor-active {
-      background-color: #064E3B;
-      color: #A7F3D0;
-      border: 1px solid #059669;
-    }
-
     .btn-editor-prompt {
       background-color: var(--editor-elevated);
       color: var(--amber-300);
@@ -330,6 +598,46 @@
 
     .btn-editor-prompt:hover:not(:disabled) {
       background-color: var(--editor-hover);
+    }
+
+    .btn-editor-active,
+    .btn-active-state {
+      background-color: var(--editor-success-bg);
+      color: var(--editor-success-text);
+      border: 1px solid var(--editor-success-border);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .btn-primary:hover:not(:disabled) {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 20px -6px var(--primary-shadow);
+      }
+      .btn-secondary:hover:not(:disabled),
+      .btn-editor-secondary:hover:not(:disabled),
+      .btn-editor-prompt:hover:not(:disabled) {
+        transform: translateY(-1.5px);
+        box-shadow: 0 6px 14px -6px rgba(15, 23, 42, 0.16);
+      }
+      .preset-tab:hover,
+      .compare-tab:hover {
+        transform: translateY(-1px);
+      }
+      .dropzone:hover {
+        border-color: var(--primary-600);
+        background-color: var(--primary-50);
+      }
+      .dropzone:hover .drop-icon-box {
+        transform: translateY(-4px) scale(1.06);
+      }
+      .surface-card:hover {
+        border-color: var(--border-strong);
+      }
+      .brand-logo:hover .brand-mark {
+        transform: translateY(-1px) scale(1.04);
+      }
+      #themeToggle:hover svg {
+        transform: rotate(15deg) scale(1.08);
+      }
     }
 
     .compare-tablist {
@@ -382,7 +690,7 @@
       width: 2%;
       min-width: 10px;
       border-radius: 999px;
-      background-color: var(--primary-text);
+      background-color: var(--success-dot);
       transition: opacity var(--dur-fast) ease;
     }
 
@@ -409,7 +717,7 @@
     .preset-tab:hover {
       color: var(--editor-text);
       background-color: var(--editor-hover);
-      border-color: #475569;
+      border-color: var(--editor-border-strong);
     }
 
     .preset-tab[aria-pressed="true"] .lucide-icon {
@@ -418,21 +726,21 @@
 
     .preset-tab[data-preset="umum"][aria-pressed="true"],
     .preset-tab[data-preset="learn"][aria-pressed="true"] {
-      background-color: #064E3B;
-      color: #A7F3D0;
-      border-color: #34D399;
+      background-color: #152952;
+      color: #BFDBFE;
+      border-color: #3B82F6;
     }
 
     .preset-tab[data-preset="coding"][aria-pressed="true"] {
-      background-color: #172554;
-      color: #BFDBFE;
-      border-color: #60A5FA;
+      background-color: #0F2E2C;
+      color: #99F6E4;
+      border-color: #14B8A6;
     }
 
     .preset-tab[data-preset="work"][aria-pressed="true"] {
-      background-color: #451A03;
+      background-color: #3B1D06;
       color: #FDE68A;
-      border-color: #FBBF24;
+      border-color: #F59E0B;
     }
 
     textarea#outputArea {
@@ -459,6 +767,194 @@
       animation: enter-once 200ms var(--ease-out) both;
     }
 
+    /* === SELF-CONTAINED UTILITY LAYER === */
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border-width: 0;
+    }
+    .sticky { position: sticky; }
+    .top-0 { top: 0px; }
+    .z-30 { z-index: 30; }
+    .scroll-mt-24 { scroll-margin-top: 6rem; }
+
+    /* Display: .hidden placed AFTER .block/.flex/.inline-flex/.grid and BEFORE @media */
+    .block { display: block; }
+    .inline { display: inline; }
+    .inline-block { display: inline-block; }
+    .flex { display: flex; }
+    .inline-flex { display: inline-flex; }
+    .grid { display: grid; }
+    .hidden { display: none; }
+
+    .flex-1 { flex: 1 1 0%; }
+    .flex-col { flex-direction: column; }
+    .flex-wrap { flex-wrap: wrap; }
+    .grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .items-baseline { align-items: baseline; }
+    .items-center { align-items: center; }
+    .items-stretch { align-items: stretch; }
+    .justify-center { justify-content: center; }
+    .justify-between { justify-content: space-between; }
+
+    .gap-1 { gap: 0.25rem; }
+    .gap-1\.5 { gap: 0.375rem; }
+    .gap-2 { gap: 0.5rem; }
+    .gap-2\.5 { gap: 0.625rem; }
+    .gap-3 { gap: 0.75rem; }
+    .gap-3\.5 { gap: 0.875rem; }
+    .gap-4 { gap: 1rem; }
+    .gap-6 { gap: 1.5rem; }
+    .space-y-1\.5 > :not([hidden]):not(.hidden) ~ :not([hidden]):not(.hidden) { margin-top: 0.375rem; }
+    .space-y-2 > :not([hidden]):not(.hidden) ~ :not([hidden]):not(.hidden) { margin-top: 0.5rem; }
+    .space-y-2\.5 > :not([hidden]):not(.hidden) ~ :not([hidden]):not(.hidden) { margin-top: 0.625rem; }
+    .space-y-3 > :not([hidden]):not(.hidden) ~ :not([hidden]):not(.hidden) { margin-top: 0.75rem; }
+    .space-y-4 > :not([hidden]):not(.hidden) ~ :not([hidden]):not(.hidden) { margin-top: 1rem; }
+    .space-y-5 > :not([hidden]):not(.hidden) ~ :not([hidden]):not(.hidden) { margin-top: 1.25rem; }
+    .space-y-6 > :not([hidden]):not(.hidden) ~ :not([hidden]):not(.hidden) { margin-top: 1.5rem; }
+    .space-y-14 > :not([hidden]):not(.hidden) ~ :not([hidden]):not(.hidden) { margin-top: 3.5rem; }
+
+    .w-1\.5 { width: 0.375rem; }
+    .w-9 { width: 2.25rem; }
+    .w-11 { width: 2.75rem; }
+    .w-12 { width: 3rem; }
+    .w-full { width: 100%; }
+    .min-w-0 { min-width: 0px; }
+    .max-w-3xl { max-width: 48rem; }
+    .max-w-4xl { max-width: 56rem; }
+    .max-w-5xl { max-width: 64rem; }
+    .max-w-6xl { max-width: 72rem; }
+    .h-1\.5 { height: 0.375rem; }
+    .h-9 { height: 2.25rem; }
+    .h-11 { height: 2.75rem; }
+    .h-12 { height: 3rem; }
+    .h-\[72px\] { height: 72px; }
+    .min-h-\[50px\] { min-height: 50px; }
+    .min-h-\[220px\] { min-height: 220px; }
+    .min-h-\[260px\] { min-height: 260px; }
+    .min-h-screen { min-height: 100vh; }
+    .max-h-\[260px\] { max-height: 260px; }
+
+    .mx-auto { margin-left: auto; margin-right: auto; }
+    .mt-0\.5 { margin-top: 0.125rem; }
+    .mt-1 { margin-top: 0.25rem; }
+    .mt-2 { margin-top: 0.5rem; }
+    .mt-4 { margin-top: 1rem; }
+    .mb-2\.5 { margin-bottom: 0.625rem; }
+    .mb-3 { margin-bottom: 0.75rem; }
+    .p-2\.5 { padding: 0.625rem; }
+    .p-3 { padding: 0.75rem; }
+    .p-3\.5 { padding: 0.875rem; }
+    .p-4 { padding: 1rem; }
+    .p-5 { padding: 1.25rem; }
+    .p-6 { padding: 1.5rem; }
+    .px-0 { padding-left: 0px; padding-right: 0px; }
+    .px-1 { padding-left: 0.25rem; padding-right: 0.25rem; }
+    .px-1\.5 { padding-left: 0.375rem; padding-right: 0.375rem; }
+    .px-2 { padding-left: 0.5rem; padding-right: 0.5rem; }
+    .px-2\.5 { padding-left: 0.625rem; padding-right: 0.625rem; }
+    .px-3 { padding-left: 0.75rem; padding-right: 0.75rem; }
+    .px-3\.5 { padding-left: 0.875rem; padding-right: 0.875rem; }
+    .px-4 { padding-left: 1rem; padding-right: 1rem; }
+    .px-5 { padding-left: 1.25rem; padding-right: 1.25rem; }
+    .px-6 { padding-left: 1.5rem; padding-right: 1.5rem; }
+    .px-7 { padding-left: 1.75rem; padding-right: 1.75rem; }
+    .py-0\.5 { padding-top: 0.125rem; padding-bottom: 0.125rem; }
+    .py-1 { padding-top: 0.25rem; padding-bottom: 0.25rem; }
+    .py-1\.5 { padding-top: 0.375rem; padding-bottom: 0.375rem; }
+    .py-2 { padding-top: 0.5rem; padding-bottom: 0.5rem; }
+    .py-2\.5 { padding-top: 0.625rem; padding-bottom: 0.625rem; }
+    .py-3 { padding-top: 0.75rem; padding-bottom: 0.75rem; }
+    .py-6 { padding-top: 1.5rem; padding-bottom: 1.5rem; }
+    .pt-1 { padding-top: 0.25rem; }
+    .pt-12 { padding-top: 3rem; }
+    .pb-2\.5 { padding-bottom: 0.625rem; }
+    .pb-20 { padding-bottom: 5rem; }
+    .pr-1 { padding-right: 0.25rem; }
+
+    .overflow-hidden { overflow: hidden; }
+    .overflow-x-auto { overflow-x: auto; }
+    .overflow-y-auto { overflow-y: auto; }
+    .overflow-x-hidden { overflow-x: hidden; }
+    .whitespace-nowrap { white-space: nowrap; }
+    .truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+    .border { border-width: 1px; }
+    .border-t { border-top-width: 1px; }
+    .border-r { border-right-width: 1px; }
+    .border-b { border-bottom-width: 1px; }
+    .border-l { border-left-width: 1px; }
+    .rounded { border-radius: 0.25rem; }
+    .rounded-md { border-radius: 0.375rem; }
+    .rounded-lg { border-radius: 0.5rem; }
+    .rounded-\[10px\] { border-radius: 10px; }
+    .rounded-xl { border-radius: 0.75rem; }
+    .rounded-2xl { border-radius: 1rem; }
+    .rounded-full { border-radius: 9999px; }
+
+    .text-left { text-align: left; }
+    .text-center { text-align: center; }
+    .text-balance { text-wrap: balance; }
+    .text-xs { font-size: 0.75rem; line-height: 1rem; }
+    .text-sm { font-size: 0.875rem; line-height: 1.25rem; }
+    .text-base { font-size: 1rem; line-height: 1.5rem; }
+    .text-lg { font-size: 1.125rem; line-height: 1.75rem; }
+    .text-xl { font-size: 1.25rem; line-height: 1.75rem; }
+    .text-2xl { font-size: 1.5rem; line-height: 2rem; }
+    .text-3xl { font-size: 1.875rem; line-height: 2.25rem; }
+    .font-medium { font-weight: 500; }
+    .font-semibold { font-weight: 600; }
+    .font-bold { font-weight: 700; }
+    .font-extrabold { font-weight: 800; }
+    .leading-none { line-height: 1; }
+    .leading-\[1\.15\] { line-height: 1.15; }
+    .leading-relaxed { line-height: 1.625; }
+    .tracking-tight { letter-spacing: -0.025em; }
+    .tracking-wide { letter-spacing: 0.025em; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    .antialiased { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+
+    .cursor-pointer { cursor: pointer; }
+    .resize-none { resize: none; }
+    .disabled\:opacity-40:disabled { opacity: 0.4; }
+    .disabled\:cursor-not-allowed:disabled { cursor: not-allowed; }
+
+    @media (min-width: 640px) {
+      .sm\:inline { display: inline; }
+      .sm\:inline-block { display: inline-block; }
+      .sm\:flex { display: flex; }
+      .sm\:flex-row { flex-direction: row; }
+      .sm\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .sm\:items-center { align-items: center; }
+      .sm\:justify-between { justify-content: space-between; }
+      .sm\:p-4 { padding: 1rem; }
+      .sm\:p-5 { padding: 1.25rem; }
+      .sm\:p-6 { padding: 1.5rem; }
+      .sm\:px-6 { padding-left: 1.5rem; padding-right: 1.5rem; }
+      .sm\:pt-14 { padding-top: 3.5rem; }
+      .sm\:text-sm { font-size: 0.875rem; line-height: 1.25rem; }
+      .sm\:text-\[15px\] { font-size: 15px; line-height: 1.6; }
+      .sm\:text-base { font-size: 1rem; line-height: 1.5rem; }
+      .sm\:text-lg { font-size: 1.125rem; line-height: 1.75rem; }
+      .sm\:text-2xl { font-size: 1.5rem; line-height: 2rem; }
+      .sm\:text-\[1\.75rem\] { font-size: 1.75rem; line-height: 2.15rem; }
+      .sm\:text-5xl { font-size: 3rem; line-height: 1.12; }
+    }
+
+    @media (min-width: 1024px) {
+      .lg\:grid-cols-12 { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+      .lg\:col-span-5 { grid-column: span 5 / span 5; }
+      .lg\:col-span-7 { grid-column: span 7 / span 7; }
+      .lg\:text-xl { font-size: 1.25rem; line-height: 1.75rem; }
+      .lg\:text-\[3\.25rem\] { font-size: 3.25rem; line-height: 1.15; }
+    }
+
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
         animation-duration: 0.01ms !important;
@@ -473,10 +969,20 @@
   <a href="#converter" class="skip-link">Lewati ke area konversi</a>
 
   <!-- Navbar -->
-  <header class="sticky top-0 z-30 border-b" style="background-color: var(--nav-bg); border-color: var(--border-subtle); backdrop-filter: blur(10px);">
+  <header class="sticky top-0 z-30 border-b" style="background-color: var(--nav-bg); border-color: var(--border-subtle); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 h-[72px] flex items-center justify-between gap-4">
-      <a href="#" class="touch-target focus-ring inline-flex items-center gap-1.5 font-display font-extrabold text-xl sm:text-2xl tracking-tight rounded-lg px-1" style="color: var(--text-primary);">
-        <span>Jadi</span><span class="logo-badge px-2 py-0.5 rounded-md font-mono text-base sm:text-lg font-bold leading-none" style="background-color: var(--primary-600); color: var(--text-on-primary);">MD</span>
+      <a href="#" aria-label="JadiMD — Beranda" class="brand-logo touch-target focus-ring rounded-lg px-1.5">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M7 2.75h6.8L19 7.95V19.25a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V4.75a2 2 0 0 1 2-2Z"/>
+            <path d="M13.5 2.75V8H19"/>
+            <path d="M12 10.75v6.25"/>
+            <path d="m9.5 14.5 2.5 2.5 2.5-2.5"/>
+          </svg>
+        </span>
+        <span class="brand-wordmark font-display">
+          <span>Jadi</span><span class="logo-badge">MD</span>
+        </span>
       </a>
       <div class="flex items-center gap-2.5">
         <button
@@ -504,23 +1010,40 @@
   <main class="max-w-6xl mx-auto px-4 sm:px-6 pt-12 sm:pt-14 pb-20 space-y-14">
     <!-- 1. Hero Centered -->
     <section class="load-enter text-center max-w-5xl mx-auto space-y-6">
-      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium" style="background-color: var(--primary-50); border: 1px solid var(--primary-100); color: var(--primary-text);">
-        Gratis, tanpa login, file tidak disimpan
+      <div class="trust-strip" aria-label="Jaminan penggunaan JadiMD">
+        <span class="trust-item">
+          <span class="trust-check" aria-hidden="true">
+            <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+          </span>
+          <span>Gratis</span>
+        </span>
+        <span class="trust-sep" aria-hidden="true"></span>
+        <span class="trust-item">
+          <span class="trust-check" aria-hidden="true">
+            <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+          </span>
+          <span>Tanpa login</span>
+        </span>
+        <span class="trust-sep" aria-hidden="true"></span>
+        <span class="trust-item">
+          <span class="trust-check" aria-hidden="true">
+            <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+          </span>
+          <span>File langsung dihapus</span>
+        </span>
       </div>
 
       <h1 class="text-3xl sm:text-5xl lg:text-[3.25rem] font-bold leading-[1.15] text-balance" style="color: var(--text-primary);">
-        <span class="block">Sering kena limit saat kirim PDF ke <mark class="px-2.5 py-0.5 rounded-lg font-bold" style="background-color: var(--stabilo-ai-bg); color: var(--stabilo-ai-fg);">AI</mark>?</span>
+        <span class="block">Sering kena limit saat kirim PDF ke <mark class="hero-mark-ai">AI</mark>?</span>
         <span class="block mt-2">
-          Ubah ke Markdown pakai
-          <mark class="px-2.5 py-0.5 rounded-lg font-bold" style="background-color: var(--stabilo-bg); color: var(--stabilo-fg);">JadiMD</mark>
-          dulu.
+          Ubah ke Markdown pakai <mark class="hero-mark-brand">JadiMD</mark> dulu.
         </span>
       </h1>
 
       <p class="text-base sm:text-lg lg:text-xl leading-relaxed max-w-3xl mx-auto text-balance" style="color: var(--text-secondary);">
-        Bersihkan kode layout dari PDF, PowerPoint, Word, Excel, dan CSV menjadi teks
-        <code class="font-mono text-sm sm:text-base px-2 py-0.5 rounded" style="background-color: var(--bg-surface); border: 1px solid var(--border-subtle); color: var(--text-primary);">Markdown (.md)</code>
-        polos agar ukuran dokumen lebih ringkas sebelum dikirim ke AI.
+        Ambil isi tulisan dan tabel dari file PDF, PPT, Word, Excel, atau CSV jadi teks
+        <code class="inline-block whitespace-nowrap font-mono text-sm sm:text-base px-2 py-0.5 rounded" style="background-color: var(--bg-surface); border: 1px solid var(--border-subtle); color: var(--text-primary);">Markdown (.md)</code>
+        yang rapi—biar jauh lebih enteng waktu dipakai tanya jawab sama AI.
       </p>
 
       <div class="flex flex-wrap items-center justify-center gap-3 pt-1">
@@ -532,28 +1055,58 @@
         </a>
       </div>
 
-      <!-- Mini Pipeline Strip (adapted from render.com) -->
-      <div class="surface-card p-3.5 sm:p-4 max-w-4xl mx-auto text-left font-mono text-xs sm:text-sm">
-        <div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 mb-2.5 border-b" style="border-color: var(--border-subtle); color: var(--text-muted);">
-          <span>jadimd &rsaquo; pipeline konversi</span>
-          <span class="inline-flex items-center gap-1.5" style="color: var(--primary-text);">
-            <span class="w-1.5 h-1.5 rounded-full" style="background-color: var(--primary-text);" aria-hidden="true"></span>
-            <span>File sementara dihapus otomatis</span>
+      <!-- Hero Side-by-Side Comparison Card (replaces pipeline strip ONLY) -->
+      <div class="hero-compare-card max-w-4xl mx-auto text-left">
+        <div class="hero-compare-header text-xs">
+          <span class="inline-flex items-center gap-2 font-mono font-semibold" style="color: var(--text-primary);">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color: var(--text-muted);">
+              <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/>
+            </svg>
+            <span>deck-saas.pptx</span>
+          </span>
+          <span class="hero-size-pill font-mono text-xs font-semibold tabular-nums">
+            <span style="color: var(--hook-text);">28.7 KB</span>
+            <span aria-hidden="true" style="color: var(--text-muted);">&rarr;</span>
+            <span style="color: var(--success-text);">334 B</span>
           </span>
         </div>
-        <div class="grid sm:grid-cols-3 gap-2.5">
-          <div class="pipeline-step rounded-lg px-3 py-2" style="background-color: var(--bg-subtle); border: 1px solid var(--border-subtle);">
-            <div style="color: var(--text-muted);">Input mentah</div>
-            <div class="font-semibold mt-0.5" style="color: var(--text-primary);">deck-saas.pptx &middot; 28.7 KB</div>
+
+        <div class="hero-compare-grid">
+          <div class="hero-compare-pane-before space-y-2">
+            <div class="flex items-center justify-between gap-2 text-xs">
+              <span class="px-2 py-0.5 rounded font-mono font-bold tracking-wide" style="background-color: var(--hook-bg); color: var(--hook-text); border: 1px solid var(--hook-border);">SEBELUM</span>
+              <span class="font-mono" style="color: var(--text-muted);">XML mentah (.pptx)</span>
+            </div>
+            <pre class="hero-code-pre font-mono" style="background-color: var(--bg-subtle); border: 1px solid var(--border-subtle); color: var(--text-secondary);">&lt;?xml version="1.0"?&gt;
+&lt;p:sld xmlns:p=".../main"&gt;
+  &lt;p:cSld&gt;&lt;p:spTree&gt;&lt;p:nvGrpSpPr&gt;
+    &lt;p:cNvPr id="1" name=""/&gt;
+  &lt;a:rPr lang="id-ID" sz="3200"/&gt;
+&lt;!-- +29 KB XML tema &amp; posisi --&gt;</pre>
           </div>
-          <div class="pipeline-step rounded-lg px-3 py-2" style="background-color: var(--info-bg); border: 1px solid var(--info-border);">
-            <div style="color: var(--info-accent);">Proses JadiMD</div>
-            <div class="font-semibold mt-0.5" style="color: var(--text-primary);">POST /convert &rarr; .md</div>
+
+          <div class="hero-compare-pane-after space-y-2">
+            <div class="flex items-center justify-between gap-2 text-xs">
+              <span class="px-2 py-0.5 rounded font-mono font-bold tracking-wide" style="background-color: var(--success-bg); color: var(--success-text); border: 1px solid var(--success-border);">SESUDAH</span>
+              <span class="font-mono" style="color: var(--success-text);">Markdown bersih (.md)</span>
+            </div>
+            <pre class="hero-code-pre font-mono" style="background-color: var(--bg-surface); border: 1px solid var(--success-border); color: var(--text-primary);"># Strategi Pertumbuhan Produk SaaS
+Fokus Fase 1: Zero Friction
+Tanpa login, coba di halaman utama
+# Metrik yang Dipantau
+1. Konversi upload per pengunjung
+2. Rasio klik Copy + Prompt</pre>
           </div>
-          <div class="pipeline-step rounded-lg px-3 py-2" style="background-color: var(--primary-50); border: 1px solid var(--primary-100);">
-            <div style="color: var(--primary-text);">Output bersih</div>
-            <div class="font-semibold mt-0.5" style="color: var(--primary-text);">deck-saas.md &middot; 334 B</div>
-          </div>
+        </div>
+
+        <div class="hero-compare-footer text-xs">
+          <span class="font-mono tabular-nums" style="color: var(--text-secondary);">
+            <strong style="color: var(--text-primary);">29.389 B &rarr; 334 B</strong> (~83 token)
+          </span>
+          <span class="inline-flex items-center gap-1.5 font-medium" style="color: var(--success-text);">
+            <span class="w-1.5 h-1.5 rounded-full" style="background-color: var(--success-dot);" aria-hidden="true"></span>
+            <span>File sementara dihapus otomatis</span>
+          </span>
         </div>
       </div>
     </section>
@@ -561,15 +1114,15 @@
     <!-- 2. Workspace Converter (Mode 1: Single File) -->
     <section id="converter" class="scroll-mt-24 space-y-4">
       <div class="flex flex-wrap items-center gap-2.5">
-        <span class="px-3 py-1 rounded-md text-xs sm:text-sm font-semibold" style="background-color: var(--primary-50); border: 1px solid var(--primary-100); color: var(--primary-text);">Mode 1: satu file</span>
-        <h2 class="text-2xl sm:text-[1.75rem] font-bold" style="color: var(--text-primary);">Buktikan langsung pakai file kamu</h2>
+        <span class="px-3 py-1 rounded-md text-xs sm:text-sm font-semibold" style="background-color: var(--primary-50); border: 1px solid var(--primary-100); color: var(--primary-text);">Satu file</span>
+        <h2 class="text-2xl sm:text-[1.75rem] font-bold" style="color: var(--text-primary);">Coba langsung pakai file kamu</h2>
       </div>
 
       <div class="workspace-frame p-4 sm:p-6 grid lg:grid-cols-12 gap-6 items-stretch">
         <!-- Box Kiri: Drag & Drop File -->
         <div class="min-w-0 lg:col-span-5 flex flex-col justify-between gap-4">
           <div class="flex items-center justify-between gap-2">
-            <span class="text-base font-bold" style="color: var(--text-primary);">1. Input dokumen</span>
+            <span class="text-base font-bold" style="color: var(--text-primary);">Pilih dokumen</span>
             <span class="text-xs sm:text-sm" style="color: var(--text-muted);">Maks. 15 MB per file</span>
           </div>
 
@@ -585,8 +1138,8 @@
                 <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" x2="12" y1="3" y2="15"/>
               </svg>
             </div>
-            <p class="text-base font-semibold" style="color: var(--text-primary);">Seret dan lepas file ke sini</p>
-            <p class="text-sm mt-1" style="color: var(--text-secondary);">atau klik untuk memilih dari HP atau laptop</p>
+            <p class="text-base font-semibold" style="color: var(--text-primary);">Tarik file ke sini</p>
+            <p class="text-sm mt-1" style="color: var(--text-secondary);">atau klik buat pilih dari laptop maupun HP</p>
             <div class="flex flex-wrap justify-center gap-1.5 mt-4">
               <span class="px-2.5 py-1 rounded-md text-xs font-mono" style="background-color: var(--bg-surface); border: 1px solid var(--border-subtle); color: var(--text-secondary);">.pdf</span>
               <span class="px-2.5 py-1 rounded-md text-xs font-mono" style="background-color: var(--bg-surface); border: 1px solid var(--border-subtle); color: var(--text-secondary);">.pptx</span>
@@ -598,14 +1151,14 @@
           </div>
 
           <div id="statusBox" role="status" aria-live="polite" class="text-sm px-4 py-3 rounded-xl border" style="background-color: var(--bg-subtle); border-color: var(--border-subtle); color: var(--text-secondary);">
-            Belum ada file dipilih. Seret file ke atas atau klik untuk memilih dari perangkat.
+            Belum ada file yang dipilih. Tarik dokumen ke kotak di atas atau klik buat memilih.
           </div>
         </div>
 
         <!-- Box Kanan: Output Markdown (Dark Code Editor Contrast) -->
         <div class="min-w-0 lg:col-span-7 editor-panel p-4 sm:p-5 flex flex-col gap-3.5">
           <div class="flex flex-col gap-1">
-            <span class="text-base font-bold" style="color: var(--editor-text);">2. Hasil Markdown (.md)</span>
+            <span class="text-base font-bold" style="color: var(--editor-text);">Hasil teks Markdown (.md)</span>
             <div id="outputMeta" class="text-xs sm:text-sm font-medium" style="color: var(--primary-400);">Menunggu file...</div>
           </div>
 
@@ -630,7 +1183,7 @@
 
           <!-- Workflow Preset + Optimasi Token -->
           <div class="space-y-2.5">
-            <div class="rounded-xl p-2.5 flex flex-wrap items-center justify-between gap-2" style="background-color: rgba(30, 41, 59, 0.55); border: 1px solid var(--editor-border);">
+            <div class="rounded-xl p-2.5 flex flex-wrap items-center justify-between gap-2" style="background-color: rgba(22, 32, 51, 0.65); border: 1px solid var(--editor-border);">
               <div class="flex flex-wrap items-center gap-1.5" role="group" aria-label="Pilih kategori preset prompt">
                 <button type="button" class="preset-tab focus-ring" data-preset="umum" aria-pressed="true">
                   <svg class="lucide-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color: var(--editor-muted);">
@@ -668,8 +1221,8 @@
               </div>
             </div>
 
-            <p id="presetHint" class="rounded-lg px-3 py-2 text-xs font-medium" style="background-color: rgba(6, 78, 59, 0.35); border: 1px solid rgba(52, 211, 153, 0.35); color: #A7F3D0;">
-              Prompt Umum: pahami isi dokumen dan jawab terstruktur.
+            <p id="presetHint" class="rounded-lg px-3 py-2 text-xs font-medium" style="background-color: #152952; border: 1px solid rgba(59, 130, 246, 0.45); color: #BFDBFE;">
+              Prompt Umum: minta AI pahami isi dokumen dan jawab dengan rapi.
             </p>
           </div>
 
@@ -686,7 +1239,7 @@
           <textarea
             id="outputArea"
             readonly
-            placeholder="Hasil teks Markdown akan muncul di sini. Kamu bisa seleksi manual, aktifkan Ultra-Ringkas, pilih preset, atau Download .md."
+            placeholder="Teks hasil konversi bakal muncul di sini. Kamu bisa langsung Copy Teks, pakai Copy + Prompt, rapikan spasi lewat Ultra-Ringkas, atau Download .md."
             class="flex-1 min-h-[260px] w-full p-4 font-mono text-sm leading-relaxed resize-none"
           ></textarea>
 
@@ -711,8 +1264,8 @@
           </div>
 
           <!-- Aksi Lanjutan Setelah Convert Single Selesai -->
-          <div id="singleNextActions" class="hidden rounded-xl p-3.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3" style="background-color: var(--editor-elevated); border: 1px solid #059669;">
-            <span class="text-xs font-semibold" style="color: #A7F3D0;">Konversi selesai. Lanjut ke file lain atau mode batch.</span>
+          <div id="singleNextActions" class="hidden rounded-xl p-3.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3" style="background-color: var(--editor-elevated); border: 1px solid var(--editor-success-border);">
+            <span class="text-xs font-semibold" style="color: var(--editor-success-text);">Berhasil diubah! Mau lanjut file lain atau sekalian banyak?</span>
             <div class="flex flex-wrap gap-2">
               <button id="btnConvertAgain" type="button" class="touch-target focus-ring btn-editor-secondary px-3.5 text-xs cursor-pointer">
                 Convert Lagi (1 File)
@@ -729,14 +1282,14 @@
     <!-- 2B. Box Khusus Download Multiple .md -->
     <section id="multi-converter" aria-labelledby="multi-heading" class="scroll-mt-24 space-y-4">
       <div class="flex flex-wrap items-center gap-2.5">
-        <span class="px-3 py-1 rounded-md text-xs sm:text-sm font-semibold" style="background-color: var(--info-bg); border: 1px solid var(--info-border); color: var(--info-accent);">Mode 2: banyak file</span>
-        <h2 id="multi-heading" class="text-2xl sm:text-[1.75rem] font-bold" style="color: var(--text-primary);">Konversi Banyak File Sekaligus</h2>
+        <span class="px-3 py-1 rounded-md text-xs sm:text-sm font-semibold" style="background-color: var(--info-bg); border: 1px solid var(--info-border); color: var(--info-accent);">Banyak file sekaligus</span>
+        <h2 id="multi-heading" class="text-2xl sm:text-[1.75rem] font-bold" style="color: var(--text-primary);">Punya banyak dokumen? Ubah sekaligus</h2>
       </div>
 
       <div class="workspace-frame p-4 sm:p-6 grid lg:grid-cols-12 gap-6 items-stretch">
         <div class="min-w-0 lg:col-span-5 flex flex-col justify-between gap-4">
           <div class="flex items-center justify-between gap-2">
-            <span class="text-base font-bold" style="color: var(--text-primary);">Input banyak dokumen</span>
+            <span class="text-base font-bold" style="color: var(--text-primary);">Pilih beberapa dokumen</span>
             <span class="text-xs sm:text-sm" style="color: var(--text-muted);">Maks. 15 MB per file</span>
           </div>
 
@@ -752,8 +1305,8 @@
                 <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 12h4"/><path d="M12 10v4"/>
               </svg>
             </div>
-            <p class="text-base font-semibold" style="color: var(--text-primary);">Seret banyak file ke sini</p>
-            <p class="text-sm mt-1" style="color: var(--text-secondary);">atau klik untuk pilih beberapa file sekaligus</p>
+            <p class="text-base font-semibold" style="color: var(--text-primary);">Tarik beberapa file ke sini</p>
+            <p class="text-sm mt-1" style="color: var(--text-secondary);">atau klik buat pilih banyak file dalam sekali jalan</p>
             <div class="flex flex-wrap justify-center gap-1.5 mt-4">
               <span class="px-2.5 py-1 rounded-md text-xs font-mono" style="background-color: var(--bg-surface); border: 1px solid var(--border-subtle); color: var(--text-secondary);">Multi .pdf / .pptx / .docx / .xlsx / .csv</span>
             </div>
@@ -761,7 +1314,7 @@
           </div>
 
           <div id="multiStatusBox" role="status" aria-live="polite" class="text-sm px-4 py-3 rounded-xl border" style="background-color: var(--bg-subtle); border-color: var(--border-subtle); color: var(--text-secondary);">
-            Belum ada batch dipilih. Seret 2 file atau lebih untuk mulai konversi massal.
+            Belum ada file yang dipilih. Tarik beberapa dokumen sekaligus ke atas buat mulai.
           </div>
         </div>
 
@@ -770,7 +1323,7 @@
             <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
               <div>
                 <span class="text-base font-bold" style="color: var(--editor-text);">Daftar hasil Markdown (.md)</span>
-                <div id="multiSummary" class="text-xs sm:text-sm font-medium mt-0.5" style="color: var(--primary-400);">Menunggu file batch...</div>
+                <div id="multiSummary" class="text-xs sm:text-sm font-medium mt-0.5" style="color: var(--primary-400);">Menunggu file...</div>
               </div>
               <div class="flex flex-wrap gap-2">
                 <button id="btnMultiDownloadAll" type="button" disabled class="touch-target focus-ring btn-primary px-4 text-xs disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer">
@@ -787,7 +1340,7 @@
 
             <div id="multiResultList" class="space-y-2 max-h-[260px] overflow-y-auto pr-1">
               <div class="rounded-xl p-4 text-xs font-mono text-center" style="border: 1px dashed var(--editor-border); color: var(--editor-muted);">
-                Daftar file .md hasil konversi akan muncul di sini. Setiap file bisa diunduh satuan atau semuanya sekaligus.
+                File .md yang sudah selesai diubah bakal muncul di sini. Bisa diunduh satu-satu, unduh semuanya, atau digabung jadi satu file.
               </div>
             </div>
           </div>
@@ -795,18 +1348,18 @@
       </div>
     </section>
 
-    <!-- 2C. Perbandingan Nyata Before vs After (Interactive Tabs + Visual Size Bar) -->
+    <!-- 2C. Perbandingan Nyata Sebelum vs Sesudah (Interactive Tabs + Visual Size Bar) -->
     <section id="perbandingan" aria-labelledby="compare-heading" class="scroll-mt-24 space-y-4">
-      <h2 id="compare-heading" class="text-2xl sm:text-[1.75rem] font-bold" style="color: var(--text-primary);">Perbandingan Before vs After</h2>
+      <h2 id="compare-heading" class="text-2xl sm:text-[1.75rem] font-bold" style="color: var(--text-primary);">Bedanya file mentah vs setelah jadi Markdown</h2>
 
       <div class="workspace-frame p-4 sm:p-6 space-y-5">
         <div class="rounded-xl p-4 sm:p-5 space-y-4" style="background-color: var(--bg-subtle); border: 1px solid var(--border-subtle);">
-          <div class="text-sm font-semibold" style="color: var(--text-primary);">Perbandingan ukuran file sampel (deck-saas.pptx)</div>
+          <div class="text-sm font-semibold" style="color: var(--text-primary);">Contoh nyata dari file presentasi sampel (deck-saas.pptx)</div>
 
           <div class="space-y-3">
             <div id="sizeRowBefore" class="space-y-1.5">
               <div class="flex items-center justify-between gap-2 text-xs sm:text-sm">
-                <span class="font-semibold" style="color: var(--text-primary);">Before: XML mentah (.pptx)</span>
+                <span class="font-semibold" style="color: var(--text-primary);">Sebelum: XML mentah (.pptx)</span>
                 <span class="font-mono font-medium tabular-nums" style="color: var(--hook-text);"><span id="countBefore">28.7</span> KB (29.389 B)</span>
               </div>
               <div class="size-bar-track" aria-hidden="true">
@@ -816,8 +1369,8 @@
 
             <div id="sizeRowAfter" class="space-y-1.5">
               <div class="flex items-center justify-between gap-2 text-xs sm:text-sm">
-                <span class="font-semibold" style="color: var(--text-primary);">After: Markdown (.md)</span>
-                <span class="font-mono font-medium tabular-nums" style="color: var(--primary-text);"><span id="countAfter">334</span> B (~83 token)</span>
+                <span class="font-semibold" style="color: var(--text-primary);">Sesudah: Markdown (.md)</span>
+                <span class="font-mono font-medium tabular-nums" style="color: var(--success-text);"><span id="countAfter">334</span> B (~83 token)</span>
               </div>
               <div class="size-bar-track" aria-hidden="true">
                 <div class="size-bar-fill-after"></div>
@@ -826,29 +1379,29 @@
           </div>
         </div>
 
-        <div class="compare-tablist" role="tablist" aria-label="Pilih tampilan perbandingan Before atau After">
+        <div class="compare-tablist" role="tablist" aria-label="Pilih tampilan perbandingan Sebelum atau Sesudah">
           <button id="tabCompareBefore" type="button" role="tab" aria-selected="true" aria-controls="panelCompareBefore" class="compare-tab touch-target focus-ring">
-            Before: XML Mentah
+            Sebelum: XML Mentah
           </button>
           <button id="tabCompareAfter" type="button" role="tab" aria-selected="false" aria-controls="panelCompareAfter" class="compare-tab touch-target focus-ring">
-            After: Markdown .md
+            Sesudah: Markdown .md
           </button>
         </div>
 
         <article id="panelCompareBefore" role="tabpanel" aria-labelledby="tabCompareBefore" class="surface-card p-5 space-y-3">
-          <span class="inline-block px-2.5 py-1 rounded-md text-xs font-semibold" style="background-color: var(--hook-bg); color: var(--hook-text);">Before: file mentah</span>
-          <h3 class="text-base font-bold" style="color: var(--text-primary);">Penuh XML layout, font, dan metadata slide</h3>
+          <span class="inline-block px-2.5 py-1 rounded-md text-xs font-semibold" style="background-color: var(--hook-bg); border: 1px solid var(--hook-border); color: var(--hook-text);">Sebelum diubah</span>
+          <h3 class="text-base font-bold" style="color: var(--text-primary);">Penuh kode tata letak, font, dan properti slide</h3>
           <p class="text-sm leading-relaxed" style="color: var(--text-secondary);">
-            Saat dikirim mentah ke AI, dokumen membawa struktur XML biner, koordinat posisi kotak teks, tema warna, dan properti slide yang tidak dibutuhkan untuk menjawab pertanyaan.
+            Waktu kamu kirim file .pptx atau .pdf mentah, AI ikut membaca ribuan karakter XML, koordinat kotak teks, dan tema warna—padahal kamu cuma butuh menanyakan isi materinya.
           </p>
           <div class="rounded-xl p-3.5 font-mono text-xs overflow-x-auto" style="background-color: var(--bg-subtle); border: 1px solid var(--border-subtle); color: var(--text-secondary);">
-            &lt;p:sld&gt;&lt;p:cSld&gt;&lt;p:spTree&gt;&lt;a:txBody&gt;...28.7 KB XML biner...
+            &lt;p:sld&gt;&lt;p:cSld&gt;&lt;p:spTree&gt;&lt;a:txBody&gt;... (28.7 KB data XML slide)
           </div>
         </article>
 
         <article id="panelCompareAfter" role="tabpanel" aria-labelledby="tabCompareAfter" class="hidden editor-panel p-5 space-y-3">
-          <span class="inline-block px-2.5 py-1 rounded-md text-xs font-semibold" style="background-color: #064E3B; color: #A7F3D0;">After: Markdown (.md)</span>
-          <h3 class="text-base font-bold" style="color: var(--editor-text);">Teks polos terstruktur, siap langsung di-prompt</h3>
+          <span class="inline-block px-2.5 py-1 rounded-md text-xs font-semibold" style="background-color: var(--editor-success-bg); color: var(--editor-success-text); border: 1px solid rgba(20, 184, 166, 0.4);">Sesudah jadi .md</span>
+          <h3 class="text-base font-bold" style="color: var(--editor-text);">Tinggal isi tulisannya saja, siap ditempel ke chat AI</h3>
           <pre class="rounded-xl p-3.5 font-mono text-xs overflow-x-auto leading-relaxed" style="background-color: var(--editor-elevated); border: 1px solid var(--editor-border); color: var(--editor-text);"># Strategi Pertumbuhan Produk SaaS
 Fokus Fase 1: Zero Friction
 Tanpa login, langsung coba di halaman utama</pre>
@@ -856,78 +1409,90 @@ Tanpa login, langsung coba di halaman utama</pre>
       </div>
     </section>
 
-    <!-- 3. Cara Kerja & Privasi -->
+    <!-- 3. Kenapa Markdown & Privasi -->
     <section aria-labelledby="how-heading" class="space-y-4">
-      <h2 id="how-heading" class="text-2xl sm:text-[1.75rem] font-bold" style="color: var(--text-primary);">Kenapa perlu diubah ke Markdown dulu</h2>
+      <h2 id="how-heading" class="text-2xl sm:text-[1.75rem] font-bold" style="color: var(--text-primary);">Kenapa nggak kirim file PDF atau PPT langsung aja?</h2>
 
-      <div class="grid sm:grid-cols-3 rounded-2xl overflow-hidden border-t border-l" style="border-color: var(--border-subtle);">
-        <article class="p-6 border-r border-b space-y-2.5" style="background-color: var(--bg-surface); border-color: var(--border-subtle);">
-          <span class="font-mono text-xs sm:text-sm font-semibold" style="color: var(--hook-text);">01 &bull; Masalahnya</span>
-          <h3 class="text-lg font-bold" style="color: var(--text-primary);">File mentah makan banyak token</h3>
+      <div class="card-grid-3 grid sm:grid-cols-3 rounded-2xl overflow-hidden">
+        <article class="p-6 space-y-3" style="background-color: var(--bg-surface);">
+          <div class="w-9 h-9 rounded-lg inline-flex items-center justify-center" style="background-color: var(--hook-bg); border: 1px solid var(--hook-border); color: var(--hook-text);" aria-hidden="true">
+            <svg class="lucide-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M12 11v4"/><path d="M12 18h.01"/>
+            </svg>
+          </div>
+          <h3 class="text-lg font-bold" style="color: var(--text-primary);">Isi file asli itu bukan cuma teks</h3>
           <p class="text-sm sm:text-[15px] leading-relaxed" style="color: var(--text-secondary);">
-            PDF dan PPT membawa koordinat tata letak, font, dan elemen visual. Saat dikirim mentah, AI ikut memproses semua beban itu.
+            Di dalam PDF atau slide PPT ada banyak data bawaan: posisi kotak teks, jenis font, warna tema, sampai XML tersembunyi. Kalau dikirim mentah, kuota chat kamu ikut habis buat baca kode yang nggak penting ini.
           </p>
         </article>
 
-        <article class="p-6 border-r border-b space-y-2.5" style="background-color: var(--bg-surface); border-color: var(--border-subtle);">
-          <span class="font-mono text-xs sm:text-sm font-semibold" style="color: var(--info-accent);">02 &bull; Cara kerja</span>
-          <h3 class="text-lg font-bold" style="color: var(--text-primary);">Disaring jadi Markdown bersih</h3>
+        <article class="p-6 space-y-3" style="background-color: var(--bg-surface);">
+          <div class="w-9 h-9 rounded-lg inline-flex items-center justify-center" style="background-color: var(--primary-50); border: 1px solid var(--primary-100); color: var(--primary-text);" aria-hidden="true">
+            <svg class="lucide-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/>
+            </svg>
+          </div>
+          <h3 class="text-lg font-bold" style="color: var(--text-primary);">JadiMD cuma ambil isi tulisannya</h3>
           <p class="text-sm sm:text-[15px] leading-relaxed" style="color: var(--text-secondary);">
-            Isi teks, judul, daftar poin, dan tabel diekstrak menjadi teks polos berstruktur (.md) tanpa elemen yang tidak perlu.
+            Judul, paragraf, poin-poin, dan tabel dirapikan jadi teks Markdown (<code class="font-mono text-xs px-1 py-0.5 rounded" style="background-color: var(--bg-subtle);">.md</code>) biasa. Urutan materinya tetap utuh biar AI gampang nyambung, tapi tanpa beban format file aslinya.
           </p>
         </article>
 
-        <article class="p-6 border-r border-b space-y-2.5" style="background-color: var(--bg-surface); border-color: var(--border-subtle);">
-          <span class="font-mono text-xs sm:text-sm font-semibold" style="color: var(--primary-text);">03 &bull; Privasi</span>
-          <h3 class="text-lg font-bold" style="color: var(--text-primary);">File langsung dihapus</h3>
+        <article class="p-6 space-y-3" style="background-color: var(--bg-surface);">
+          <div class="w-9 h-9 rounded-lg inline-flex items-center justify-center" style="background-color: var(--success-bg); border: 1px solid var(--success-border); color: var(--success-text);" aria-hidden="true">
+            <svg class="lucide-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/>
+            </svg>
+          </div>
+          <h3 class="text-lg font-bold" style="color: var(--text-primary);">Nggak ada file yang disimpan di server</h3>
           <p class="text-sm sm:text-[15px] leading-relaxed" style="color: var(--text-secondary);">
-            Dokumen hanya diproses sementara untuk ekstraksi Markdown, lalu langsung terhapus otomatis dari server.
+            Dokumen kamu cuma numpang lewat sebentar di server buat diubah jadi teks pakai MarkItDown, lalu file sementaranya otomatis dihapus detik itu juga. Tanpa akun dan tanpa riwayat upload.
           </p>
         </article>
       </div>
     </section>
 
-    <!-- 4. Panduan Workflow Singkat per Kategori -->
+    <!-- 4. Contoh Pemakaian Sehari-hari -->
     <section aria-labelledby="workflow-heading" class="space-y-4">
-      <h2 id="workflow-heading" class="text-2xl sm:text-[1.75rem] font-bold" style="color: var(--text-primary);">Alur kerja sesuai jenis dokumen</h2>
+      <h2 id="workflow-heading" class="text-2xl sm:text-[1.75rem] font-bold" style="color: var(--text-primary);">Contoh cara pakainya sehari-hari</h2>
 
-      <div class="grid sm:grid-cols-3 rounded-2xl overflow-hidden border-t border-l" style="border-color: var(--border-subtle);">
-        <article class="p-6 border-r border-b space-y-2" style="background-color: var(--bg-surface); border-color: var(--border-subtle);">
-          <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-semibold" style="background-color: var(--primary-50); color: var(--primary-text);">
+      <div class="card-grid-3 grid sm:grid-cols-3 rounded-2xl overflow-hidden">
+        <article class="p-6 space-y-2" style="background-color: var(--bg-surface);">
+          <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-semibold" style="background-color: var(--primary-50); border: 1px solid var(--primary-100); color: var(--primary-text);">
             <svg class="lucide-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/>
             </svg>
             <span>Learn</span>
           </div>
-          <h3 class="text-base font-bold" style="color: var(--text-primary);">Materi kuliah, jurnal, dan tugas</h3>
+          <h3 class="text-base font-bold" style="color: var(--text-primary);">Rangkum slide dosen atau jurnal panjang</h3>
           <p class="text-sm leading-relaxed" style="color: var(--text-secondary);">
-            Ubah slide <code class="font-mono text-xs px-1 py-0.5 rounded" style="background-color: var(--bg-subtle);">.pptx</code> atau jurnal <code class="font-mono text-xs px-1 py-0.5 rounded" style="background-color: var(--bg-subtle);">.pdf</code> ke <code class="font-mono text-xs px-1 py-0.5 rounded" style="background-color: var(--bg-subtle);">.md</code>, aktifkan <strong>Learn</strong>, lalu klik <strong>Copy + Prompt</strong>.
+            Punya slide kuliah <code class="font-mono text-xs px-1 py-0.5 rounded" style="background-color: var(--bg-subtle);">.pptx</code> berpuluh-puluh halaman atau jurnal <code class="font-mono text-xs px-1 py-0.5 rounded" style="background-color: var(--bg-subtle);">.pdf</code>? Ubah dulu ke <code class="font-mono text-xs px-1 py-0.5 rounded" style="background-color: var(--bg-subtle);">.md</code>, pilih <strong>Learn</strong>, lalu klik <strong>Copy + Prompt</strong>.
           </p>
         </article>
 
-        <article class="p-6 border-r border-b space-y-2" style="background-color: var(--bg-surface); border-color: var(--border-subtle);">
-          <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-semibold" style="background-color: var(--info-bg); color: var(--info-accent);">
+        <article class="p-6 space-y-2" style="background-color: var(--bg-surface);">
+          <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-semibold" style="background-color: var(--info-bg); border: 1px solid var(--info-border); color: var(--info-accent);">
             <svg class="lucide-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="m18 16 4-4-4-4"/><path d="m6 8-4 4 4 4"/><path d="m14.5 4-5 16"/>
             </svg>
             <span>Coding</span>
           </div>
-          <h3 class="text-base font-bold" style="color: var(--text-primary);">Spec API, PRD, dan skema data</h3>
+          <h3 class="text-base font-bold" style="color: var(--text-primary);">Rapikan dokumen PRD, spec API, atau tabel</h3>
           <p class="text-sm leading-relaxed" style="color: var(--text-secondary);">
-            Konversi spec <code class="font-mono text-xs px-1 py-0.5 rounded" style="background-color: var(--bg-subtle);">.pdf</code>/<code class="font-mono text-xs px-1 py-0.5 rounded" style="background-color: var(--bg-subtle);">.docx</code> atau tabel <code class="font-mono text-xs px-1 py-0.5 rounded" style="background-color: var(--bg-subtle);">.csv</code> ke <code class="font-mono text-xs px-1 py-0.5 rounded" style="background-color: var(--bg-subtle);">.md</code>, lalu pilih <strong>Coding</strong> untuk mengekstrak kebutuhan teknis.
+            Daripada copy-paste tabel berantakan dari <code class="font-mono text-xs px-1 py-0.5 rounded" style="background-color: var(--bg-subtle);">.docx</code>, <code class="font-mono text-xs px-1 py-0.5 rounded" style="background-color: var(--bg-subtle);">.pdf</code>, atau <code class="font-mono text-xs px-1 py-0.5 rounded" style="background-color: var(--bg-subtle);">.csv</code>, jadikan <code class="font-mono text-xs px-1 py-0.5 rounded" style="background-color: var(--bg-subtle);">.md</code> dulu lalu pilih <strong>Coding</strong> sebelum ditempel ke AI coding kamu.
           </p>
         </article>
 
-        <article class="p-6 border-r border-b space-y-2" style="background-color: var(--bg-surface); border-color: var(--border-subtle);">
+        <article class="p-6 space-y-2" style="background-color: var(--bg-surface);">
           <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-semibold" style="background-color: var(--warning-bg); color: var(--status-warning);">
             <svg class="lucide-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/><rect width="20" height="14" x="2" y="6" rx="2"/>
             </svg>
             <span>Work</span>
           </div>
-          <h3 class="text-base font-bold" style="color: var(--text-primary);">Laporan, proposal, dan notulen</h3>
+          <h3 class="text-base font-bold" style="color: var(--text-primary);">Cicil laporan kantor yang kepanjangan</h3>
           <p class="text-sm leading-relaxed" style="color: var(--text-secondary);">
-            Untuk dokumen kerja yang panjang, nyalakan <strong>Ultra-Ringkas</strong> dan <strong>Pecah Bagian</strong> agar bisa dikirim bertahap.
+            Kalau file laporan atau proposal terlalu tebal buat sekali kirim, aktifkan <strong>Ultra-Ringkas</strong> lalu klik <strong>Pecah Bagian</strong> supaya bisa dikirim per bagian tanpa terpotong.
           </p>
         </article>
       </div>
@@ -935,9 +1500,9 @@ Tanpa login, langsung coba di halaman utama</pre>
   </main>
 
   <footer class="border-t py-6 px-4 text-center text-sm" style="border-color: var(--border-subtle); color: var(--text-muted);">
-    <span class="inline-flex items-center gap-2">
-      <span class="w-1.5 h-1.5 rounded-full" style="background-color: var(--primary-text);" aria-hidden="true"></span>
-      <span>JadiMD — Konversi dokumen ke Markdown sebelum dikirim ke AI.</span>
+    <span class="inline-flex items-center justify-center flex-wrap gap-2">
+      <span class="w-1.5 h-1.5 rounded-full" style="background-color: var(--success-dot);" aria-hidden="true"></span>
+      <span>JadiMD — Alat kecil buat merapikan dokumen jadi Markdown sebelum dipakai bareng AI. Gratis &amp; file langsung dihapus.</span>
     </span>
   </footer>
 
@@ -1002,35 +1567,35 @@ Tanpa login, langsung coba di halaman utama</pre>
     const PRESET_CONFIG = {
       umum: {
         label: "Umum",
-        hint: "Prompt Umum: pahami isi dokumen dan jawab terstruktur.",
+        hint: "Prompt Umum: minta AI pahami isi dokumen dan jawab dengan rapi.",
         buildPrompt: (name, text) =>
           `Berikut adalah isi dokumen "${name}" dalam format Markdown. Pahami konteksnya dan jawab secara terstruktur, ringkas, dan konsisten berdasarkan isi dokumen ini:\n\n---\n\n${text}`
       },
       learn: {
         label: "Learn",
-        hint: "Prompt Learn: rangkum poin inti, jelaskan istilah, dan buat 5 soal latihan.",
+        hint: "Prompt Learn: rangkum materi inti, jelaskan istilah sulit, plus 5 latihan soal.",
         buildPrompt: (name, text) =>
           `Saya sedang mempelajari dokumen "${name}" (format Markdown). Tolong:\n1. Rangkum poin-poin inti dengan bahasa yang mudah dipahami.\n2. Jelaskan istilah atau konsep penting yang muncul.\n3. Buat 5 soal latihan singkat beserta kunci jawabannya berdasarkan isi dokumen ini:\n\n---\n\n${text}`
       },
       coding: {
         label: "Coding",
-        hint: "Prompt Coding: ekstrak arsitektur, checklist implementasi, dan edge-case.",
+        hint: "Prompt Coding: tarik alur sistem, daftar tugas teknis, dan celah edge-case.",
         buildPrompt: (name, text) =>
           `Berikut adalah dokumen teknis "${name}" dalam format Markdown. Tolong ekstrak:\n1. Ringkasan arsitektur, entitas data, atau alur sistem.\n2. Daftar kebutuhan teknis / checklist implementasi yang bisa langsung dikerjakan.\n3. Potensi edge-case atau bagian yang masih ambigu dari dokumen ini:\n\n---\n\n${text}`
       },
       work: {
         label: "Work",
-        hint: "Prompt Work: susun ringkasan eksekutif, angka kunci, dan action items.",
+        hint: "Prompt Work: susun ringkasan singkat, poin keputusan penting, dan tindak lanjut.",
         buildPrompt: (name, text) =>
           `Berikut adalah dokumen kerja "${name}" dalam format Markdown. Tolong susun:\n1. Ringkasan eksekutif (maksimal 5 poin utama).\n2. Angka, keputusan, atau temuan kunci.\n3. Daftar action items beserta prioritas/tenggat jika tercantum di dokumen:\n\n---\n\n${text}`
       }
     };
 
     const PRESET_STYLES = {
-      umum: { bg: "rgba(6, 78, 59, 0.35)", border: "rgba(52, 211, 153, 0.35)", color: "#A7F3D0" },
-      learn: { bg: "rgba(6, 78, 59, 0.45)", border: "rgba(52, 211, 153, 0.45)", color: "#A7F3D0" },
-      coding: { bg: "rgba(23, 37, 84, 0.55)", border: "rgba(96, 165, 250, 0.45)", color: "#BFDBFE" },
-      work: { bg: "rgba(69, 26, 3, 0.55)", border: "rgba(251, 191, 36, 0.45)", color: "#FDE68A" }
+      umum: { bg: "#152952", border: "rgba(59, 130, 246, 0.45)", color: "#BFDBFE" },
+      learn: { bg: "#152952", border: "rgba(96, 165, 250, 0.5)", color: "#BFDBFE" },
+      coding: { bg: "#0F2E2C", border: "rgba(20, 184, 166, 0.45)", color: "#99F6E4" },
+      work: { bg: "#3B1D06", border: "rgba(245, 158, 11, 0.45)", color: "#FDE68A" }
     };
 
     presetTabs.forEach((tab) => {
@@ -1188,17 +1753,17 @@ Tanpa login, langsung coba di halaman utama</pre>
       statusBox.textContent = "";
       statusBox.style.backgroundColor =
         type === "error" ? "var(--status-error-bg)" :
-        type === "success" ? "var(--primary-50)" :
+        type === "success" ? "var(--success-bg)" :
         "var(--bg-subtle)";
       statusBox.style.borderColor =
         type === "error" ? "var(--status-error-border)" :
-        type === "success" ? "var(--primary-100)" :
+        type === "success" ? "var(--success-border)" :
         "var(--border-subtle)";
 
       const span = document.createElement("span");
       span.style.color =
         type === "error" ? "var(--status-error)" :
-        type === "success" ? "var(--primary-text)" :
+        type === "success" ? "var(--success-text)" :
         "var(--text-secondary)";
       span.textContent = message;
       statusBox.appendChild(span);
@@ -1236,7 +1801,7 @@ Tanpa login, langsung coba di halaman utama</pre>
       outputMeta.textContent = "Menunggu file...";
       outputMeta.style.color = "var(--primary-400)";
       setActionsEnabled(false);
-      showStatus("idle", "Belum ada file dipilih. Seret file ke atas atau klik untuk memilih dari perangkat.");
+      showStatus("idle", "Belum ada file yang dipilih. Tarik dokumen ke kotak di atas atau klik buat memilih.");
     }
 
     btnUltraCompact.addEventListener("click", () => {
@@ -1310,7 +1875,7 @@ Tanpa login, langsung coba di halaman utama</pre>
         if (!res.ok || !data.ok) {
           showStatus("error", data.error || "Gagal memproses file. Pastikan file tidak rusak atau terenkripsi password.");
           outputMeta.textContent = "Gagal memproses";
-          outputMeta.style.color = "#FCA5A5";
+          outputMeta.style.color = "var(--editor-error-text)";
           return;
         }
 
@@ -1327,7 +1892,7 @@ Tanpa login, langsung coba di halaman utama</pre>
       } catch (err) {
         showStatus("error", `Koneksi terputus atau gagal memproses: ${err.message}. Periksa internet lalu coba lagi.`);
         outputMeta.textContent = "Gagal terhubung";
-        outputMeta.style.color = "#FCA5A5";
+        outputMeta.style.color = "var(--editor-error-text)";
       } finally {
         isProcessing = false;
         dropzone.removeAttribute("aria-busy");
@@ -1418,17 +1983,17 @@ Tanpa login, langsung coba di halaman utama</pre>
       multiStatusBox.textContent = "";
       multiStatusBox.style.backgroundColor =
         type === "error" ? "var(--status-error-bg)" :
-        type === "success" ? "var(--primary-50)" :
+        type === "success" ? "var(--success-bg)" :
         "var(--bg-subtle)";
       multiStatusBox.style.borderColor =
         type === "error" ? "var(--status-error-border)" :
-        type === "success" ? "var(--primary-100)" :
+        type === "success" ? "var(--success-border)" :
         "var(--border-subtle)";
 
       const span = document.createElement("span");
       span.style.color =
         type === "error" ? "var(--status-error)" :
-        type === "success" ? "var(--primary-text)" :
+        type === "success" ? "var(--success-text)" :
         "var(--text-secondary)";
       span.textContent = message;
       multiStatusBox.appendChild(span);
@@ -1441,9 +2006,9 @@ Tanpa login, langsung coba di halaman utama</pre>
         empty.className = "rounded-xl p-4 text-xs font-mono text-center";
         empty.style.border = "1px dashed var(--editor-border)";
         empty.style.color = "var(--editor-muted)";
-        empty.textContent = "Daftar file .md hasil konversi akan muncul di sini. Setiap file bisa diunduh satuan atau semuanya sekaligus.";
+        empty.textContent = "File .md yang sudah selesai diubah bakal muncul di sini. Bisa diunduh satu-satu, unduh semuanya, atau digabung jadi satu file.";
         multiResultList.appendChild(empty);
-        multiSummary.textContent = "Menunggu file batch...";
+        multiSummary.textContent = "Menunggu file...";
         setMultiActionsEnabled(false);
         return;
       }
@@ -1457,19 +2022,19 @@ Tanpa login, langsung coba di halaman utama</pre>
         const row = document.createElement("div");
         row.className = "flex flex-wrap items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl";
         row.style.backgroundColor = "var(--editor-elevated)";
-        row.style.border = item.ok && item.downloaded ? "1px solid #059669" : "1px solid var(--editor-border)";
+        row.style.border = item.ok && item.downloaded ? "1px solid var(--editor-success-border)" : "1px solid var(--editor-border)";
 
         const info = document.createElement("div");
         info.className = "min-w-0 flex-1";
 
         const title = document.createElement("div");
         title.className = "text-xs font-mono font-medium truncate";
-        title.style.color = item.ok ? "var(--editor-text)" : "#FCA5A5";
+        title.style.color = item.ok ? "var(--editor-text)" : "var(--editor-error-text)";
         title.textContent = item.ok ? item.mdFilename : item.origFilename;
 
         const sub = document.createElement("div");
         sub.className = "text-xs mt-0.5 tabular-nums";
-        sub.style.color = item.ok ? "var(--primary-400)" : "#FCA5A5";
+        sub.style.color = item.ok ? "var(--primary-400)" : "var(--editor-error-text)";
         if (item.ok) {
           okCount++;
           totalOrig += item.origBytes;
@@ -1635,7 +2200,7 @@ Tanpa login, langsung coba di halaman utama</pre>
         .join("\n\n---\n\n");
       triggerDownload(merged, "gabungan-jadimd.md", "text/markdown;charset=utf-8");
       btnMultiMerge.textContent = "Gabungan Terunduh";
-      btnMultiMerge.classList.add("btn-active-state");
+      btnMultiMerge.classList.add("btn-editor-active");
     });
 
     btnMultiReset.addEventListener("click", () => {
@@ -1645,7 +2210,7 @@ Tanpa login, langsung coba di halaman utama</pre>
       btnMultiMerge.textContent = "Gabung Jadi 1 .md";
       btnMultiMerge.classList.remove("btn-editor-active");
       renderMultiList();
-      showMultiStatus("idle", "Belum ada batch dipilih. Seret 2 file atau lebih untuk mulai konversi massal.");
+      showMultiStatus("idle", "Belum ada file yang dipilih. Tarik beberapa dokumen sekaligus ke atas buat mulai.");
     });
 
     // Interactive Before/After Comparison Tabs (#perbandingan)
