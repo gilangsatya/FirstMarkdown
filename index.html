@@ -1272,6 +1272,9 @@ Tanpa login, coba di halaman utama
               <button id="btnDownloadTxt" type="button" disabled class="touch-target focus-ring btn-editor-secondary px-3 text-xs disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer">
                 Download .txt
               </button>
+              <button id="btnDownloadDocx" type="button" disabled class="touch-target focus-ring btn-editor-secondary px-3 text-xs disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer">
+                Download .docx
+              </button>
             </div>
             <button id="btnReset" type="button" disabled aria-label="Kosongkan hasil" class="touch-target focus-ring btn-editor-secondary px-3 text-xs disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer">
               Reset
@@ -1555,6 +1558,7 @@ Tanpa login, langsung coba di halaman utama</pre>
     const btnCopyPrompt = document.getElementById("btnCopyPrompt");
     const btnDownload = document.getElementById("btnDownload");
     const btnDownloadTxt = document.getElementById("btnDownloadTxt");
+    const btnDownloadDocx = document.getElementById("btnDownloadDocx");
     const btnReset = document.getElementById("btnReset");
     const btnUltraCompact = document.getElementById("btnUltraCompact");
     const btnSplit = document.getElementById("btnSplit");
@@ -1759,6 +1763,7 @@ Tanpa login, langsung coba di halaman utama</pre>
       btnCopyPrompt.disabled = !enabled;
       btnDownload.disabled = !enabled;
       btnDownloadTxt.disabled = !enabled;
+      btnDownloadDocx.disabled = !enabled;
       btnReset.disabled = !enabled;
       btnUltraCompact.disabled = !enabled;
       btnSplit.disabled = !enabled;
@@ -1999,6 +2004,38 @@ Tanpa login, langsung coba di halaman utama</pre>
     btnDownloadTxt.addEventListener("click", () => {
       const txtName = currentFilename.replace(/\.md$/, ".txt");
       triggerDownload(getProcessedFullText(), txtName, "text/plain;charset=utf-8");
+    });
+
+    btnDownloadDocx.addEventListener("click", async () => {
+      const originalLabel = btnDownloadDocx.textContent;
+      btnDownloadDocx.disabled = true;
+      btnDownloadDocx.textContent = "Membuat .docx...";
+      try {
+        const res = await fetch("/export/docx", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ markdown: getProcessedFullText(), filename: currentFilename })
+        });
+        if (!res.ok) {
+          let message = "Gagal membuat file .docx.";
+          try { message = (await res.json()).error || message; } catch {}
+          throw new Error(message);
+        }
+        const blob = await res.blob();
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement("a");
+        link.href = url;
+        link.download = currentFilename.replace(/\.md$/, ".docx");
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      } catch (err) {
+        showStatus("error", `Gagal membuat .docx: ${err.message}`);
+      } finally {
+        btnDownloadDocx.disabled = false;
+        btnDownloadDocx.textContent = originalLabel;
+      }
     });
 
     btnReset.addEventListener("click", resetWorkspace);

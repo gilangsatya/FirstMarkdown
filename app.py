@@ -13,6 +13,8 @@ from urllib.parse import urlsplit
 
 from markitdown import MarkItDown
 
+from md_to_docx import markdown_to_docx_bytes
+
 PORT = int(os.environ.get("PORT", 8765))
 HOST = os.environ.get("HOST", "0.0.0.0")
 MAX_FILE_BYTES = 50 * 1024 * 1024  # 50 MB limit
@@ -137,8 +139,72 @@ class Handler(BaseHTTPRequestHandler):
             return
         self._send_json(404, {"ok": False, "error": "Endpoint tidak ditemukan."})
 
+    def _handle_export_docx(self) -> None:
+        """POST /export/docx: ubah Markdown (JSON {"markdown", "filename"}) menjadi file .docx."""
+        try:
+            raw_len = self.headers.get("Content-Length")
+            if raw_len is None:
+                self._send_json(411, {"ok": False, "error": "Header Content-Length wajib ada."})
+                return
+            try:
+                length = int(raw_len)
+            except ValueError:
+                self._send_json(400, {"ok": False, "error": "Header Content-Length tidak valid."})
+                return
+            if length <= 0:
+                self._send_json(400, {"ok": False, "error": "Body permintaan tidak boleh kosong."})
+                return
+            if length > MAX_REQUEST_BYTES:
+                self._send_json(413, {"ok": False, "error": "Ukuran teks maksimal 50 MB."})
+                return
+
+            raw_body = self.rfile.read(length)
+            if len(raw_body) != length:
+                self._send_json(400, {"ok": False, "error": "Permintaan terpotong sebelum selesai dikirim."})
+                return
+
+            try:
+                payload = json.loads(raw_body.decode("utf-8"))
+            except (UnicodeDecodeError, json.JSONDecodeError):
+                self._send_json(400, {"ok": False, "error": "Format permintaan tidak valid (harus JSON)."})
+                return
+            if not isinstance(payload, dict):
+                self._send_json(400, {"ok": False, "error": "Format permintaan harus berupa objek JSON."})
+                return
+
+            markdown_text = payload.get("markdown")
+            if not isinstance(markdown_text, str) or not markdown_text.strip():
+                self._send_json(422, {"ok": False, "error": "Teks Markdown kosong."})
+                return
+
+            raw_name = payload.get("filename")
+            if raw_name is not None and not isinstance(raw_name, str):
+                self._send_json(400, {"ok": False, "error": "Nama file harus berupa teks."})
+                return
+            base = os.path.basename((raw_name or "dokumen").replace("\\", "/").replace("\x00", "").strip())
+            base = Path(base).stem or "dokumen"
+
+            docx_bytes = markdown_to_docx_bytes(markdown_text)
+            self.send_response(200)
+            self._send_security_headers()
+            self.send_header("Cache-Control", "no-store")
+            self.send_header(
+                "Content-Type",
+                "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+            )
+            self.send_header("Content-Disposition", f'attachment; filename="{base}.docx"')
+            self.send_header("Content-Length", str(len(docx_bytes)))
+            self.end_headers()
+            self.wfile.write(docx_bytes)
+        except Exception:
+            logger.exception("Error while exporting Markdown to DOCX")
+            self._send_json(500, {"ok": False, "error": "Gagal membuat file .docx dari teks ini."})
+
     def do_POST(self) -> None:
         path = urlsplit(self.path).path
+        if path == "/export/docx":
+            self._handle_export_docx()
+            return
         if path != "/convert":
             self._send_json(404, {"ok": False, "error": "Endpoint tidak ditemukan."})
             return
