@@ -6,7 +6,7 @@
    - Gunakan CSS custom properties / token warna yang jelas dan cek kontras (min. 4.5:1 teks isi, target sentuh min. 44px di HP).
 
 2. **Privasi & Keamanan Backend (`app.py`):**
-   - Pertahankan batas ukuran upload (maks. 15 MB per file) agar server publik tetap aman.
+   - Pertahankan batas ukuran upload (maks. 50 MB per file) agar server publik tetap aman.
    - Jangan pernah menyimpan file user secara permanen—pastikan file sementara selalu dihapus di blok `finally`.
 
 3. **Copywriting:**

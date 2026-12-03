@@ -1123,7 +1123,7 @@ Tanpa login, coba di halaman utama
         <div class="min-w-0 lg:col-span-5 flex flex-col justify-between gap-4">
           <div class="flex items-center justify-between gap-2">
             <span class="text-base font-bold" style="color: var(--text-primary);">Pilih dokumen</span>
-            <span class="text-xs sm:text-sm" style="color: var(--text-muted);">Maks. 15 MB per file</span>
+            <span class="text-xs sm:text-sm" style="color: var(--text-muted);">Maks. 50 MB per file</span>
           </div>
 
           <div
@@ -1290,7 +1290,7 @@ Tanpa login, coba di halaman utama
         <div class="min-w-0 lg:col-span-5 flex flex-col justify-between gap-4">
           <div class="flex items-center justify-between gap-2">
             <span class="text-base font-bold" style="color: var(--text-primary);">Pilih beberapa dokumen</span>
-            <span class="text-xs sm:text-sm" style="color: var(--text-muted);">Maks. 15 MB per file</span>
+            <span class="text-xs sm:text-sm" style="color: var(--text-muted);">Maks. 50 MB per file</span>
           </div>
 
           <div
@@ -1560,7 +1560,7 @@ Tanpa login, langsung coba di halaman utama</pre>
     let currentChunkIndex = 0;
     let activePreset = "umum";
 
-    const MAX_BYTES = 15 * 1024 * 1024;
+    const MAX_BYTES = 50 * 1024 * 1024;
     const CHUNK_CHAR_LIMIT = 10000;
     const ALLOWED_EXT = [".pdf", ".pptx", ".docx", ".xlsx", ".csv", ".html", ".htm", ".txt"];
 
@@ -1844,7 +1844,7 @@ Tanpa login, langsung coba di halaman utama</pre>
         return;
       }
       if (file.size > MAX_BYTES) {
-        showStatus("error", `File "${file.name}" (${formatBytes(file.size)}) melebihi batas 15 MB. Kompres atau pecah file dulu sebelum upload.`);
+        showStatus("error", `File "${file.name}" (${formatBytes(file.size)}) melebihi batas 50 MB. Kompres atau pecah file dulu sebelum upload.`);
         return;
       }
 
@@ -2107,7 +2107,7 @@ Tanpa login, langsung coba di halaman utama</pre>
           continue;
         }
         if (file.size > MAX_BYTES) {
-          multiResults.push({ ok: false, origFilename: file.name, error: `Melebihi batas 15 MB (${formatBytes(file.size)}).` });
+          multiResults.push({ ok: false, origFilename: file.name, error: `Melebihi batas 50 MB (${formatBytes(file.size)}).` });
           renderMultiList();
           continue;
         }

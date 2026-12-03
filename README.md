@@ -27,7 +27,7 @@ Dokumen seperti PDF dan PowerPoint menyimpan metadata tata letak, koordinat posi
 ## Fitur Utama
 
 - **Mode 1 — Single File Converter:**
-  - Drag & drop atau pilih file (maks. `15 MB`) dengan preview Markdown langsung di browser.
+  - Drag & drop atau pilih file (maks. `50 MB`) dengan preview Markdown langsung di browser.
   - **Perbandingan Ukuran Nyata:** Menampilkan ukuran file asli vs hasil `.md` dan estimasi token secara otomatis.
   - **Preset Prompt (`Umum`, `Learn`, `Coding`, `Work`):** Tombol `Copy + Prompt` membungkus hasil `.md` dengan instruksi siap pakai sesuai konteks dokumen.
   - **Optimasi Client-Side:** Toggle **`Ultra-Ringkas`** (membersihkan baris kosong/spasi berlebih) dan **`Pecah Bagian`** (membagi dokumen panjang per ~10.000 karakter) tanpa membebani server.
@@ -46,7 +46,7 @@ Dokumen seperti PDF dan PowerPoint menyimpan metadata tata letak, koordinat posi
 - **Zero-Retention File Handling ([app.py](app.py)):** File diunggah sebagai payload JSON base64 ke `POST /convert`, ditulis ke file sementara (`tempfile.NamedTemporaryFile`), diekstrak dengan `MarkItDown`, lalu **selalu dihapus di blok `finally`** (`os.remove(tmp_path)`).
 - **Thread-Safe & Hardened Server:**
   - `ThreadingHTTPServer` dengan `MarkItDown` *thread-local*, `timeout = 30s`, dan graceful shutdown (`SIGINT`/`SIGTERM`).
-  - Validasi ketat `Content-Length` (maks. `15 MB`), sanitasi nama file, validasi ekstensi & base64, serta respons `422` untuk PDF scan tanpa teks.
+  - Validasi ketat `Content-Length` (maks. `50 MB`), sanitasi nama file, validasi ekstensi & base64, serta respons `422` untuk PDF scan tanpa teks.
   - Security headers (`X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy`, `Cross-Origin-Opener-Policy`, `Permissions-Policy`).
   - Non-root user (`appuser`) pada [Dockerfile](Dockerfile).
 
