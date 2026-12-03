@@ -1,1 +1,4 @@
 markitdown[all]
+pdf2docx
+python-docx
+fpdf2

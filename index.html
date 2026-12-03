@@ -19,6 +19,59 @@
         }
       } catch (e) {}
     })();
+
+    const footerCoffeeBtn = document.getElementById("footerCoffeeBtn");
+    if (footerCoffeeBtn) footerCoffeeBtn.addEventListener("click", () => coffeeModal.classList.remove("hidden"));
+
+    const docDropzone = document.getElementById("docDropzone");
+    const docFileInput = document.getElementById("docFileInput");
+    const docStatusBox = document.getElementById("docStatusBox");
+    const docDownloadWrap = document.getElementById("docDownloadWrap");
+    const docDownloadBtn = document.getElementById("docDownloadBtn");
+
+    async function handleDocFile(file) {
+      if (!file) return;
+      const ext = file.name.slice(file.name.lastIndexOf(".")).toLowerCase();
+      if (ext !== ".pdf" && ext !== ".docx") {
+        docStatusBox.textContent = "Hanya mendukung file .pdf atau .docx.";
+        return;
+      }
+      docDownloadWrap.classList.add("hidden");
+      docStatusBox.textContent = `Sedang mengonversi "${file.name}"...`;
+      try {
+        const base64 = await toBase64(file);
+        const res = await fetch("/convert-doc", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ filename: file.name, data: base64 })
+        });
+        const data = await res.json();
+        if (!res.ok || !data.ok) {
+          docStatusBox.textContent = data.error || "Gagal mengonversi file.";
+          return;
+        }
+        const bin = atob(data.data);
+        const bytes = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+        const blob = new Blob([bytes], { type: "application/octet-stream" });
+        docDownloadBtn.href = URL.createObjectURL(blob);
+        docDownloadBtn.download = data.filename;
+        docDownloadBtn.textContent = `Download ${data.filename}`;
+        docDownloadWrap.classList.remove("hidden");
+        docStatusBox.textContent = `Selesai! "${data.filename}" siap diunduh.`;
+      } catch (err) {
+        docStatusBox.textContent = err.message || "Terjadi kesalahan saat konversi.";
+      }
+    }
+    if (docDropzone && docFileInput) {
+      docDropzone.addEventListener("click", () => docFileInput.click());
+      docDropzone.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); docFileInput.click(); } });
+      docDropzone.addEventListener("dragover", (e) => { e.preventDefault(); docDropzone.classList.add("dragover"); });
+      docDropzone.addEventListener("dragleave", () => docDropzone.classList.remove("dragover"));
+      docDropzone.addEventListener("drop", (e) => { e.preventDefault(); docDropzone.classList.remove("dragover"); if (e.dataTransfer.files[0]) handleDocFile(e.dataTransfer.files[0]); });
+      docFileInput.addEventListener("change", () => { if (docFileInput.files[0]) handleDocFile(docFileInput.files[0]); });
+    }
+
   </script>
   <style>
     :root {
@@ -30,8 +83,8 @@
       --border-subtle: #E6E1D8;
       --border-strong: #CFC7BA;
       --text-primary: #181512;
-      --text-secondary: #524B44;
-      --text-muted: #6E655C;
+      --text-secondary: #3D3731;
+      --text-muted: #574F47;
       --dot-grid-color: rgba(24, 21, 18, 0.065);
 
       /* Brand Primary: Burnt Orange */
@@ -103,8 +156,8 @@
       --border-subtle: #322C27;
       --border-strong: #473E37;
       --text-primary: #FAF8F5;
-      --text-secondary: #D4CCC4;
-      --text-muted: #A39A91;
+      --text-secondary: #E5DFD7;
+      --text-muted: #B8AFA6;
       --dot-grid-color: rgba(250, 248, 245, 0.06);
 
       --primary-50: #33180B;
@@ -1502,6 +1555,34 @@ Tanpa login, coba di halaman utama
     </section>
 
     <!-- 2C. Perbandingan Nyata Sebelum vs Sesudah (Interactive Tabs + Visual Size Bar) -->
+
+    <!-- 2C. Mode 3: PDF <-> DOCX Converter -->
+    <section id="doc-converter" class="scroll-mt-24 space-y-4">
+      <div class="flex flex-wrap items-center justify-center text-center gap-2.5">
+        <span class="px-3 py-1 rounded-md text-xs sm:text-sm font-semibold" style="background-color: var(--info-bg); border: 1px solid var(--info-border); color: var(--info-accent);">PDF &harr; DOCX</span>
+        <h2 class="text-2xl sm:text-[1.75rem] font-bold" style="color: var(--text-primary);">Ubah PDF ke Word (.docx) atau sebaliknya</h2>
+      </div>
+
+      <div class="workspace-frame p-4 sm:p-6 space-y-4">
+        <div
+          id="docDropzone"
+          role="button"
+          tabindex="0"
+          class="dropzone focus-ring min-h-[160px] p-5 flex flex-col items-center justify-center text-center cursor-pointer"
+        >
+          <p class="text-base font-semibold" style="color: var(--text-primary);">Tarik file .pdf atau .docx ke sini</p>
+          <p class="text-sm mt-1" style="color: var(--text-secondary);">Otomatis diubah ke format lawannya (.pdf &rarr; .docx, .docx &rarr; .pdf)</p>
+          <input id="docFileInput" type="file" accept=".pdf,.docx" hidden />
+        </div>
+        <div id="docStatusBox" role="status" aria-live="polite" class="text-sm px-4 py-3 rounded-xl border text-center" style="background-color: var(--bg-subtle); border-color: var(--border-subtle); color: var(--text-secondary);">
+          Pilih file .pdf atau .docx (maks. 50 MB) untuk mulai konversi.
+        </div>
+        <div id="docDownloadWrap" class="hidden flex justify-center">
+          <a id="docDownloadBtn" href="#" download class="touch-target focus-ring btn-primary px-6 text-sm cursor-pointer">Download Hasil</a>
+        </div>
+      </div>
+    </section>
+
     <section id="perbandingan" aria-labelledby="compare-heading" class="scroll-mt-24 space-y-4">
       <h2 id="compare-heading" class="text-2xl sm:text-[1.75rem] font-bold text-center" style="color: var(--text-primary);">Bedanya file mentah vs setelah jadi Markdown</h2>
 
@@ -1682,7 +1763,7 @@ Tanpa login, langsung coba di halaman utama</pre>
             Copy Teks
           </button>
           <button id="modalCoffeeBtn" type="button" class="touch-target focus-ring btn-secondary px-3 text-xs cursor-pointer" style="color: var(--text-secondary);">
-            &#9749; <span id="modalCoffeeLabel">Traktir kopi</span>
+            &#9749; <span id="modalCoffeeLabel">Traktir Admin</span>
           </button>
           <button id="modalDoneBtn" type="button" class="touch-target focus-ring btn-secondary px-4 text-sm cursor-pointer">
             Tutup
@@ -1702,7 +1783,7 @@ Tanpa login, langsung coba di halaman utama</pre>
             <span class="mac-dot mac-dot-yellow"></span>
             <span class="mac-dot mac-dot-green"></span>
           </span>
-          <span id="coffeeModalTitle">Traktir Kopi</span>
+          <span id="coffeeModalTitle">Traktir Admin</span>
         </span>
         <button id="coffeeCloseBtn" type="button" aria-label="Tutup" class="touch-target focus-ring px-2 py-1 rounded-md text-xs font-semibold cursor-pointer" style="color: var(--text-muted); min-width: 36px; min-height: 36px;">&times;</button>
       </div>
@@ -1726,6 +1807,8 @@ Tanpa login, langsung coba di halaman utama</pre>
         <span class="w-1.5 h-1.5 rounded-full" style="background-color: var(--success-dot);" aria-hidden="true"></span>
         <span id="footerBrandText">FirstMarkdown — Alat kecil buat merapikan dokumen jadi Markdown sebelum dipakai bareng AI. Gratis &amp; file langsung dihapus.</span>
       </span>
+      <span aria-hidden="true">&middot;</span>
+      <button id="footerCoffeeBtn" type="button" class="cursor-pointer text-xs font-medium px-2.5 py-1 rounded-md" style="color: var(--text-secondary); background-color: var(--bg-subtle); border: 1px solid var(--border-subtle);">&#9749; <span>Traktir Admin</span></button>
     </div>
   </footer>
 
@@ -1755,8 +1838,8 @@ Tanpa login, langsung coba di halaman utama</pre>
         whyTitle: "Kenapa perlu diubah ke Markdown dulu",
         workflowTitle: "Alur kerja sesuai jenis dokumen",
         footerText: "FirstMarkdown — Alat kecil buat merapikan dokumen jadi Markdown sebelum dipakai bareng AI. Gratis & file langsung dihapus.",
-        coffeeLabel: "Traktir kopi",
-        coffeeTitle: "Traktir Kopi",
+        coffeeLabel: "Traktir Admin",
+        coffeeTitle: "Traktir Admin",
         coffeeDesc: "Kalau FirstMarkdown membantu kerjaanmu, boleh traktir secangkir kopi lewat QRIS di bawah ini. Terima kasih!"
       },
       en: {
@@ -1854,9 +1937,9 @@ Tanpa login, langsung coba di halaman utama</pre>
       ["Cicil laporan kantor yang kepanjangan", "Split long office reports into chunks"],
       ["Memproses Dokumen", "Processing Document"],
       ["Menyiapkan file...", "Preparing file..."],
-      ["Traktir kopi", "Buy me a coffee"],
+      ["Traktir Admin", "Buy me a coffee"],
       ["Tutup", "Close"],
-      ["Traktir Kopi", "Buy Me a Coffee"],
+      ["Traktir Admin", "Buy Me a Coffee"],
       ["Kalau FirstMarkdown membantu kerjaanmu, boleh traktir secangkir kopi lewat QRIS di bawah ini. Terima kasih!", "If FirstMarkdown saves you time, you can treat me to a coffee via QRIS below. Thank you!"],
       ["FirstMarkdown — Alat kecil buat merapikan dokumen jadi Markdown sebelum dipakai bareng AI. Gratis & file langsung dihapus.", "FirstMarkdown — Clean up documents into Markdown before sending to AI. Free & files are deleted right after."]
     ];
