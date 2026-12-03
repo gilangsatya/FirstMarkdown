@@ -15,7 +15,7 @@ from markitdown import MarkItDown
 
 PORT = int(os.environ.get("PORT", 8765))
 HOST = os.environ.get("HOST", "0.0.0.0")
-MAX_FILE_BYTES = 15 * 1024 * 1024  # 15 MB limit
+MAX_FILE_BYTES = 50 * 1024 * 1024  # 50 MB limit
 MAX_REQUEST_BYTES = int(MAX_FILE_BYTES * 1.45)
 ALLOWED_EXTENSIONS = {".pdf", ".pptx", ".docx", ".xlsx", ".csv", ".html", ".htm", ".txt"}
 CORS_ALLOW_ORIGIN = os.environ.get("CORS_ALLOW_ORIGIN", "").strip()
@@ -158,7 +158,7 @@ class Handler(BaseHTTPRequestHandler):
                 self._send_json(400, {"ok": False, "error": "Body permintaan tidak boleh kosong."})
                 return
             if length > MAX_REQUEST_BYTES:
-                self._send_json(413, {"ok": False, "error": "Ukuran file maksimal 15 MB."})
+                self._send_json(413, {"ok": False, "error": "Ukuran file maksimal 50 MB."})
                 return
 
             raw_body = self.rfile.read(length)
@@ -209,7 +209,7 @@ class Handler(BaseHTTPRequestHandler):
                 self._send_json(400, {"ok": False, "error": "File kosong (0 byte)."})
                 return
             if len(raw_bytes) > MAX_FILE_BYTES:
-                self._send_json(413, {"ok": False, "error": "Ukuran file maksimal 15 MB."})
+                self._send_json(413, {"ok": False, "error": "Ukuran file maksimal 50 MB."})
                 return
 
             with tempfile.NamedTemporaryFile(delete=False, suffix=suffix) as tmp:
