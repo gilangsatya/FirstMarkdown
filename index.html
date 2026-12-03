@@ -210,12 +210,28 @@
     /* === COMPONENT STYLES === */
     body {
       background-color: var(--bg-canvas);
-      background-image: radial-gradient(var(--dot-grid-color) 1.2px, transparent 1.2px);
-      background-size: 24px 24px;
+      background-image:
+        radial-gradient(ellipse 80% 50% at 50% -10%, rgba(194, 65, 12, 0.10), transparent 65%),
+        radial-gradient(var(--dot-grid-color) 1.2px, transparent 1.2px);
+      background-size: 100% 100%, 24px 24px;
       color: var(--text-primary);
       font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       -webkit-font-smoothing: antialiased;
       transition: background-color 180ms ease, color 180ms ease;
+    }
+    [data-theme="dark"] body {
+      background-image:
+        radial-gradient(ellipse 80% 50% at 50% -10%, rgba(234, 88, 12, 0.14), transparent 65%),
+        radial-gradient(var(--dot-grid-color) 1.2px, transparent 1.2px);
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 50;
+      opacity: 0.03;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
     }
 
     h1, h2, h3, .font-display {
@@ -1464,7 +1480,7 @@ Tanpa login, coba di halaman utama
 
     <!-- 2C. Perbandingan Nyata Sebelum vs Sesudah (Interactive Tabs + Visual Size Bar) -->
     <section id="perbandingan" aria-labelledby="compare-heading" class="scroll-mt-24 space-y-4">
-      <h2 id="compare-heading" class="text-2xl sm:text-[1.75rem] font-bold" style="color: var(--text-primary);">Bedanya file mentah vs setelah jadi Markdown</h2>
+      <h2 id="compare-heading" class="text-2xl sm:text-[1.75rem] font-bold text-center" style="color: var(--text-primary);">Bedanya file mentah vs setelah jadi Markdown</h2>
 
       <div class="workspace-frame p-4 sm:p-6 space-y-5">
         <div class="rounded-xl p-4 sm:p-5 space-y-4" style="background-color: var(--bg-subtle); border: 1px solid var(--border-subtle);">
