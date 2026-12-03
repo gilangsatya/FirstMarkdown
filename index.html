@@ -1772,6 +1772,13 @@ Tanpa login, langsung coba di halaman utama</pre>
           xhr.onload = () => {
             onProgress(100, "Selesai");
             let data = null;
+            try { data = JSON.parse(xhr.responseText); } catch {}
+            resolve({ ok: xhr.status >= 200 && xhr.status < 300, status: xhr.status, data });
+          };
+          xhr.onerror = () => reject(new Error("Gagal terhubung ke server lokal."));
+          xhr.send(JSON.stringify({ filename, data: base64 }));
+        });
+      }
 
     let rawMarkdown = "";
     let currentFilename = "hasil.md";
@@ -2079,14 +2086,6 @@ Tanpa login, langsung coba di halaman utama</pre>
       showStatus("loading", `Sedang mengonversi "${file.name}" ke Markdown...`);
       outputMeta.textContent = "Mengonversi dokumen...";
       outputMeta.style.color = "var(--amber-300)";
-
-            try { data = JSON.parse(xhr.responseText); } catch {}
-            resolve({ ok: xhr.status >= 200 && xhr.status < 300, status: xhr.status, data });
-          };
-          xhr.onerror = () => reject(new Error("Gagal terhubung ke server lokal."));
-          xhr.send(JSON.stringify({ filename, data: base64 }));
-        });
-      }
 
       try {
         setProgress(singleProgressWrap, singleProgressLabel, singleProgressPct, singleProgressBar, 5, "Membaca file...", `Sedang memproses "${file.name}"`);
