@@ -1064,6 +1064,19 @@
       .lg\:text-\[3\.25rem\] { font-size: 3.25rem; line-height: 1.15; }
     }
 
+    @media (max-width: 639px) {
+      main { padding-top: 1.75rem !important; padding-bottom: 3rem !important; }
+      main.space-y-14 > :not([hidden]) ~ :not([hidden]) { margin-top: 2.25rem; }
+      h1 { font-size: 1.7rem !important; line-height: 1.2 !important; }
+      .dropzone { min-height: 175px !important; padding: 1.15rem !important; }
+      .workspace-frame { padding: 0.875rem !important; }
+      .editor-panel { padding: 0.875rem !important; }
+      .hero-compare-pane { padding: 0.75rem !important; }
+      .hero-compare-pane pre { font-size: 11px !important; padding: 0.625rem !important; }
+      header .brand-wordmark { font-size: 1.05rem; }
+      header a.btn-primary { padding-left: 0.875rem; padding-right: 0.875rem; font-size: 0.8125rem; }
+    }
+
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
         animation-duration: 0.01ms !important;
