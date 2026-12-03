@@ -1068,6 +1068,15 @@
       </a>
       <div class="flex items-center gap-2.5">
         <button
+          id="langToggle"
+          type="button"
+          aria-label="Switch language to English"
+          title="Ganti bahasa (ID / EN)"
+          class="touch-target focus-ring btn-secondary px-3 h-11 rounded-xl text-xs font-mono font-semibold cursor-pointer"
+        >
+          ID
+        </button>
+        <button
           id="themeToggle"
           type="button"
           aria-label="Aktifkan mode gelap"
@@ -1644,14 +1653,122 @@ Tanpa login, langsung coba di halaman utama</pre>
     </div>
   </div>
 
+  <!-- Subtle Coffee / QRIS Modal -->
+  <div id="coffeeModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="coffeeModalTitle">
+    <div class="modal-card" style="max-width: 360px;">
+      <div class="modal-header">
+        <span class="inline-flex items-center gap-2 text-xs font-mono font-semibold" style="color: var(--text-primary);">
+          <span class="mac-dots" aria-hidden="true">
+            <span class="mac-dot mac-dot-red"></span>
+            <span class="mac-dot mac-dot-yellow"></span>
+            <span class="mac-dot mac-dot-green"></span>
+          </span>
+          <span id="coffeeModalTitle">Traktir Kopi</span>
+        </span>
+        <button id="coffeeCloseBtn" type="button" aria-label="Tutup" class="touch-target focus-ring px-2 py-1 rounded-md text-xs font-semibold cursor-pointer" style="color: var(--text-muted); min-width: 36px; min-height: 36px;">&times;</button>
+      </div>
+      <div class="modal-body text-center" style="align-items: center;">
+        <p id="coffeeModalDesc" class="text-xs leading-relaxed" style="color: var(--text-secondary);">
+          Kalau FirstMarkdown membantu kerjaanmu, boleh traktir secangkir kopi lewat QRIS di bawah ini. Terima kasih!
+        </p>
+        <div class="w-full rounded-xl p-3 border flex items-center justify-center" style="background-color: var(--bg-subtle); border-color: var(--border-subtle); min-height: 200px;">
+          <img id="qrisImg" src="/qris.png" alt="QRIS" style="max-height: 220px; border-radius: 8px; display: block;" onerror="this.style.display='none'; document.getElementById('qrisFallback').classList.remove('hidden');" />
+          <div id="qrisFallback" class="hidden text-xs font-mono px-3 py-4" style="color: var(--text-muted);">
+            Simpan gambar QRIS sebagai <strong>qris.png</strong> di folder FirstMarkdown.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <footer class="border-t py-6 px-4 text-center text-sm" style="border-color: var(--border-subtle); color: var(--text-muted);">
-    <span class="inline-flex items-center justify-center flex-wrap gap-2">
-      <span class="w-1.5 h-1.5 rounded-full" style="background-color: var(--success-dot);" aria-hidden="true"></span>
-      <span>FirstMarkdown — Alat kecil buat merapikan dokumen jadi Markdown sebelum dipakai bareng AI. Gratis &amp; file langsung dihapus.</span>
-    </span>
+    <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-center gap-3">
+      <span class="inline-flex items-center justify-center flex-wrap gap-2">
+        <span class="w-1.5 h-1.5 rounded-full" style="background-color: var(--success-dot);" aria-hidden="true"></span>
+        <span id="footerBrandText">FirstMarkdown — Alat kecil buat merapikan dokumen jadi Markdown sebelum dipakai bareng AI. Gratis &amp; file langsung dihapus.</span>
+      </span>
+      <span aria-hidden="true">&middot;</span>
+      <button id="coffeeBtn" type="button" class="cursor-pointer text-xs font-medium px-2.5 py-1 rounded-md" style="color: var(--text-secondary); background-color: var(--bg-subtle); border: 1px solid var(--border-subtle);">
+        &#9749; <span id="coffeeBtnLabel">Traktir kopi</span>
+      </button>
+    </div>
   </footer>
 
   <script>
+    const langToggle = document.getElementById("langToggle");
+    const coffeeBtn = document.getElementById("coffeeBtn");
+    const coffeeModal = document.getElementById("coffeeModal");
+    const coffeeCloseBtn = document.getElementById("coffeeCloseBtn");
+    coffeeBtn.addEventListener("click", () => coffeeModal.classList.remove("hidden"));
+    coffeeCloseBtn.addEventListener("click", () => coffeeModal.classList.add("hidden"));
+    coffeeModal.addEventListener("click", (e) => { if (e.target === coffeeModal) coffeeModal.classList.add("hidden"); });
+
+    const I18N = {
+      id: {
+        navCta: "Ubah File",
+        heroCta1: "Ubah File ke Markdown",
+        heroCta2: "Lihat Perbandingan",
+        mode1Title: "Buktikan langsung pakai file kamu",
+        mode2Title: "Punya banyak dokumen? Ubah sekaligus",
+        compareTitle: "Bedanya file mentah vs setelah jadi Markdown",
+        whyTitle: "Kenapa perlu diubah ke Markdown dulu",
+        workflowTitle: "Alur kerja sesuai jenis dokumen",
+        footerText: "FirstMarkdown — Alat kecil buat merapikan dokumen jadi Markdown sebelum dipakai bareng AI. Gratis & file langsung dihapus.",
+        coffeeLabel: "Traktir kopi",
+        coffeeTitle: "Traktir Kopi",
+        coffeeDesc: "Kalau FirstMarkdown membantu kerjaanmu, boleh traktir secangkir kopi lewat QRIS di bawah ini. Terima kasih!"
+      },
+      en: {
+        navCta: "Convert File",
+        heroCta1: "Convert File to Markdown",
+        heroCta2: "See Comparison",
+        mode1Title: "Try it directly with your file",
+        mode2Title: "Multiple documents? Convert at once",
+        compareTitle: "Raw file vs clean Markdown",
+        whyTitle: "Why convert to Markdown first",
+        workflowTitle: "Workflows by document type",
+        footerText: "FirstMarkdown — Clean up documents into Markdown before sending to AI. Free & files are deleted right after.",
+        coffeeLabel: "Buy me a coffee",
+        coffeeTitle: "Buy Me a Coffee",
+        coffeeDesc: "If FirstMarkdown saves you time, you can treat me to a coffee via QRIS below. Thank you!"
+      }
+    };
+
+    function applyLang(lang) {
+      const t = I18N[lang] || I18N.id;
+      document.documentElement.lang = lang;
+      langToggle.textContent = lang.toUpperCase();
+      langToggle.setAttribute("aria-label", lang === "id" ? "Switch language to English" : "Ganti bahasa ke Indonesia");
+      const navCta = document.querySelector("header a.btn-primary");
+      if (navCta) navCta.textContent = t.navCta;
+      const hero1 = document.querySelector("section a.btn-primary");
+      if (hero1) hero1.textContent = t.heroCta1;
+      const hero2 = document.querySelector("section a.btn-secondary");
+      if (hero2) hero2.textContent = t.heroCta2;
+      const h2s = document.querySelectorAll("main h2");
+      if (h2s[0]) h2s[0].textContent = t.mode1Title;
+      if (h2s[1]) h2s[1].textContent = t.mode2Title;
+      if (h2s[2]) h2s[2].textContent = t.compareTitle;
+      if (h2s[3]) h2s[3].textContent = t.whyTitle;
+      if (h2s[4]) h2s[4].textContent = t.workflowTitle;
+      document.getElementById("footerBrandText").textContent = t.footerText;
+      document.getElementById("coffeeBtnLabel").textContent = t.coffeeLabel;
+      document.getElementById("coffeeModalTitle").textContent = t.coffeeTitle;
+      document.getElementById("coffeeModalDesc").textContent = t.coffeeDesc;
+    }
+
+    let currentLang = "id";
+    try {
+      const saved = localStorage.getItem("firstmarkdown-lang");
+      if (saved === "en" || saved === "id") currentLang = saved;
+    } catch (e) {}
+    applyLang(currentLang);
+    langToggle.addEventListener("click", () => {
+      currentLang = currentLang === "id" ? "en" : "id";
+      try { localStorage.setItem("firstmarkdown-lang", currentLang); } catch (e) {}
+      applyLang(currentLang);
+    });
+
     const themeToggle = document.getElementById("themeToggle");
     function syncThemeButton() {
       const isDark = document.documentElement.getAttribute("data-theme") === "dark";
