@@ -2885,47 +2885,6 @@ Tanpa login, langsung coba di halaman utama</pre>
       showMultiStatus("idle", "Belum ada file yang dipilih. Tarik beberapa dokumen sekaligus ke atas buat mulai.");
     });
 
-    // Interactive Before/After Comparison Tabs (#perbandingan)
-    const tabCompareBefore = document.getElementById("tabCompareBefore");
-    const tabCompareAfter = document.getElementById("tabCompareAfter");
-    const panelCompareBefore = document.getElementById("panelCompareBefore");
-    const panelCompareAfter = document.getElementById("panelCompareAfter");
-    const sizeRowBefore = document.getElementById("sizeRowBefore");
-    const sizeRowAfter = document.getElementById("sizeRowAfter");
-
-    function setCompareTab(mode) {
-      const showBefore = mode === "before";
-      tabCompareBefore.setAttribute("aria-selected", String(showBefore));
-      tabCompareBefore.tabIndex = showBefore ? 0 : -1;
-      tabCompareAfter.setAttribute("aria-selected", String(!showBefore));
-      tabCompareAfter.tabIndex = showBefore ? -1 : 0;
-
-      panelCompareBefore.classList.toggle("hidden", !showBefore);
-      panelCompareAfter.classList.toggle("hidden", showBefore);
-
-      const activePanel = showBefore ? panelCompareBefore : panelCompareAfter;
-      activePanel.classList.remove("load-enter");
-      void activePanel.offsetWidth;
-      activePanel.classList.add("load-enter");
-
-      sizeRowBefore.style.opacity = showBefore ? "1" : "0.55";
-      sizeRowAfter.style.opacity = showBefore ? "0.55" : "1";
-    }
-
-    setCompareTab("before");
-    tabCompareBefore.addEventListener("click", () => setCompareTab("before"));
-    tabCompareAfter.addEventListener("click", () => setCompareTab("after"));
-    [tabCompareBefore, tabCompareAfter].forEach((tab) => {
-      tab.addEventListener("keydown", (e) => {
-        if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
-          e.preventDefault();
-          const nextMode = tab === tabCompareBefore ? "after" : "before";
-          setCompareTab(nextMode);
-          (nextMode === "before" ? tabCompareBefore : tabCompareAfter).focus();
-        }
-      });
-    });
-
     // Count up 28.7 KB and 334 B once when #perbandingan enters viewport
     const perbandinganSection = document.getElementById("perbandingan");
     const countBeforeEl = document.getElementById("countBefore");
