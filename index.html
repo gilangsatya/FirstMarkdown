@@ -963,6 +963,21 @@
         scroll-behavior: auto !important;
       }
     }
+    .loading-box { display: flex; align-items: center; gap: 12px; }
+    .loading-spinner {
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+      border-radius: 999px;
+      border: 3px solid var(--border-strong);
+      border-top-color: var(--primary-600);
+      animation: loading-spin 0.9s linear infinite;
+    }
+    @keyframes loading-spin { to { transform: rotate(360deg); } }
+    .loading-title { margin: 0; font-weight: 600; color: var(--text-primary); }
+    .loading-detail,
+    .loading-timer { margin: 2px 0 0; font-size: 0.8125rem; color: var(--text-secondary); }
+    .loading-timer { font-variant-numeric: tabular-nums; }
   </style>
 </head>
 <body class="antialiased min-h-screen overflow-x-hidden">
@@ -1749,6 +1764,43 @@ Tanpa login, langsung coba di halaman utama</pre>
       btnSplit.disabled = !enabled;
     }
 
+    // Kotak loading: spinner, nama file, dan penghitung detik. Mengembalikan fungsi untuk menghentikan timer.
+    function renderLoading(box, title, detail) {
+      box.textContent = "";
+      box.style.backgroundColor = "var(--bg-subtle)";
+      box.style.borderColor = "var(--border-subtle)";
+
+      const wrap = document.createElement("div");
+      wrap.className = "loading-box";
+
+      const spinner = document.createElement("span");
+      spinner.className = "loading-spinner";
+      spinner.setAttribute("aria-hidden", "true");
+
+      const text = document.createElement("div");
+      const titleEl = document.createElement("p");
+      titleEl.className = "loading-title";
+      titleEl.textContent = title;
+      const detailEl = document.createElement("p");
+      detailEl.className = "loading-detail";
+      detailEl.textContent = detail;
+      const timerEl = document.createElement("p");
+      timerEl.className = "loading-timer";
+      text.append(titleEl, detailEl, timerEl);
+
+      wrap.append(spinner, text);
+      box.appendChild(wrap);
+
+      const startedAt = Date.now();
+      const tick = () => {
+        const seconds = Math.floor((Date.now() - startedAt) / 1000);
+        timerEl.textContent = `Sudah ${seconds} detik`;
+      };
+      tick();
+      const timerId = setInterval(tick, 1000);
+      return () => clearInterval(timerId);
+    }
+
     function showStatus(type, message) {
       statusBox.textContent = "";
       statusBox.style.backgroundColor =
@@ -1853,7 +1905,7 @@ Tanpa login, langsung coba di halaman utama</pre>
       dropzone.setAttribute("aria-busy", "true");
       dropzone.setAttribute("aria-disabled", "true");
       setActionsEnabled(false);
-      showStatus("loading", `Sedang mengonversi "${file.name}" ke Markdown...`);
+      let stopLoading = renderLoading(statusBox, `Mengonversi "${file.name}" ke Markdown`, "Mohon tunggu. File besar atau PDF dengan banyak halaman butuh waktu lebih lama.");
       outputMeta.textContent = "Mengonversi dokumen...";
       outputMeta.style.color = "var(--amber-300)";
 
@@ -1894,6 +1946,7 @@ Tanpa login, langsung coba di halaman utama</pre>
         outputMeta.textContent = "Gagal terhubung";
         outputMeta.style.color = "var(--editor-error-text)";
       } finally {
+        stopLoading();
         isProcessing = false;
         dropzone.removeAttribute("aria-busy");
         dropzone.removeAttribute("aria-disabled");
@@ -2090,11 +2143,13 @@ Tanpa login, langsung coba di halaman utama</pre>
       multiDropzone.setAttribute("aria-busy", "true");
       setMultiActionsEnabled(false);
       multiResults = [];
+      let stopMultiLoading = () => {};
 
       for (let i = 0; i < files.length; i++) {
         const file = files[i];
         const ext = "." + (file.name.split(".").pop() || "").toLowerCase();
-        showMultiStatus("idle", `Memproses ${i + 1} dari ${files.length}: "${file.name}"...`);
+        stopMultiLoading();
+        stopMultiLoading = renderLoading(multiStatusBox, `Memproses ${i + 1} dari ${files.length}: "${file.name}"`, "Mohon tunggu. File besar atau PDF dengan banyak halaman butuh waktu lebih lama.");
 
         if (!ALLOWED_EXT.includes(ext)) {
           multiResults.push({ ok: false, origFilename: file.name, error: `Format "${ext}" belum didukung.` });
@@ -2140,6 +2195,7 @@ Tanpa login, langsung coba di halaman utama</pre>
         renderMultiList();
       }
 
+      stopMultiLoading();
       const successCount = multiResults.filter((r) => r.ok).length;
       if (successCount > 0) {
         showMultiStatus("success", `Selesai. ${successCount} dari ${files.length} file siap diunduh sebagai .md.`);
