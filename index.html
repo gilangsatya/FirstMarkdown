@@ -1745,37 +1745,116 @@ Tanpa login, langsung coba di halaman utama</pre>
       }
     };
 
+    const TEXT_MAP = [
+      ["Lewati ke area konversi", "Skip to converter"],
+      ["Ubah File", "Convert File"],
+      ["Gratis", "Free"],
+      ["Tanpa login", "No login"],
+      ["File langsung dihapus", "Files deleted right after"],
+      ["Ubah File ke Markdown", "Convert File to Markdown"],
+      ["Lihat Perbandingan", "See Comparison"],
+      ["SEBELUM", "BEFORE"],
+      ["XML mentah (.pptx)", "Raw XML (.pptx)"],
+      ["SESUDAH", "AFTER"],
+      ["Markdown bersih (.md)", "Clean Markdown (.md)"],
+      ["File sementara dihapus otomatis", "Temporary files auto-deleted"],
+      ["Satu file", "Single file"],
+      ["Coba langsung pakai file kamu", "Try it directly with your file"],
+      ["Pilih dokumen", "Choose document"],
+      ["Maks. 50 MB per file", "Max 50 MB per file"],
+      ["Tarik file ke sini", "Drop your file here"],
+      ["atau klik buat pilih dari laptop maupun HP", "or click to choose from your computer or phone"],
+      ["Belum ada file yang dipilih. Tarik dokumen ke kotak di atas atau klik buat memilih.", "No file selected yet. Drop a document above or click to choose."],
+      ["Mengirim file...", "Uploading file..."],
+      ["Hasil teks Markdown (.md)", "Markdown output (.md)"],
+      ["Menunggu file...", "Waiting for file..."],
+      ["File asli", "Original file"],
+      ["Hasil .md", ".md result"],
+      ["Estimasi token", "Est. tokens"],
+      ["Umum", "General"],
+      ["Ultra-Ringkas", "Ultra-Compact"],
+      ["Pecah Bagian", "Split Chunks"],
+      ["Prompt Umum: minta AI pahami isi dokumen dan jawab dengan rapi.", "General Prompt: ask AI to understand the document and reply clearly."],
+      ["Bagian 1 dari 1", "Part 1 of 1"],
+      ["Sebelumnya", "Previous"],
+      ["Berikutnya", "Next"],
+      ["Hasil teks Markdown", "Markdown text output"],
+      ["Copy Teks", "Copy Text"],
+      ["Copy + Prompt (Umum)", "Copy + Prompt (General)"],
+      ["Reset", "Reset"],
+      ["Berhasil diubah! Mau lanjut file lain atau sekalian banyak?", "Converted! Want to convert another file or batch convert?"],
+      ["Convert Lagi (1 File)", "Convert Another (1 File)"],
+      ["Convert Sekaligus Banyak", "Batch Convert Multiple"],
+      ["Banyak file sekaligus", "Multiple files"],
+      ["Punya banyak dokumen? Ubah sekaligus", "Multiple documents? Convert at once"],
+      ["Pilih beberapa dokumen", "Choose multiple documents"],
+      ["Tarik beberapa file ke sini", "Drop multiple files here"],
+      ["atau klik buat pilih banyak file dalam sekali jalan", "or click to select multiple files at once"],
+      ["Belum ada file yang dipilih. Tarik beberapa dokumen sekaligus ke atas buat mulai.", "No files selected yet. Drop multiple documents above to start."],
+      ["Daftar hasil Markdown (.md)", "Markdown results (.md)"],
+      ["Download Semua (.md)", "Download All (.md)"],
+      ["Gabung Jadi 1 .md", "Merge Into 1 .md"],
+      ["File .md yang sudah selesai diubah bakal muncul di sini. Bisa diunduh satu-satu, unduh semuanya, atau digabung jadi satu file.", "Converted .md files will appear here. Download individually, all at once, or merge into one file."],
+      ["Bedanya file mentah vs setelah jadi Markdown", "Raw file vs clean Markdown"],
+      ["Contoh nyata dari file presentasi sampel (deck-saas.pptx)", "Real example from a sample presentation (deck-saas.pptx)"],
+      ["Sebelum: XML mentah (.pptx)", "Before: Raw XML (.pptx)"],
+      ["Sesudah: Markdown (.md)", "After: Markdown (.md)"],
+      ["Sebelum: XML Mentah", "Before: Raw XML"],
+      ["Sesudah: Markdown .md", "After: Markdown .md"],
+      ["Sebelum diubah", "Before conversion"],
+      ["Penuh kode tata letak, font, dan properti slide", "Full of layout code, fonts, and slide properties"],
+      ["Waktu kamu kirim file .pptx atau .pdf mentah, AI ikut membaca ribuan karakter XML, koordinat kotak teks, dan tema warna—padahal kamu cuma butuh menanyakan isi materinya.", "When you send a raw .pptx or .pdf, AI also reads thousands of XML characters, text box coordinates, and color themes—even when you only need the content."],
+      ["Sesudah jadi .md", "After converting to .md"],
+      ["Tinggal isi tulisannya saja, siap ditempel ke chat AI", "Just the clean text, ready to paste into AI chat"],
+      ["Kenapa nggak kirim file PDF atau PPT langsung aja?", "Why not just send the PDF or PPT directly?"],
+      ["Isi file asli itu bukan cuma teks", "Original files aren't just plain text"],
+      ["Di dalam PDF atau slide PPT ada banyak data bawaan: posisi kotak teks, jenis font, warna tema, sampai XML tersembunyi. Kalau dikirim mentah, kuota chat kamu ikut habis buat baca kode yang nggak penting ini.", "PDFs and PPT slides carry hidden metadata: box coordinates, fonts, theme colors, and XML. Sending them raw wastes your AI chat quota on layout noise."],
+      ["FirstMarkdown cuma ambil isi tulisannya", "FirstMarkdown keeps only the content"],
+      ["Nggak ada file yang disimpan di server", "No files are stored on the server"],
+      ["Dokumen kamu cuma numpang lewat sebentar di server buat diubah jadi teks pakai MarkItDown, lalu file sementaranya otomatis dihapus detik itu juga. Tanpa akun dan tanpa riwayat upload.", "Your document is processed briefly on the server using MarkItDown, then the temporary file is deleted immediately. No account and no upload history."],
+      ["Contoh cara pakainya sehari-hari", "Everyday use cases"],
+      ["Rangkum slide dosen atau jurnal panjang", "Summarize lecture slides or long papers"],
+      ["Rapikan dokumen PRD, spec API, atau tabel", "Clean up PRDs, API specs, or tables"],
+      ["Cicil laporan kantor yang kepanjangan", "Split long office reports into chunks"],
+      ["Memproses Dokumen", "Processing Document"],
+      ["Menyiapkan file...", "Preparing file..."],
+      ["Traktir kopi", "Buy me a coffee"],
+      ["Tutup", "Close"],
+      ["Traktir Kopi", "Buy Me a Coffee"],
+      ["Kalau FirstMarkdown membantu kerjaanmu, boleh traktir secangkir kopi lewat QRIS di bawah ini. Terima kasih!", "If FirstMarkdown saves you time, you can treat me to a coffee via QRIS below. Thank you!"],
+      ["FirstMarkdown — Alat kecil buat merapikan dokumen jadi Markdown sebelum dipakai bareng AI. Gratis & file langsung dihapus.", "FirstMarkdown — Clean up documents into Markdown before sending to AI. Free & files are deleted right after."]
+    ];
+
     function applyLang(lang) {
       const t = I18N[lang] || I18N.id;
       document.documentElement.lang = lang;
       langToggle.textContent = lang.toUpperCase();
       langToggle.setAttribute("aria-label", lang === "id" ? "Switch language to English" : "Ganti bahasa ke Indonesia");
-      const navCta = document.querySelector("header a.btn-primary");
-      if (navCta) navCta.textContent = t.navCta;
-      const trustItems = document.querySelectorAll(".trust-item");
-      if (trustItems[0] && trustItems[0].lastChild) trustItems[0].lastChild.textContent = " " + t.trust1;
-      if (trustItems[1] && trustItems[1].lastChild) trustItems[1].lastChild.textContent = " " + t.trust2;
-      if (trustItems[2] && trustItems[2].lastChild) trustItems[2].lastChild.textContent = " " + t.trust3;
       const h1Spans = document.querySelectorAll("main h1 > span");
       if (h1Spans[0]) h1Spans[0].innerHTML = t.h1Line1;
       if (h1Spans[1]) h1Spans[1].innerHTML = t.h1Line2;
       const heroSub = document.querySelector("main section p");
       if (heroSub) heroSub.innerHTML = t.heroSub;
-      const hero1 = document.querySelector("section a.btn-primary");
-      if (hero1) hero1.textContent = t.heroCta1;
-      const hero2 = document.querySelector("section a.btn-secondary");
-      if (hero2) hero2.textContent = t.heroCta2;
-      const h2s = document.querySelectorAll("main h2");
-      if (h2s[0]) h2s[0].textContent = t.mode1Title;
-      if (h2s[1]) h2s[1].textContent = t.mode2Title;
-      if (h2s[2]) h2s[2].textContent = t.compareTitle;
-      if (h2s[3]) h2s[3].textContent = t.whyTitle;
-      if (h2s[4]) h2s[4].textContent = t.workflowTitle;
-      document.getElementById("footerBrandText").textContent = t.footerText;
-      const modalCoffeeLabel = document.getElementById("modalCoffeeLabel");
-      if (modalCoffeeLabel) modalCoffeeLabel.textContent = t.coffeeLabel;
-      document.getElementById("coffeeModalTitle").textContent = t.coffeeTitle;
-      document.getElementById("coffeeModalDesc").textContent = t.coffeeDesc;
+
+      const lookup = new Map(TEXT_MAP.map(([idStr, enStr]) => lang === "en" ? [idStr, enStr] : [enStr, idStr]));
+      const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+      let node;
+      while ((node = walker.nextNode())) {
+        if (!node.parentElement || node.parentElement.tagName === "SCRIPT" || node.parentElement.tagName === "STYLE") continue;
+        const raw = node.nodeValue;
+        const trimmed = raw.replace(/\s+/g, " ").trim();
+        if (lookup.has(trimmed)) {
+          const leading = raw.match(/^\s*/)[0];
+          const trailing = raw.match(/\s*$/)[0];
+          node.nodeValue = leading + lookup.get(trimmed) + trailing;
+        }
+      }
+      const outEl = document.getElementById("outputArea");
+      if (outEl) {
+        outEl.placeholder = lang === "en"
+          ? "Converted Markdown text will appear here. You can Copy Text, use Copy + Prompt, tighten spacing with Ultra-Compact, or Download .md."
+          : "Teks hasil konversi bakal muncul di sini. Kamu bisa langsung Copy Teks, pakai Copy + Prompt, rapikan spasi lewat Ultra-Ringkas, atau Download .md.";
+      }
     }
 
     let currentLang = "id";
