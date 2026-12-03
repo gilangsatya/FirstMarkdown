@@ -1694,6 +1694,84 @@ Tanpa login, langsung coba di halaman utama</pre>
     const btnNextChunk = document.getElementById("btnNextChunk");
     const presetTabs = document.querySelectorAll(".preset-tab");
     const presetHint = document.getElementById("presetHint");
+      const singleProgressWrap = document.getElementById("singleProgressWrap");
+      const singleProgressLabel = document.getElementById("singleProgressLabel");
+      const singleProgressPct = document.getElementById("singleProgressPct");
+      const singleProgressBar = document.getElementById("singleProgressBar");
+      const multiProgressWrap = document.getElementById("multiProgressWrap");
+      const multiProgressLabel = document.getElementById("multiProgressLabel");
+      const multiProgressPct = document.getElementById("multiProgressPct");
+      const multiProgressBar = document.getElementById("multiProgressBar");
+
+      const processModal = document.getElementById("processModal");
+      const modalTitle = document.getElementById("modalTitle");
+      const modalSubtitle = document.getElementById("modalSubtitle");
+      const modalProgressLabel = document.getElementById("modalProgressLabel");
+      const modalProgressPct = document.getElementById("modalProgressPct");
+      const modalProgressBar = document.getElementById("modalProgressBar");
+      const modalActions = document.getElementById("modalActions");
+      const modalDownloadBtn = document.getElementById("modalDownloadBtn");
+      const modalCopyBtn = document.getElementById("modalCopyBtn");
+      const modalCloseBtn = document.getElementById("modalCloseBtn");
+      const modalDoneBtn = document.getElementById("modalDoneBtn");
+
+      function closeProcessModal() {
+        processModal.classList.add("hidden");
+      }
+      if (!processModal.dataset.bound) {
+        processModal.dataset.bound = "1";
+        modalCloseBtn.addEventListener("click", closeProcessModal);
+        modalDoneBtn.addEventListener("click", closeProcessModal);
+        modalDownloadBtn.addEventListener("click", () => btnDownload.click());
+        modalCopyBtn.addEventListener("click", () => btnCopy.click());
+      }
+
+      function setProgress(wrap, labelEl, pctEl, barEl, pct, label, subtitle) {
+        wrap.classList.remove("hidden");
+        const clamped = Math.max(0, Math.min(100, Math.round(pct)));
+        pctEl.textContent = `${clamped}%`;
+        barEl.style.width = `${clamped}%`;
+        if (label) labelEl.textContent = label;
+
+        processModal.classList.remove("hidden");
+        modalProgressPct.textContent = `${clamped}%`;
+        modalProgressBar.style.width = `${clamped}%`;
+        if (label) modalProgressLabel.textContent = label;
+        if (subtitle) modalSubtitle.textContent = subtitle;
+        if (clamped < 100) {
+          modalTitle.textContent = "Memproses Dokumen";
+          modalActions.classList.add("hidden");
+        }
+      }
+
+      function showModalSuccess(subtitle, showSingleActions) {
+        modalTitle.textContent = "Konversi Berhasil";
+        modalSubtitle.textContent = subtitle;
+        modalProgressLabel.textContent = "Selesai";
+        modalProgressPct.textContent = "100%";
+        modalProgressBar.style.width = "100%";
+        modalDownloadBtn.classList.toggle("hidden", !showSingleActions);
+        modalCopyBtn.classList.toggle("hidden", !showSingleActions);
+        modalActions.classList.remove("hidden");
+      }
+
+      function postConvertWithProgress(filename, base64, onProgress) {
+        return new Promise((resolve, reject) => {
+          const xhr = new XMLHttpRequest();
+          xhr.open("POST", "/convert", true);
+          xhr.setRequestHeader("Content-Type", "application/json");
+          xhr.upload.onprogress = (ev) => {
+            if (ev.lengthComputable && ev.total > 0) {
+              const pct = Math.min(85, Math.round((ev.loaded / ev.total) * 85));
+              onProgress(pct, pct < 85 ? "Mengirim file..." : "Mengekstrak Markdown...");
+            }
+          };
+          xhr.upload.onload = () => {
+            onProgress(90, "Mengekstrak Markdown...");
+          };
+          xhr.onload = () => {
+            onProgress(100, "Selesai");
+            let data = null;
 
     let rawMarkdown = "";
     let currentFilename = "hasil.md";
@@ -2002,84 +2080,6 @@ Tanpa login, langsung coba di halaman utama</pre>
       outputMeta.textContent = "Mengonversi dokumen...";
       outputMeta.style.color = "var(--amber-300)";
 
-      const singleProgressWrap = document.getElementById("singleProgressWrap");
-      const singleProgressLabel = document.getElementById("singleProgressLabel");
-      const singleProgressPct = document.getElementById("singleProgressPct");
-      const singleProgressBar = document.getElementById("singleProgressBar");
-      const multiProgressWrap = document.getElementById("multiProgressWrap");
-      const multiProgressLabel = document.getElementById("multiProgressLabel");
-      const multiProgressPct = document.getElementById("multiProgressPct");
-      const multiProgressBar = document.getElementById("multiProgressBar");
-
-      const processModal = document.getElementById("processModal");
-      const modalTitle = document.getElementById("modalTitle");
-      const modalSubtitle = document.getElementById("modalSubtitle");
-      const modalProgressLabel = document.getElementById("modalProgressLabel");
-      const modalProgressPct = document.getElementById("modalProgressPct");
-      const modalProgressBar = document.getElementById("modalProgressBar");
-      const modalActions = document.getElementById("modalActions");
-      const modalDownloadBtn = document.getElementById("modalDownloadBtn");
-      const modalCopyBtn = document.getElementById("modalCopyBtn");
-      const modalCloseBtn = document.getElementById("modalCloseBtn");
-      const modalDoneBtn = document.getElementById("modalDoneBtn");
-
-      function closeProcessModal() {
-        processModal.classList.add("hidden");
-      }
-      if (!processModal.dataset.bound) {
-        processModal.dataset.bound = "1";
-        modalCloseBtn.addEventListener("click", closeProcessModal);
-        modalDoneBtn.addEventListener("click", closeProcessModal);
-        modalDownloadBtn.addEventListener("click", () => btnDownload.click());
-        modalCopyBtn.addEventListener("click", () => btnCopy.click());
-      }
-
-      function setProgress(wrap, labelEl, pctEl, barEl, pct, label, subtitle) {
-        wrap.classList.remove("hidden");
-        const clamped = Math.max(0, Math.min(100, Math.round(pct)));
-        pctEl.textContent = `${clamped}%`;
-        barEl.style.width = `${clamped}%`;
-        if (label) labelEl.textContent = label;
-
-        processModal.classList.remove("hidden");
-        modalProgressPct.textContent = `${clamped}%`;
-        modalProgressBar.style.width = `${clamped}%`;
-        if (label) modalProgressLabel.textContent = label;
-        if (subtitle) modalSubtitle.textContent = subtitle;
-        if (clamped < 100) {
-          modalTitle.textContent = "Memproses Dokumen";
-          modalActions.classList.add("hidden");
-        }
-      }
-
-      function showModalSuccess(subtitle, showSingleActions) {
-        modalTitle.textContent = "Konversi Berhasil";
-        modalSubtitle.textContent = subtitle;
-        modalProgressLabel.textContent = "Selesai";
-        modalProgressPct.textContent = "100%";
-        modalProgressBar.style.width = "100%";
-        modalDownloadBtn.classList.toggle("hidden", !showSingleActions);
-        modalCopyBtn.classList.toggle("hidden", !showSingleActions);
-        modalActions.classList.remove("hidden");
-      }
-
-      function postConvertWithProgress(filename, base64, onProgress) {
-        return new Promise((resolve, reject) => {
-          const xhr = new XMLHttpRequest();
-          xhr.open("POST", "/convert", true);
-          xhr.setRequestHeader("Content-Type", "application/json");
-          xhr.upload.onprogress = (ev) => {
-            if (ev.lengthComputable && ev.total > 0) {
-              const pct = Math.min(85, Math.round((ev.loaded / ev.total) * 85));
-              onProgress(pct, pct < 85 ? "Mengirim file..." : "Mengekstrak Markdown...");
-            }
-          };
-          xhr.upload.onload = () => {
-            onProgress(90, "Mengekstrak Markdown...");
-          };
-          xhr.onload = () => {
-            onProgress(100, "Selesai");
-            let data = null;
             try { data = JSON.parse(xhr.responseText); } catch {}
             resolve({ ok: xhr.status >= 200 && xhr.status < 300, status: xhr.status, data });
           };
