@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="Ambil isi tulisan dan tabel dari PDF, PPT, Word, Excel, dan CSV jadi teks Markdown (.md) yang ringan sebelum dikirim ke AI. Gratis, tanpa login, dan file langsung dihapus." />
-  <title>JadiMD — Ubah PDF &amp; PPT ke Markdown Sebelum Dikirim ke AI</title>
+  <title>FirstMarkdown — Ubah PDF &amp; PPT ke Markdown Sebelum Dikirim ke AI</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23C2410C'/%3E%3Cg fill='none' stroke='%23FFFFFF' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round' transform='translate(4,4)'%3E%3Cpath d='M4 18V6l6 6 6-6v12'/%3E%3Cpath d='m13 15 3 3 3-3'/%3E%3C/g%3E%3C/svg%3E" />
   <script>
     (function () {
@@ -1055,7 +1055,7 @@
   <!-- Navbar -->
   <header class="sticky top-0 z-30 border-b" style="background-color: var(--nav-bg); border-color: var(--border-subtle); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 h-[72px] flex items-center justify-between gap-4">
-      <a href="#" aria-label="JadiMD — Beranda" class="brand-logo touch-target focus-ring rounded-lg px-1.5">
+      <a href="#" aria-label="FirstMarkdown — Beranda" class="brand-logo touch-target focus-ring rounded-lg px-1.5">
         <span class="brand-mark" aria-hidden="true">
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
             <path d="M4 18V6l6 6 6-6v12"/>
@@ -1063,7 +1063,7 @@
           </svg>
         </span>
         <span class="brand-wordmark font-display">
-          <span>Jadi</span><span class="logo-badge">MD</span>
+          <span>First</span><span class="logo-badge">Markdown</span>
         </span>
       </a>
       <div class="flex items-center gap-2.5">
@@ -1092,7 +1092,7 @@
   <main class="max-w-6xl mx-auto px-4 sm:px-6 pt-12 sm:pt-14 pb-20 space-y-14">
     <!-- 1. Hero Centered -->
     <section class="load-enter text-center max-w-5xl mx-auto space-y-6">
-      <div class="trust-strip" aria-label="Jaminan penggunaan JadiMD">
+      <div class="trust-strip" aria-label="Jaminan penggunaan FirstMarkdown">
         <span class="trust-item">
           <span class="trust-check" aria-hidden="true">
             <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
@@ -1118,7 +1118,7 @@
       <h1 class="text-3xl sm:text-5xl lg:text-[3.25rem] font-bold leading-[1.15] text-balance" style="color: var(--text-primary);">
         <span class="block">Sering kena limit saat kirim PDF ke <mark class="hero-mark-ai">AI</mark>?</span>
         <span class="block mt-2">
-          Ubah ke Markdown pakai <mark class="hero-mark-brand">JadiMD</mark> dulu.
+          Ubah ke Markdown pakai <mark class="hero-mark-brand">FirstMarkdown</mark> dulu.
         </span>
       </h1>
 
@@ -1537,7 +1537,7 @@ Tanpa login, langsung coba di halaman utama</pre>
               <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/>
             </svg>
           </div>
-          <h3 class="text-lg font-bold" style="color: var(--text-primary);">JadiMD cuma ambil isi tulisannya</h3>
+          <h3 class="text-lg font-bold" style="color: var(--text-primary);">FirstMarkdown cuma ambil isi tulisannya</h3>
           <p class="text-sm sm:text-[15px] leading-relaxed" style="color: var(--text-secondary);">
             Judul, paragraf, poin-poin, dan tabel dirapikan jadi teks Markdown (<code class="font-mono text-xs px-1 py-0.5 rounded" style="background-color: var(--bg-subtle);">.md</code>) biasa. Urutan materinya tetap utuh biar AI gampang nyambung, tapi tanpa beban format file aslinya.
           </p>
@@ -1647,7 +1647,7 @@ Tanpa login, langsung coba di halaman utama</pre>
   <footer class="border-t py-6 px-4 text-center text-sm" style="border-color: var(--border-subtle); color: var(--text-muted);">
     <span class="inline-flex items-center justify-center flex-wrap gap-2">
       <span class="w-1.5 h-1.5 rounded-full" style="background-color: var(--success-dot);" aria-hidden="true"></span>
-      <span>JadiMD — Alat kecil buat merapikan dokumen jadi Markdown sebelum dipakai bareng AI. Gratis &amp; file langsung dihapus.</span>
+      <span>FirstMarkdown — Alat kecil buat merapikan dokumen jadi Markdown sebelum dipakai bareng AI. Gratis &amp; file langsung dihapus.</span>
     </span>
   </footer>
 
@@ -2427,7 +2427,7 @@ Tanpa login, langsung coba di halaman utama</pre>
       const merged = valid
         .map((item) => `# Dokumen: ${item.origFilename}\n\n${item.markdown.trim()}`)
         .join("\n\n---\n\n");
-      triggerDownload(merged, "gabungan-jadimd.md", "text/markdown;charset=utf-8");
+      triggerDownload(merged, "gabungan-firstmarkdown.md", "text/markdown;charset=utf-8");
       btnMultiMerge.textContent = "Gabungan Terunduh";
       btnMultiMerge.classList.add("btn-editor-active");
     });

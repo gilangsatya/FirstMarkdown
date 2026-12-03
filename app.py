@@ -268,7 +268,7 @@ class Handler(BaseHTTPRequestHandler):
 
 def run_server() -> None:
     server = HematTokenServer((HOST, PORT), Handler)
-    logger.info("JadiMD berjalan di http://%s:%s", HOST, PORT)
+    logger.info("FirstMarkdown berjalan di http://%s:%s", HOST, PORT)
 
     browser_timer = None
     if os.environ.get("OPEN_BROWSER", "1") == "1" and "PORT" not in os.environ:
