@@ -1645,6 +1645,9 @@ Tanpa login, langsung coba di halaman utama</pre>
           <button id="modalCopyBtn" type="button" class="touch-target focus-ring btn-secondary px-4 text-sm cursor-pointer">
             Copy Teks
           </button>
+          <button id="modalCoffeeBtn" type="button" class="touch-target focus-ring btn-secondary px-3 text-xs cursor-pointer" style="color: var(--text-secondary);">
+            &#9749; <span id="modalCoffeeLabel">Traktir kopi</span>
+          </button>
           <button id="modalDoneBtn" type="button" class="touch-target focus-ring btn-secondary px-4 text-sm cursor-pointer">
             Tutup
           </button>
@@ -1687,25 +1690,27 @@ Tanpa login, langsung coba di halaman utama</pre>
         <span class="w-1.5 h-1.5 rounded-full" style="background-color: var(--success-dot);" aria-hidden="true"></span>
         <span id="footerBrandText">FirstMarkdown — Alat kecil buat merapikan dokumen jadi Markdown sebelum dipakai bareng AI. Gratis &amp; file langsung dihapus.</span>
       </span>
-      <span aria-hidden="true">&middot;</span>
-      <button id="coffeeBtn" type="button" class="cursor-pointer text-xs font-medium px-2.5 py-1 rounded-md" style="color: var(--text-secondary); background-color: var(--bg-subtle); border: 1px solid var(--border-subtle);">
-        &#9749; <span id="coffeeBtnLabel">Traktir kopi</span>
-      </button>
     </div>
   </footer>
 
   <script>
     const langToggle = document.getElementById("langToggle");
-    const coffeeBtn = document.getElementById("coffeeBtn");
+    const modalCoffeeBtn = document.getElementById("modalCoffeeBtn");
     const coffeeModal = document.getElementById("coffeeModal");
     const coffeeCloseBtn = document.getElementById("coffeeCloseBtn");
-    coffeeBtn.addEventListener("click", () => coffeeModal.classList.remove("hidden"));
+    if (modalCoffeeBtn) modalCoffeeBtn.addEventListener("click", () => coffeeModal.classList.remove("hidden"));
     coffeeCloseBtn.addEventListener("click", () => coffeeModal.classList.add("hidden"));
     coffeeModal.addEventListener("click", (e) => { if (e.target === coffeeModal) coffeeModal.classList.add("hidden"); });
 
     const I18N = {
       id: {
         navCta: "Ubah File",
+        trust1: "Gratis",
+        trust2: "Tanpa login",
+        trust3: "File langsung dihapus",
+        h1Line1: 'Sering kena limit saat kirim PDF ke <mark class="hero-mark-ai">AI</mark>?',
+        h1Line2: 'Ubah ke Markdown pakai <mark class="hero-mark-brand">FirstMarkdown</mark> dulu.',
+        heroSub: 'Ambil isi tulisan dan tabel dari file PDF, PPT, Word, Excel, atau CSV jadi teks <code class="font-mono text-sm sm:text-base px-2 py-0.5 rounded inline-block whitespace-nowrap" style="background-color: var(--bg-surface); border: 1px solid var(--border-subtle); color: var(--text-primary);">Markdown (.md)</code> yang rapi&mdash;biar jauh lebih enteng waktu dipakai tanya jawab sama AI.',
         heroCta1: "Ubah File ke Markdown",
         heroCta2: "Lihat Perbandingan",
         mode1Title: "Buktikan langsung pakai file kamu",
@@ -1720,6 +1725,12 @@ Tanpa login, langsung coba di halaman utama</pre>
       },
       en: {
         navCta: "Convert File",
+        trust1: "Free",
+        trust2: "No login",
+        trust3: "Files deleted right after",
+        h1Line1: 'Hitting token limits when sending PDFs to <mark class="hero-mark-ai">AI</mark>?',
+        h1Line2: 'Convert to Markdown with <mark class="hero-mark-brand">FirstMarkdown</mark> first.',
+        heroSub: 'Extract clean text and tables from PDF, PPT, Word, Excel, or CSV into structured <code class="font-mono text-sm sm:text-base px-2 py-0.5 rounded inline-block whitespace-nowrap" style="background-color: var(--bg-surface); border: 1px solid var(--border-subtle); color: var(--text-primary);">Markdown (.md)</code>&mdash;much lighter and cleaner for AI prompts.',
         heroCta1: "Convert File to Markdown",
         heroCta2: "See Comparison",
         mode1Title: "Try it directly with your file",
@@ -1741,6 +1752,15 @@ Tanpa login, langsung coba di halaman utama</pre>
       langToggle.setAttribute("aria-label", lang === "id" ? "Switch language to English" : "Ganti bahasa ke Indonesia");
       const navCta = document.querySelector("header a.btn-primary");
       if (navCta) navCta.textContent = t.navCta;
+      const trustItems = document.querySelectorAll(".trust-item");
+      if (trustItems[0] && trustItems[0].lastChild) trustItems[0].lastChild.textContent = " " + t.trust1;
+      if (trustItems[1] && trustItems[1].lastChild) trustItems[1].lastChild.textContent = " " + t.trust2;
+      if (trustItems[2] && trustItems[2].lastChild) trustItems[2].lastChild.textContent = " " + t.trust3;
+      const h1Spans = document.querySelectorAll("main h1 > span");
+      if (h1Spans[0]) h1Spans[0].innerHTML = t.h1Line1;
+      if (h1Spans[1]) h1Spans[1].innerHTML = t.h1Line2;
+      const heroSub = document.querySelector("main section p");
+      if (heroSub) heroSub.innerHTML = t.heroSub;
       const hero1 = document.querySelector("section a.btn-primary");
       if (hero1) hero1.textContent = t.heroCta1;
       const hero2 = document.querySelector("section a.btn-secondary");
@@ -1752,7 +1772,8 @@ Tanpa login, langsung coba di halaman utama</pre>
       if (h2s[3]) h2s[3].textContent = t.whyTitle;
       if (h2s[4]) h2s[4].textContent = t.workflowTitle;
       document.getElementById("footerBrandText").textContent = t.footerText;
-      document.getElementById("coffeeBtnLabel").textContent = t.coffeeLabel;
+      const modalCoffeeLabel = document.getElementById("modalCoffeeLabel");
+      if (modalCoffeeLabel) modalCoffeeLabel.textContent = t.coffeeLabel;
       document.getElementById("coffeeModalTitle").textContent = t.coffeeTitle;
       document.getElementById("coffeeModalDesc").textContent = t.coffeeDesc;
     }
