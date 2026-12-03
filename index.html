@@ -430,6 +430,34 @@
     .mac-dot-yellow { background-color: #FEBC2E; }
     .mac-dot-green { background-color: #28C840; }
 
+    .progress-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .progress-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      border-radius: 9999px;
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border-subtle);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 9999px;
+      background-color: var(--primary-600);
+      transition: width 120ms linear;
+    }
+
     .hero-size-pill {
       display: inline-flex;
       align-items: center;
@@ -1175,6 +1203,15 @@ Tanpa login, coba di halaman utama
           <div id="statusBox" role="status" aria-live="polite" class="text-sm px-4 py-3 rounded-xl border" style="background-color: var(--bg-subtle); border-color: var(--border-subtle); color: var(--text-secondary);">
             Belum ada file yang dipilih. Tarik dokumen ke kotak di atas atau klik buat memilih.
           </div>
+          <div id="singleProgressWrap" class="progress-wrap hidden" aria-hidden="true">
+            <div class="progress-head">
+              <span id="singleProgressLabel">Mengirim file...</span>
+              <span id="singleProgressPct" class="font-mono font-semibold tabular-nums">0%</span>
+            </div>
+            <div class="progress-track">
+              <div id="singleProgressBar" class="progress-fill"></div>
+            </div>
+          </div>
         </div>
 
         <!-- Box Kanan: Output Markdown (Dark Code Editor Contrast) -->
@@ -1337,6 +1374,15 @@ Tanpa login, coba di halaman utama
 
           <div id="multiStatusBox" role="status" aria-live="polite" class="text-sm px-4 py-3 rounded-xl border" style="background-color: var(--bg-subtle); border-color: var(--border-subtle); color: var(--text-secondary);">
             Belum ada file yang dipilih. Tarik beberapa dokumen sekaligus ke atas buat mulai.
+          </div>
+          <div id="multiProgressWrap" class="progress-wrap hidden" aria-hidden="true">
+            <div class="progress-head">
+              <span id="multiProgressLabel">Mengirim file...</span>
+              <span id="multiProgressPct" class="font-mono font-semibold tabular-nums">0%</span>
+            </div>
+            <div class="progress-track">
+              <div id="multiProgressBar" class="progress-fill"></div>
+            </div>
           </div>
         </div>
 
@@ -1879,22 +1925,61 @@ Tanpa login, langsung coba di halaman utama</pre>
       outputMeta.textContent = "Mengonversi dokumen...";
       outputMeta.style.color = "var(--amber-300)";
 
-      try {
-        const base64 = await toBase64(file);
-        const res = await fetch("/convert", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ filename: file.name, data: base64 })
-        });
+      const singleProgressWrap = document.getElementById("singleProgressWrap");
+      const singleProgressLabel = document.getElementById("singleProgressLabel");
+      const singleProgressPct = document.getElementById("singleProgressPct");
+      const singleProgressBar = document.getElementById("singleProgressBar");
+      const multiProgressWrap = document.getElementById("multiProgressWrap");
+      const multiProgressLabel = document.getElementById("multiProgressLabel");
+      const multiProgressPct = document.getElementById("multiProgressPct");
+      const multiProgressBar = document.getElementById("multiProgressBar");
 
-        let data;
-        try {
-          data = await res.json();
-        } catch {
+      function setProgress(wrap, labelEl, pctEl, barEl, pct, label) {
+        wrap.classList.remove("hidden");
+        const clamped = Math.max(0, Math.min(100, Math.round(pct)));
+        pctEl.textContent = `${clamped}%`;
+        barEl.style.width = `${clamped}%`;
+        if (label) labelEl.textContent = label;
+      }
+
+      function postConvertWithProgress(filename, base64, onProgress) {
+        return new Promise((resolve, reject) => {
+          const xhr = new XMLHttpRequest();
+          xhr.open("POST", "/convert", true);
+          xhr.setRequestHeader("Content-Type", "application/json");
+          xhr.upload.onprogress = (ev) => {
+            if (ev.lengthComputable && ev.total > 0) {
+              const pct = Math.min(85, Math.round((ev.loaded / ev.total) * 85));
+              onProgress(pct, pct < 85 ? "Mengirim file..." : "Mengekstrak Markdown...");
+            }
+          };
+          xhr.upload.onload = () => {
+            onProgress(90, "Mengekstrak Markdown...");
+          };
+          xhr.onload = () => {
+            onProgress(100, "Selesai");
+            let data = null;
+            try { data = JSON.parse(xhr.responseText); } catch {}
+            resolve({ ok: xhr.status >= 200 && xhr.status < 300, status: xhr.status, data });
+          };
+          xhr.onerror = () => reject(new Error("Gagal terhubung ke server lokal."));
+          xhr.send(JSON.stringify({ filename, data: base64 }));
+        });
+      }
+
+      try {
+        setProgress(singleProgressWrap, singleProgressLabel, singleProgressPct, singleProgressBar, 5, "Membaca file...");
+        const base64 = await toBase64(file);
+        const res = await postConvertWithProgress(file.name, base64, (pct, lbl) => {
+          setProgress(singleProgressWrap, singleProgressLabel, singleProgressPct, singleProgressBar, pct, lbl);
+        });
+        const data = res.data;
+        if (!data) {
           throw new Error(`Server merespons status ${res.status}. Coba lagi beberapa saat.`);
         }
 
         if (!res.ok || !data.ok) {
+          singleProgressWrap.classList.add("hidden");
           showStatus("error", data.error || "Gagal memproses file. Pastikan file tidak rusak atau terenkripsi password.");
           outputMeta.textContent = "Gagal memproses";
           outputMeta.style.color = "var(--editor-error-text)";
@@ -2136,12 +2221,11 @@ Tanpa login, langsung coba di halaman utama</pre>
 
         try {
           const base64 = await toBase64(file);
-          const res = await fetch("/convert", {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ filename: file.name, data: base64 })
+          const res = await postConvertWithProgress(file.name, base64, (pct, lbl) => {
+            const overall = ((i + pct / 100) / files.length) * 100;
+            setProgress(multiProgressWrap, multiProgressLabel, multiProgressPct, multiProgressBar, overall, `${lbl} (${i + 1}/${files.length})`);
           });
-          const data = await res.json();
+          const data = res.data || {};
           if (!res.ok || !data.ok || !data.markdown || !data.markdown.trim()) {
             multiResults.push({ ok: false, origFilename: file.name, error: data.error || "Teks tidak ditemukan." });
           } else {
