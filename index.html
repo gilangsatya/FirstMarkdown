@@ -1513,33 +1513,30 @@ Tanpa login, coba di halaman utama
           </div>
         </div>
 
-        <div class="compare-tablist" role="tablist" aria-label="Pilih tampilan perbandingan Sebelum atau Sesudah">
-          <button id="tabCompareBefore" type="button" role="tab" aria-selected="true" aria-controls="panelCompareBefore" class="compare-tab touch-target focus-ring">
-            Sebelum: XML Mentah
-          </button>
-          <button id="tabCompareAfter" type="button" role="tab" aria-selected="false" aria-controls="panelCompareAfter" class="compare-tab touch-target focus-ring">
-            Sesudah: Markdown .md
-          </button>
-        </div>
+        <div class="grid md:grid-cols-2 gap-4 items-stretch">
+          <article id="panelCompareBefore" class="surface-card p-5 space-y-3 flex flex-col justify-between">
+            <div class="space-y-3">
+              <span class="inline-block px-2.5 py-1 rounded-md text-xs font-semibold" style="background-color: var(--hook-bg); color: var(--hook-text);">Sebelum diubah</span>
+              <h3 class="text-base font-bold" style="color: var(--text-primary);">Penuh kode tata letak, font, dan properti slide</h3>
+              <p class="text-sm leading-relaxed" style="color: var(--text-secondary);">
+                Waktu kamu kirim file .pptx atau .pdf mentah, AI ikut membaca ribuan karakter XML, koordinat kotak teks, dan tema warna, padahal kamu cuma butuh isi materinya.
+              </p>
+            </div>
+            <div class="rounded-xl p-3.5 font-mono text-xs overflow-x-auto" style="background-color: var(--bg-subtle); border: 1px solid var(--border-subtle); color: var(--hook-text);">
+              &lt;p:sld&gt;&lt;p:cSld&gt;&lt;p:spTree&gt;&lt;a:txBody&gt;... (28.7 KB data XML slide)
+            </div>
+          </article>
 
-        <article id="panelCompareBefore" role="tabpanel" aria-labelledby="tabCompareBefore" class="surface-card p-5 space-y-3">
-          <span class="inline-block px-2.5 py-1 rounded-md text-xs font-semibold" style="background-color: var(--hook-bg); border: 1px solid var(--hook-border); color: var(--hook-text);">Sebelum diubah</span>
-          <h3 class="text-base font-bold" style="color: var(--text-primary);">Penuh kode tata letak, font, dan properti slide</h3>
-          <p class="text-sm leading-relaxed" style="color: var(--text-secondary);">
-            Waktu kamu kirim file .pptx atau .pdf mentah, AI ikut membaca ribuan karakter XML, koordinat kotak teks, dan tema warna—padahal kamu cuma butuh menanyakan isi materinya.
-          </p>
-          <div class="rounded-xl p-3.5 font-mono text-xs overflow-x-auto" style="background-color: var(--bg-subtle); border: 1px solid var(--border-subtle); color: var(--text-secondary);">
-            &lt;p:sld&gt;&lt;p:cSld&gt;&lt;p:spTree&gt;&lt;a:txBody&gt;... (28.7 KB data XML slide)
-          </div>
-        </article>
-
-        <article id="panelCompareAfter" role="tabpanel" aria-labelledby="tabCompareAfter" class="hidden editor-panel p-5 space-y-3">
-          <span class="inline-block px-2.5 py-1 rounded-md text-xs font-semibold" style="background-color: var(--editor-success-bg); color: var(--editor-success-text); border: 1px solid rgba(20, 184, 166, 0.4);">Sesudah jadi .md</span>
-          <h3 class="text-base font-bold" style="color: var(--editor-text);">Tinggal isi tulisannya saja, siap ditempel ke chat AI</h3>
-          <pre class="rounded-xl p-3.5 font-mono text-xs overflow-x-auto leading-relaxed" style="background-color: var(--editor-elevated); border: 1px solid var(--editor-border); color: var(--editor-text);"># Strategi Pertumbuhan Produk SaaS
+          <article id="panelCompareAfter" class="editor-panel p-5 space-y-3 flex flex-col justify-between" style="border-color: var(--editor-success-border);">
+            <div class="space-y-3">
+              <span class="inline-block px-2.5 py-1 rounded-md text-xs font-semibold" style="background-color: var(--editor-success-bg); color: var(--editor-success-text);">Sesudah jadi .md</span>
+              <h3 class="text-base font-bold" style="color: var(--editor-text);">Tinggal isi tulisannya saja, siap ditempel ke chat AI</h3>
+            </div>
+            <pre class="rounded-xl p-3.5 font-mono text-xs overflow-x-auto leading-relaxed" style="background-color: var(--editor-elevated); border: 1px solid var(--editor-border); color: var(--editor-text);"># Strategi Pertumbuhan Produk SaaS
 Fokus Fase 1: Zero Friction
 Tanpa login, langsung coba di halaman utama</pre>
-        </article>
+          </article>
+        </div>
       </div>
     </section>
 
