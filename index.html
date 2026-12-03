@@ -1113,6 +1113,9 @@
 
     @media (min-width: 1024px) {
       .lg\:grid-cols-12 { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+      /* Single-file converter: dropzone stays centered until a result exists, then moves left */
+      .single-workspace:not(.has-output) .single-left { grid-column: 1 / -1; width: min(100%, 36rem); justify-self: center; }
+      .single-workspace.has-output .single-left { grid-column: span 5 / span 5; }
       .lg\:col-span-5 { grid-column: span 5 / span 5; }
       .lg\:col-span-7 { grid-column: span 7 / span 7; }
       .lg\:text-xl { font-size: 1.25rem; line-height: 1.75rem; }
@@ -1396,9 +1399,9 @@ Tanpa login, coba di halaman utama
         <h2 class="text-2xl sm:text-[1.75rem] font-bold" style="color: var(--text-primary);">Coba langsung pakai file kamu</h2>
       </div>
 
-      <div class="workspace-frame p-4 sm:p-6 grid lg:grid-cols-12 gap-6 items-stretch">
+      <div id="singleWorkspace" class="single-workspace workspace-frame p-4 sm:p-6 grid lg:grid-cols-12 gap-6 items-stretch">
         <!-- Box Kiri: Drag & Drop File -->
-        <div class="min-w-0 lg:col-span-5 flex flex-col justify-between gap-4">
+        <div id="singleLeft" class="single-left min-w-0 flex flex-col justify-between gap-4">
           <div class="flex items-center justify-between gap-2">
             <span class="text-base font-bold" style="color: var(--text-primary);">Pilih dokumen</span>
             <span class="text-xs sm:text-sm" style="color: var(--text-muted);">Maks. 50 MB per file</span>
@@ -2549,6 +2552,7 @@ Tanpa login, langsung coba di halaman utama</pre>
           return;
         }
         const sop = document.getElementById("singleOutputPanel"); if (sop) { sop.classList.remove("hidden"); sop.classList.add("flex"); }
+        document.getElementById("singleWorkspace").classList.add("has-output");
         showModalSuccess(`"${file.name}" siap diunduh atau disalin.`, true);
 
         if (!data.markdown || !data.markdown.trim()) {
