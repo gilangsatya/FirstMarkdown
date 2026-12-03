@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="Ambil isi tulisan dan tabel dari PDF, PPT, Word, Excel, dan CSV jadi teks Markdown (.md) yang ringan sebelum dikirim ke AI. Gratis, tanpa login, dan file langsung dihapus." />
   <title>JadiMD — Ubah PDF &amp; PPT ke Markdown Sebelum Dikirim ke AI</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231D4ED8'/%3E%3Cg fill='none' stroke='%23FFFFFF' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round' transform='translate(4,4)'%3E%3Cpath d='M7 2.75h6.8L19 7.95V19.25a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V4.75a2 2 0 0 1 2-2Z'/%3E%3Cpath d='M13.5 2.75V8H19'/%3E%3Cpath d='M12 10.75v6.25'/%3E%3Cpath d='m9.5 14.5 2.5 2.5 2.5-2.5'/%3E%3C/g%3E%3C/svg%3E" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23C2410C'/%3E%3Cg fill='none' stroke='%23FFFFFF' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round' transform='translate(4,4)'%3E%3Cpath d='M7 2.75h6.8L19 7.95V19.25a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V4.75a2 2 0 0 1 2-2Z'/%3E%3Cpath d='M13.5 2.75V8H19'/%3E%3Cpath d='M12 10.75v6.25'/%3E%3Cpath d='m9.5 14.5 2.5 2.5 2.5-2.5'/%3E%3C/g%3E%3C/svg%3E" />
   <script>
     (function () {
       try {
@@ -17,67 +17,67 @@
   </script>
   <style>
     :root {
-      /* Crisp Zinc / Alabaster Light Mode */
-      --bg-canvas: #F6F8FB;
+      /* Warm Ivory & Burnt Orange Light Mode (inspired by markitdown.de) */
+      --bg-canvas: #FAF9F6;
       --bg-surface: #FFFFFF;
-      --bg-subtle: #EEF2F7;
-      --nav-bg: rgba(255, 255, 255, 0.90);
-      --border-subtle: #DCE3EE;
-      --border-strong: #BCC8DA;
-      --text-primary: #0F172A;
-      --text-secondary: #3E4C63;
-      --text-muted: #516079;
-      --dot-grid-color: rgba(15, 23, 42, 0.085);
+      --bg-subtle: #F4F1EC;
+      --nav-bg: rgba(250, 249, 246, 0.92);
+      --border-subtle: #E6E1D8;
+      --border-strong: #CFC7BA;
+      --text-primary: #181512;
+      --text-secondary: #524B44;
+      --text-muted: #6E655C;
+      --dot-grid-color: rgba(24, 21, 18, 0.065);
 
-      /* Brand Primary: Royal Cobalt */
-      --primary-50: #EFF6FF;
-      --primary-100: #DBEAFE;
-      --primary-400: #60A5FA;
-      --primary-600: #1D4ED8;
-      --primary-700: #1E40AF;
-      --primary-text: #1849A9;
+      /* Brand Primary: Burnt Orange */
+      --primary-50: #FFF3ED;
+      --primary-100: #FFDCC9;
+      --primary-400: #FB923C;
+      --primary-600: #C2410C;
+      --primary-700: #9A3412;
+      --primary-text: #C2410C;
       --text-on-primary: #FFFFFF;
-      --primary-shadow: rgba(29, 78, 216, 0.32);
+      --primary-shadow: rgba(194, 65, 12, 0.28);
 
-      /* Hero Highlights & Brand Keycap (Distinct AI vs JadiMD) */
-      --mark-ai-bg: #E6F7F5;
-      --mark-ai-fg: #0B5D56;
-      --mark-ai-border: #99DFD7;
-      --mark-brand-bg: #EBF2FF;
-      --mark-brand-fg: #1849A9;
-      --mark-brand-border: #B2CCFF;
+      /* Hero Highlights & Brand Keycap */
+      --mark-ai-bg: #FFF3ED;
+      --mark-ai-fg: #C2410C;
+      --mark-ai-border: #FDBA8C;
+      --mark-brand-bg: #181512;
+      --mark-brand-fg: #FFFFFF;
+      --mark-brand-border: #181512;
 
       /* Clean Output / Success: Refined Teal */
-      --success-bg: #E6F7F5;
-      --success-border: #99DFD7;
-      --success-text: #0B5D56;
-      --success-dot: #0D9488;
-      --compare-after-pane: #F4FBF9;
+      --success-bg: #ECFDF5;
+      --success-border: #A7F3D0;
+      --success-text: #065F46;
+      --success-dot: #10B981;
+      --compare-after-pane: #FFFDFB;
 
       /* Dark Code Editor Panel */
-      --editor-bg: #0D1321;
-      --editor-elevated: #162033;
-      --editor-hover: #1E2B44;
-      --editor-border: #283753;
-      --editor-border-strong: #3B4F73;
-      --editor-text: #F8FAFC;
-      --editor-muted: #94A3B8;
-      --editor-success-bg: #0F2E2C;
-      --editor-success-border: #14B8A6;
-      --editor-success-text: #5EEAD4;
-      --editor-error-text: #FDA4AF;
+      --editor-bg: #141210;
+      --editor-elevated: #1F1C19;
+      --editor-hover: #2A2521;
+      --editor-border: #36302B;
+      --editor-border-strong: #4A423B;
+      --editor-text: #FAF8F5;
+      --editor-muted: #A89F96;
+      --editor-success-bg: #0D2B22;
+      --editor-success-border: #10B981;
+      --editor-success-text: #6EE7B7;
+      --editor-error-text: #FCA5A5;
 
       /* Semantic Status & Secondary Accents */
-      --hook-bg: #FEF3F2;
-      --hook-border: #FECDCA;
-      --hook-text: #B42318;
-      --info-bg: #E6F7F5;
-      --info-border: #99DFD7;
-      --info-accent: #0B5D56;
+      --hook-bg: #FEF2F2;
+      --hook-border: #FECACA;
+      --hook-text: #B91C1C;
+      --info-bg: #EFF6FF;
+      --info-border: #BFDBFE;
+      --info-accent: #1D4ED8;
       --warning-bg: #FEF3C7;
       --status-warning: #92400E;
-      --status-error: #B42318;
-      --status-error-bg: #FEF3F2;
+      --status-error: #B91C1C;
+      --status-error-bg: #FEF2F2;
       --status-error-border: #FCA5A5;
       --amber-300: #FCD34D;
 
@@ -85,59 +85,59 @@
       --radius-md: 12px;
       --radius-lg: 16px;
       --radius-xl: 20px;
-      --shadow-card: 0 18px 42px -14px rgba(15, 23, 42, 0.11), 0 2px 6px rgba(15, 23, 42, 0.05);
+      --shadow-card: 0 18px 42px -14px rgba(24, 21, 18, 0.08), 0 2px 6px rgba(24, 21, 18, 0.04);
       --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
       --dur-fast: 160ms;
     }
 
     [data-theme="dark"] {
-      --bg-canvas: #0B0F17;
-      --bg-surface: #111827;
-      --bg-subtle: #182234;
-      --nav-bg: rgba(11, 15, 23, 0.90);
-      --border-subtle: #243046;
-      --border-strong: #354664;
-      --text-primary: #F8FAFC;
-      --text-secondary: #CBD5E1;
-      --text-muted: #94A3B8;
-      --dot-grid-color: rgba(148, 163, 184, 0.12);
+      --bg-canvas: #110F0D;
+      --bg-surface: #1A1714;
+      --bg-subtle: #24201C;
+      --nav-bg: rgba(17, 15, 13, 0.92);
+      --border-subtle: #322C27;
+      --border-strong: #473E37;
+      --text-primary: #FAF8F5;
+      --text-secondary: #D4CCC4;
+      --text-muted: #A39A91;
+      --dot-grid-color: rgba(250, 248, 245, 0.06);
 
-      --primary-50: #13274F;
-      --primary-100: #1E3A7A;
-      --primary-400: #60A5FA;
-      --primary-600: #2563EB;
-      --primary-700: #1D4ED8;
-      --primary-text: #93C5FD;
+      --primary-50: #33180B;
+      --primary-100: #542510;
+      --primary-400: #FB923C;
+      --primary-600: #EA580C;
+      --primary-700: #C2410C;
+      --primary-text: #FDBA74;
       --text-on-primary: #FFFFFF;
-      --primary-shadow: rgba(37, 99, 235, 0.40);
+      --primary-shadow: rgba(234, 88, 12, 0.36);
 
-      --mark-ai-bg: #0F2E2C;
-      --mark-ai-fg: #5EEAD4;
-      --mark-ai-border: #1D635D;
-      --mark-brand-bg: #13274F;
-      --mark-brand-fg: #93C5FD;
-      --mark-brand-border: #2952A3;
+      --mark-ai-bg: #33180B;
+      --mark-ai-fg: #FDBA74;
+      --mark-ai-border: #7C2D12;
+      --mark-brand-bg: #24201C;
+      --mark-brand-fg: #FAF8F5;
+      --mark-brand-border: #473E37;
 
-      --success-bg: #0F2E2C;
-      --success-border: #1D635D;
-      --success-text: #5EEAD4;
-      --success-dot: #2DD4BF;
-      --compare-after-pane: #0D1B22;
+      --success-bg: #0D2B22;
+      --success-border: #115E59;
+      --success-text: #6EE7B7;
+      --success-dot: #34D399;
+      --compare-after-pane: #161310;
 
-      --editor-bg: #080C14;
-      --editor-elevated: #111A2B;
-      --editor-hover: #1A263D;
-      --editor-border: #25344D;
-      --editor-border-strong: #3B4F73;
-      --editor-text: #F8FAFC;
-      --editor-muted: #94A3B8;
+      --editor-bg: #0B0A08;
+      --editor-elevated: #151310;
+      --editor-hover: #211D19;
+      --editor-border: #2E2924;
+      --editor-border-strong: #473E37;
+      --editor-text: #FAF8F5;
+      --editor-muted: #A39A91;
 
       --hook-bg: #3B0A14;
       --hook-border: #881337;
       --hook-text: #FDA4AF;
-      --info-bg: #0F2E2C;
-      --info-border: #1D635D;
-      --info-accent: #5EEAD4;
+      --info-bg: #172554;
+      --info-border: #1E40AF;
+      --info-accent: #93C5FD;
       --warning-bg: #3B1D06;
       --status-warning: #FDE68A;
       --status-error: #FDA4AF;
