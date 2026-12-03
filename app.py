@@ -132,6 +132,21 @@ class Handler(BaseHTTPRequestHandler):
             self.end_headers()
             self.wfile.write(html)
             return
+
+        if path == "/qris.png":
+            qris_path = os.path.join(BASE_DIR, "qris.png")
+            if os.path.isfile(qris_path):
+                with open(qris_path, "rb") as f:
+                    data = f.read()
+                self.send_response(200)
+                self._send_security_headers()
+                self.send_header("Content-Type", "image/png")
+                self.send_header("Content-Length", str(len(data)))
+                self.end_headers()
+                self.wfile.write(data)
+                return
+            self.send_error(404)
+            return
         if path == "/health":
             self._send_json(200, {"status": "ok"})
             return
